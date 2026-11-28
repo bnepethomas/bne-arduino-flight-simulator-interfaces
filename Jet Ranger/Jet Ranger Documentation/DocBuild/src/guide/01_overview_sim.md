@@ -34,6 +34,37 @@ The cockpit's power, USB, CKAS platform, lighting, display and sound systems are
 
 ![Sound system](diagrams/sound_system.svg#h90)
 
+# Start-up and shut-down
+
+Follow these steps to bring the whole simulator up and to shut it down again. The programs that the batch file starts, and the order they come up in, are described in Windows and simulator and in Starting each simulator.
+
+## Start-up
+
+1. Plug in both power leads.
+2. Check that all the fans on the platform motors are running.
+3. Check that the front and chin screens have powered up, with the front screen showing a blue background.
+4. Turn on the power supply with the upper switch at the back of the pilot's side.
+5. Turn on the side projectors with the lower switch on the pilot's side.
+6. Power on the PC by pressing the button at the lower rear.
+7. Check that the PC boot screen appears on the pilot's side wall.
+8. Enter the PIN to log on to the PC.
+9. Wait until the centre pedestal has finished its start-up sequence.
+10. Launch the batch file and select the simulator platform that is being flown.
+11. Check that the platform's toggle switch and safety switch are in the locked position.
+12. Start the CKAS program.
+13. Start the simulator.
+
+## Shut-down
+
+1. Exit the simulator.
+2. Stop the CKAS program and wait until the platform has settled in its parked position.
+3. Set the platform's toggle switch and safety switch to the locked position.
+4. Close the programs started by the batch file.
+5. Shut down the PC from the Windows Start menu and wait until it has switched off.
+6. Turn off the side projectors with the lower switch on the pilot's side.
+7. Turn off the power supply with the upper switch at the back of the pilot's side.
+8. Unplug both power leads if the simulator is being left.
+
 # Windows and simulator
 
 The Windows PC runs the simulator and a **bridge program** that turns simulator variables into UDP text packets for the Arduino boards. Switch inputs travel the other way as joystick buttons.
