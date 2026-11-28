@@ -84,20 +84,22 @@ Script: `"Start Jet Ranger.bat" -Simulator P3D` (or `FSX`).
 
 ## Prepar3D v5 camera views
 
-These are the four active views of the scenario Prepar3D v5 is set to load on SIM-21 (`DodoSim 206 Low Skid ZK-HQT - 2026-11-26 12-44-05`, titled *TEST 2*), read on 29 November 2026. All four use custom cameras made from the **Cockpit** camera.
+These are the four active views of the scenario Prepar3D v5 is set to load on SIM-21 (`DodoSim 206 Low Skid ZK-HQT View Layout - 2026-11-29 -08-20`), as saved at 8:21 am on 29 November 2026. All four use the **Cockpit** camera with the angles below; the custom camera names are the ones the view launcher applies.
 
 | View | Window title | Custom camera | Screen | Pitch | Heading | Bank | Zoom |
 |---|---|---|---|---|---|---|---|
-| Forward (main view) | Cockpit - View 00 | `FORWARD` | 2 | 5 | 0 | 0 | 0.30 |
+| Forward (main view) | Cockpit - View 00 | `FORWARD` | 2 | 11 | 0 | 0 | 0.30 |
 | Chin (lower monitor) | Chin View | `CHIN` | 1 | 47 | 13 | 0 | 0.30 |
 | Right | Right View | `RIGHT` | 3 | 0 | 85 | 0 | 0.30 |
-| Left | Left View | `LEFT` | 4 | 0 | -85 | 1 | 0.30 |
+| Left | Left View | `LEFT` | 4 | 4 | -85 | 1 | 0.30 |
+
+> The custom camera `RIGHT` (saved at 8:15 am the same day) has a pitch of **4**, but the scenario saved the Right View with a pitch of **0**. Loading the scenario gives 0; running the view launcher applies the custom camera, giving 4. The other three views match their custom cameras.
 
 - Angles are in degrees. A **positive pitch looks down**; a **positive heading looks right** and a negative one left.
 - No view has a position offset (translation 0, 0, 0) or its own field of view setting (0, 0: the zoom sets it). The sensor mode is 0 (normal) and the HDR and FXAA effects are on.
 - **Screen** is the number the view launcher uses (`P3DViewLauncher.exe --screens` lists them, `--identify` shows them). The numbers change if Windows renumbers the monitors.
 
-The same values are kept in two places:
+The angles and zoom are kept in two places:
 
 | File | Order of the angles |
 |---|---|
@@ -105,6 +107,57 @@ The same values are kept in two places:
 | The scenario `.fxml` file in `Documents\Prepar3D v5 Files` (`Rotation`, `Zoom`) | pitch, **heading**, bank |
 
 To open the views and place them on their monitors, load a flight and run `P3DViewLauncher.exe` (in `C# Code\P3DViewLauncher`); its `views.txt` shows `RIGHT`, `LEFT` and `CHIN` full screen and sets `FORWARD` on the main view. This scenario also saves the three extra view windows, so Prepar3D may open them itself when it loads; the launcher then moves the windows that are already open.
+
+## MSFS 2024 camera views
+
+These are the settings read from SIM-21 on 29 November 2026 (as MSFS 2024 saved them at 8:54 am). The main view is the helicopter's **pilot camera**; the other three are MSFS extra windows, whose angles are **added to** the pilot view.
+
+| View | MSFS setting | Screen | Pitch | Heading | Bank | Zoom |
+|---|---|---|---|---|---|---|
+| Forward (main view) | Pilot camera (`InitialPbh`) | 2 | -11 | 0 | 0 | 0.39 CowanSim, 0.647 FlyInside |
+| Chin (lower monitor) | `WindowCustom2` | 1 | -36 | 13 | 0 | not set per window |
+| Right | `WindowCustom0` | 3 | 0 | 85 | -11 | not set per window |
+| Left | `WindowCustom1` | 4 | -4 | -85 | 11 | not set per window |
+
+- Angles are in degrees. In MSFS a **negative pitch looks down** (the opposite of Prepar3D); a positive heading looks right.
+- Chin: the window's -36 added to the pilot view's -11 gives the 47 degrees down used in Prepar3D.
+- The side windows' bank of -11 and 11 keeps the earlier tilt correction for a pilot view that is pitched down. Adjust by eye if the horizon is not level.
+- **Screen** uses the view launcher's screen numbers (see Prepar3D v5 camera views).
+
+Windows as MSFS saved them:
+
+| MSFS window | Monitor in the file | Position (x, y) | Saved size | `Windowed` | `FullscreenBorderless` |
+|---|---|---|---|---|---|
+| Main | 1 | -986, -1057 | 1920 x 1057 | 1 | 0 |
+| `WindowCustom0` (right) | 2 | 934, -1057 | 1920 x 1057 | 1 | 1 |
+| `WindowCustom1` (left) | 3 | -2683, -900 | 1445 x 746 | 0 | 1 |
+| `WindowCustom2` (chin) | 0 | 0, 23 | 1280 x 777 | 1 | 0 |
+
+The pilot camera of each helicopter (`[CAMERADEFINITION.0]` in its `cameras.cfg`), moved forward so that the cockpit interior is behind the view:
+
+| Aircraft | `InitialXyz` (right, up, forward, metres) | Was | `InitialPbh` | Was |
+|---|---|---|---|---|
+| CowanSim 206B3 | 0, 0, 3.0 | 0, 0, 0 | -11, 0, 0 | -10, 0, 0 |
+| FlyInside B206 | 0.6, 0.0, 4.1 | 0.6, 0.0, 1.1 | -11, 0, 0 | -15, 0, 0 |
+
+### How the views were laid out
+
+The three extra windows already existed in MSFS (forum reports place the command under General Options, Experimental). The angles were then set in the files, with MSFS **closed**:
+
+1. Took the Prepar3D angles above as the target.
+2. Backed up `UserCfg.opt`, and each helicopter's `cameras.cfg` and `layout.json`, to `Documents\MSFS view backups\2026-11-29 original`. The files in the aircraft folders are encrypted, so they were copied by reading and rewriting their contents (an ordinary file copy fails).
+3. In `UserCfg.opt`, changed the three `CameraDegRotationAdd` lines (pitch, heading, bank). Before: right 0, 90.6, -11.1; left 0, -90.6, 11.6; chin -33.5, 24.6, 0.
+4. In each helicopter's `cameras.cfg`, moved the pilot camera 3 metres forward (`InitialXyz`) and set `InitialPbh` to -11, 0, 0.
+5. In each `layout.json`, updated the recorded size of `cameras.cfg` to match the edited file.
+6. Started MSFS. The window positions were not edited; the table above shows where MSFS saved them afterwards.
+
+| File | Folder |
+|---|---|
+| `UserCfg.opt` | `%LocalAppData%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalCache` |
+| CowanSim `cameras.cfg` | the same folder, then `Packages\Community\CowanSim_206B3_v2_1\SimObjects\Airplanes\Helicopter_206B3` |
+| FlyInside `cameras.cfg` | the same folder, then `Packages\Community\flyinside-b206\SimObjects\Airplanes\b206` |
+
+> An aircraft update can undo the camera change. The FlyInside floats version, the VR camera and the other cameras were not changed. To go back, restore the backed up files with MSFS closed. How the views look in the simulator, including whether the interior is fully hidden, has not yet been recorded.
 
 ## DCS World
 
