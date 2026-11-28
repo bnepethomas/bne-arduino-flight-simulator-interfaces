@@ -78,9 +78,33 @@ Script: `"Start Jet Ranger.bat" -Simulator MSFS`.
 4. The panel's joystick buttons must be bound to the DS206 events in FSUIPC (see Installing the DodoSim event file); without that nothing happens in the simulator when you press a switch.
 5. The GPS interface takes the position, altitude, airspeed and heading from FSUIPC offsets and the simulator's UTC time from FSUIPC.
 6. To see the DodoSim's SAS on the Auto Pilot panel it must be enabled in the DodoSim's systems first (the DodoSim 206 V2 Settings window; see the Auto Pilot and Audio panel LEDs in the Radio controller chapter).
-7. With the FSUIPC bridge running: **`*` on the Upper keypad toggles the ATC menu**, the **ADF keypad sets the squawk code** (four digits 0 to 7, then `#`), and the **ADF knobs set the ADF frequency** in the simulator, which the ADF display follows. The radio's NAV displays follow the simulator's active NAV frequencies and the DME display shows the DME station, distance, speed and time. The bridge window shows what it last received from the keypad and the ADF knobs.
+7. With the FSUIPC bridge running: the `*` key on the Upper keypad **toggles the ATC menu**, the **ADF keypad sets the squawk code** (four digits 0 to 7, then `#`), and the **ADF knobs set the ADF frequency** in the simulator, which the ADF display follows. The radio's NAV displays follow the simulator's active NAV frequencies and the DME display shows the DME station, distance, speed and time. The bridge window shows what it last received from the keypad and the ADF knobs.
 
 Script: `"Start Jet Ranger.bat" -Simulator P3D` (or `FSX`).
+
+## Prepar3D v5 camera views
+
+These are the four active views of the scenario Prepar3D v5 is set to load on SIM-21 (`DodoSim 206 Low Skid ZK-HQT - 2026-11-26 12-44-05`, titled *TEST 2*), read on 29 November 2026. All four use custom cameras made from the **Cockpit** camera.
+
+| View | Window title | Custom camera | Screen | Pitch | Heading | Bank | Zoom |
+|---|---|---|---|---|---|---|---|
+| Forward (main view) | Cockpit - View 00 | `FORWARD` | 2 | 5 | 0 | 0 | 0.30 |
+| Chin (lower monitor) | Chin View | `CHIN` | 1 | 47 | 13 | 0 | 0.30 |
+| Right | Right View | `RIGHT` | 3 | 0 | 85 | 0 | 0.30 |
+| Left | Left View | `LEFT` | 4 | 0 | -85 | 1 | 0.30 |
+
+- Angles are in degrees. A **positive pitch looks down**; a **positive heading looks right** and a negative one left.
+- No view has a position offset (translation 0, 0, 0) or its own field of view setting (0, 0: the zoom sets it). The sensor mode is 0 (normal) and the HDR and FXAA effects are on.
+- **Screen** is the number the view launcher uses (`P3DViewLauncher.exe --screens` lists them, `--identify` shows them). The numbers change if Windows renumbers the monitors.
+
+The same values are kept in two places:
+
+| File | Order of the angles |
+|---|---|
+| `%AppData%\Lockheed Martin\Prepar3D v5\CustomCameras.xml` (`OffsetPBH`, `Zoom`) | pitch, **bank**, heading |
+| The scenario `.fxml` file in `Documents\Prepar3D v5 Files` (`Rotation`, `Zoom`) | pitch, **heading**, bank |
+
+To open the views and place them on their monitors, load a flight and run `P3DViewLauncher.exe` (in `C# Code\P3DViewLauncher`); its `views.txt` shows `RIGHT`, `LEFT` and `CHIN` full screen and sets `FORWARD` on the main view. This scenario also saves the three extra view windows, so Prepar3D may open them itself when it loads; the launcher then moves the windows that are already open.
 
 ## DCS World
 
