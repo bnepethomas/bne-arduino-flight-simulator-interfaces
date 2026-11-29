@@ -283,7 +283,7 @@ FSUIPC keeps its button, switch and axis assignments in one `.ini` file, so movi
 1. Close the simulator on both computers first. FSUIPC rewrites its `.ini` when it exits, and would overwrite a file copied in while it was running.
 2. Find the file. For Prepar3D and FSX it is `FSUIPC.ini` in the simulator's `Modules` folder (the same place as `DODSIM206V2.EVT`; the name follows the FSUIPC version, for example `FSUIPC4.ini` or `FSUIPC6.ini`). For MSFS it is `FSUIPC7.ini` in the folder FSUIPC7 was installed to.
 3. On the destination computer, make a copy of the existing `.ini` first.
-4. Copy the `.ini` across (a USB stick or a shared folder will do). If you edited `DODSIM206V2.EVT`, copy that too. The master copy is kept in the repository's `FSUIPC Configurations` folder.
+4. Copy the `.ini` across (a USB stick or a shared folder will do). If you edited `DODSIM206V2.EVT`, copy that too. The master copy is kept in the repository's `Jet Ranger\Configurations\FSUIPC` folder.
 5. Start the simulator, open FSUIPC and check the **Buttons + Switches** tab by operating a few switches.
 
 **Joystick letters.** FSUIPC refers to each controller by a letter (A, B, C and so on) tied to the device's name and ID. The `.ini` file has a `[JoyNames]` section that lists the letters, and the `[Buttons]`, `[Axes]` and `[Keys]` sections use them. On the other computer the same controllers may come up in a different order or with different IDs, so assignments can end up on the wrong device. Compare `[JoyNames]` with what FSUIPC shows on its joystick tabs and correct the letters in the file, or set the buttons again. The four virtual joysticks from the USB HID board are the ones most likely to change places.
