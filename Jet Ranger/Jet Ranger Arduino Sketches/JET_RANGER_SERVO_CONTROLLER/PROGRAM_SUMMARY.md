@@ -176,8 +176,10 @@ at the top of this file.)
 | 14 | Green status LED |
 | 15 | Red status LED (flashes while Ethernet link comes up) |
 | 53 | W5500 Ethernet shield manual reset (`ES1_RESET_PIN`) |
-| 26 | Attitude Pitch servo (`PITCH_PORT` - its `#define` comment still says "Using Gas Producer Port for the moment", a leftover from before that servo was removed) |
-| 27 | Attitude Bank/Roll servo (`ROLL_PORT` - same leftover-comment situation, "Using Radar Alt Port for the moment") |
+| 26 | Attitude Pitch servo (`PITCH_PORT`, PCB net PWM_PITCH, connector J42 PITCH) |
+| 27 | Attitude Bank/Roll servo (`ROLL_PORT`, PCB net PWM_ROLL, connector J43 ROLL) |
+| 28 | Turn needle servo (`TURN_PORT`, PCB net PWM_ELEC_LOAD, connector J44 ELEC_LOAD), build 7 |
+| 29 | Slip ball servo (`SLIP_PORT`, PCB net PWM_FUEL_LOAD, connector J45 FUEL_LOAD), build 7 |
 | A1 | Engine Out warning lamp |
 | A2 | Rotor RPM Low warning lamp |
 | A3 | Transmission Oil Pressure warning lamp |
@@ -292,3 +294,20 @@ While the start-up hold is on **all 15 warning lamps stay lit**: every lamp writ
 While the start-up hold is on the backlight is **100 percent** (`STARTUP_BACKLIGHT_PWM` 255), whatever brightness was commanded or is the default, and a `C,B` command received during the hold does not change it. When the hold ends (the Stepper controller's `STARTUPDONE`, or the 180 second failsafe) the commanded level becomes **70 percent** (`AFTER_STARTUP_BACKLIGHT_PWM` 179) and the backlight goes **off**; it comes back at 70 percent when the bridge sends `BPWR:1`, unless a `C,B` command has set another level. This replaces the earlier hold level (the commanded or default level) described above. Build 5: compiled at 27,886 bytes flash (10%), 2,673 bytes RAM (32%); not flashed or tested on the board yet.
 
 **Build 6 (8 November 2026): no more "Received a MSFS Packet" debug line.** The board no longer sends `Received a MSFS Packet` to the debug stream for every UDP data packet (about ten a second); the line is commented out, as it already is on the Radio controller. Nothing else changes. Compiled at 27,834 bytes flash (10%) and 2,649 bytes RAM (32%); not flashed yet.
+
+## Turn and slip indicator (build 7, 29 November 2026)
+
+The turn needle and slip ball are driven by two servos on the PCB's two unused servo ports: the **turn needle on J44 ELEC_LOAD (D28)** and the **slip ball on J45 FUEL_LOAD (D29)**. Both work like the pitch and bank servos: they ease one step every 5 ms towards their target, detach after 1 second without movement, and go back to centre when the no-data watchdog fires.
+
+| Code | Meaning |
+|---|---|
+| `TURN` | Turn needle in degrees per second, right turn positive (3 = standard rate, the 2-minute mark), through `TURN_DEG_TABLE` |
+| `SLIP` | Slip ball in percent of full deflection, -100 (left) to +100 (right), through `SLIP_PCT_TABLE` |
+| `TURNRAW`, `SLIPRAW` | Raw servo position 0 to 180, bypassing the tables, for calibration |
+| `C,SWINGTURN:1`, `C,SWINGSLIP:1` | Sweep the servo from end to end and back, then centre it |
+
+**The tables are first guesses** (90 = centre, 30 and 150 the ends, with plus or minus 6 degrees per second and plus or minus 100 percent at the ends), as are the matching `aServMinPosition`, `aServMaxPosition` and `aServZeroPosition` entries. Calibrate them on the bench with `TURNRAW` and `SLIPRAW`: find the positions where the needle sits on each standard-rate mark and centred, and where the ball sits centred and at each end, and enter them. If a needle moves the wrong way, swap the two end positions. At power-up the two servos are only centred, not swept.
+
+All four bridges send `TURN` and `SLIP` in the servo packet: FSUIPC from offsets `0x037C` (turn rate, 512 = standard rate) and `0x0380` (ball, -1 to +1), MSFS from `TURN INDICATOR RATE` and `TURN COORDINATOR BALL`, DCS from the UH-1H's `TURN_PTR` and `SIDESLIP` (scale and sign provisional), and X-Plane from the yaw rate `sim/flightmodel/position/R` and `sim/cockpit2/gauges/indicators/slip_deg` (10 degrees taken as full deflection; scale and sign unchecked).
+
+Compiled with avr-gcc 14.1 against ArduinoCore-avr at 37,280 bytes flash and 3,545 bytes RAM (build 6 measured the same way: 34,960 and 3,415); not flashed or tested on the board yet.

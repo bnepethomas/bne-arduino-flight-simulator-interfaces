@@ -18,7 +18,7 @@ namespace DCSBiosBridge
         };
 
         public static readonly string[] ServoLamps = { "EOUT", "TOPW", "BHOT", "EC", "BD", "GENF", "TOTW", "RLOW", "FFLTR", "BTMP", "TC", "TRC", "FPMP", "LOWF", "SCF" };
-        static readonly string[] ServoTokens = { "PITCH", "BANK" };
+        static readonly string[] ServoTokens = { "PITCH", "BANK", "TURN", "SLIP" };
         static readonly string[] StepperTokens = { "IAS", "VSI", "AGL", "FUEL", "TQ", "ITT", "N1" };
         static readonly string[] DualTokens = { "ALT", "RPMR", "RPME", "OILT", "OILP", "XMSNT", "XMSNP", "FUELLOAD", "ELECTRICALLOAD", "TEMP", "ZULU" };
         static readonly string[] RadioTokens = { "C1A", "C1S", "C2A", "C2S", "APHDG", "APCRS", "APIAS", "APVS", "APALT" };

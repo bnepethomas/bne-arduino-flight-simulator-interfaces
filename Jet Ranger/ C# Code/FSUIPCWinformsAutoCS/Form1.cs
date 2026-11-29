@@ -71,6 +71,9 @@ namespace FSUIPCTest
 
         private Offset<double> attitudePitch = new Offset<double>(0x2F70);
         private Offset<double> attitudeBank = new Offset<double>(0x2F78);
+        // Turn and slip indicator (Servo board turn needle and slip ball, on the ELEC LOAD and FUEL LOAD servo ports D28 and D29).
+        private Offset<short> turnRate = new Offset<short>(0x037C);     // turn needle: 0 = no turn, -512 / +512 = 2-minute (standard-rate, 3 degrees per second) turn left / right
+        private Offset<float> slipBall = new Offset<float>(0x0380);     // slip ball: -1.0 full left to +1.0 full right
 
         private readonly Offset<long> _annunciators = new Offset<long>(0x2F28);
 
@@ -1121,9 +1124,13 @@ namespace FSUIPCTest
                         // BANK_DEG_TABLE convert to servo positions) plus the lamp codes.
                         // Pitch is negated exactly as PITCH_Process() did (FSUIPC pitch is
                         // positive nose-down; the servo table is positive nose-up).
+                        // TURN is the turn needle in degrees per second (offset 0x037C: 512 = standard rate, 3 degrees per second) and SLIP the
+                        // slip ball in percent of full deflection (offset 0x0380: -1.0 to +1.0), for the turn needle and slip ball servos.
                         string servoPayload = "D,BPWR:" + (mainBusVoltageValue >= 20 ? "1" : "0")   // backlight power
                             + ",PITCH:" + f1(-sFrontPanel.ATTITUDE_INDICATOR_PITCH_DEGREES)
                             + ",BANK:" + f1(sFrontPanel.ATTITUDE_INDICATOR_BANK_DEGREES)
+                            + ",TURN:" + f1(turnRate.Value * 3.0 / 512.0)
+                            + ",SLIP:" + f0(Math.Max(-100.0, Math.Min(100.0, slipBall.Value * 100.0)))
                             + lampPayload;
                         Byte[] servoSendData = Encoding.ASCII.GetBytes(servoPayload);
                         targets.Send(frontPanelClient, servoSendData);

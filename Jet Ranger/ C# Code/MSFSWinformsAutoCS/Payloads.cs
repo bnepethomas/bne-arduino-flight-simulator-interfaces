@@ -13,6 +13,8 @@ namespace MSFSWinformsAutoCS
         public double RadarAltFeet;
         public double PitchDegrees;          // as the sim reports it (positive = nose down)
         public double BankDegrees;
+        public double TurnRateDegPerSec;     // turn needle: degrees per second, right turn positive (3 = standard rate)
+        public double SlipPercent;           // slip ball: percent of full deflection, -100 (left) to +100 (right)
         public double RotorRpmPct;
         public double EngineRpmPct;          // GENERAL ENG PCT MAX RPM (turbine speed)
         public double TorquePct;
@@ -150,11 +152,13 @@ namespace MSFSWinformsAutoCS
             return sb.ToString();
         }
 
-        // Servo board (.102): attitude pitch/bank in degrees to one decimal plus the lamp codes.
+        // Servo board (.102): attitude pitch/bank in degrees to one decimal, the turn needle (degrees per second) and slip ball
+        // (percent of full deflection), plus the lamp codes.
         // Pitch is negated: the sim reports nose-down positive, the servo table is nose-up positive.
         public static string Servo(SimSnapshot s)
             => "D,BPWR:" + (GaugesPowered(s) ? "1" : "0")      // backlight on only while the main bus is 20 V or more
-             + ",PITCH:" + F1(-s.PitchDegrees) + ",BANK:" + F1(s.BankDegrees) + LampPayload(s);
+             + ",PITCH:" + F1(-s.PitchDegrees) + ",BANK:" + F1(s.BankDegrees)
+             + ",TURN:" + F1(s.TurnRateDegPerSec) + ",SLIP:" + F0(Math.Clamp(s.SlipPercent, -100, 100)) + LampPayload(s);
 
         // ADF Controller (.107): backlight power only (it also feeds the board's no-data timeout).
         // The ADF controller (.107): backlight power and the simulator's ADF frequency (kHz) for its display (left out when the simulator reports none).

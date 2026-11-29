@@ -150,7 +150,7 @@ char outpacketBuffer[1000];  //buffer to store the outgoing data
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 #define FIRMWARE_NAME "Servo Controller"
 #define FIRMWARE_VERSION "1.0"
-#define FIRMWARE_BUILD 6
+#define FIRMWARE_BUILD 7
 
 String firmwareText() {
   return String(F(FIRMWARE_NAME " firmware ")) + F(FIRMWARE_VERSION) + F(" build ") + String(FIRMWARE_BUILD) + F(" compiled ") + F(__DATE__ " " __TIME__);
@@ -297,29 +297,38 @@ bool powerAvailable = true;
 
 Servo ROLL_SERVO;
 Servo PITCH_SERVO;
+Servo TURN_SERVO;
+Servo SLIP_SERVO;
 
 
 
 
 
-#define PITCH_PORT 26  // Using Gas Producer Port for the moment
-#define ROLL_PORT 27   // Using Radar Alt Port for the moment
+#define PITCH_PORT 26  // PCB: D26 = PWM_PITCH (J42 PITCH)
+#define ROLL_PORT 27   // PCB: D27 = PWM_ROLL (J43 ROLL)
+// Turn and slip indicator, on the two servo ports that were unused: the turn needle on the ELEC LOAD port and the slip ball on the FUEL LOAD port.
+#define TURN_PORT 28   // PCB: D28 = PWM_ELEC_LOAD (J44 ELEC_LOAD)
+#define SLIP_PORT 29   // PCB: D29 = PWM_FUEL_LOAD (J45 FUEL_LOAD)
 
 
 enum Servos {
   AttitudeIndicatorBankDegrees,
   AttitudeIndicatorPitchDegrees,
+  TurnIndicatorRate,
+  SlipIndicatorBall,
   Number_of_Servos
 };
 
-//                       BANK PITCH
-int aServMinPosition[] = { 5, 166 };
-int aServMaxPosition[] = { 179, 70 };
-int aServZeroPosition[] = { 93, 113 };
-int aServoPosition[] = { 000, 000 };
-int aTargetServoPosition[] = { 444, 555 };
-long aServoLastupdate[] = { 000, 000 };
-bool aServoIdle[] = { 0, 0 };
+// TURN and SLIP: FIRST-GUESS positions (90 = centre, +-60 either side), not yet measured on the bench. Calibrate them as described at TURN_DEG_TABLE
+// below, then put the measured end and centre positions here too, so the self-test sweeps and the no-data reset use the same numbers.
+//                       BANK PITCH TURN SLIP
+int aServMinPosition[] = { 5, 166, 30, 30 };
+int aServMaxPosition[] = { 179, 70, 150, 150 };
+int aServZeroPosition[] = { 93, 113, 90, 90 };
+int aServoPosition[] = { 000, 000, 000, 000 };
+int aTargetServoPosition[] = { 444, 555, 90, 90 };
+long aServoLastupdate[] = { 000, 000, 000, 000 };
+bool aServoIdle[] = { 0, 0, 0, 0 };
 
 
 
@@ -447,6 +456,60 @@ void SetROLL(int TargetValue) {
 
 
 
+// Turn needle: degrees per second (right turn positive, 3 = standard rate, the "2 MIN" mark) to servo position. Ball: percent of full deflection
+// (right positive) to servo position. Both tables are FIRST GUESSES, a straight line through the centre at 90: measure them on the bench with the raw
+// codes TURNRAW and SLIPRAW (e.g. D,TURNRAW:120), which bypass the tables, and enter the positions where the needle sits on the standard-rate marks and
+// the ball sits centred and against each end. If a needle moves the wrong way, swap the two end positions. Sorted ascending by the first number.
+const DegToServoPosEntry TURN_DEG_TABLE[] = {
+  { -6, 30 },
+  { 0, 90 },
+  { 6, 150 },
+};
+const int TURN_DEG_TABLE_SIZE = sizeof(TURN_DEG_TABLE) / sizeof(TURN_DEG_TABLE[0]);
+
+const DegToServoPosEntry SLIP_PCT_TABLE[] = {
+  { -100, 30 },
+  { 0, 90 },
+  { 100, 150 },
+};
+const int SLIP_PCT_TABLE_SIZE = sizeof(SLIP_PCT_TABLE) / sizeof(SLIP_PCT_TABLE[0]);
+
+// Linear interpolation in a DegToServoPosEntry table, clamped to its ends (the same rule as pitchDegToServoPos() and bankDegToServoPos()).
+int tableToServoPos(const DegToServoPosEntry* table, int size, float x) {
+  if (x <= table[0].deg) return table[0].pos;
+  if (x >= table[size - 1].deg) return table[size - 1].pos;
+  for (int i = 0; i < size - 1; i++) {
+    long lo = table[i].deg;
+    long hi = table[i + 1].deg;
+    if (x >= lo && x <= hi) {
+      return table[i].pos + (int)round((double)(x - lo) * (table[i + 1].pos - table[i].pos) / (double)(hi - lo));
+    }
+  }
+  return table[0].pos;
+}
+
+// Turn needle
+void SetTURN(int TargetValue) {
+  if (TURN_SERVO.attached() == false) {
+    TURN_SERVO.attach(TURN_PORT);
+  }
+  aServoLastupdate[TurnIndicatorRate] = millis();
+  aServoIdle[TurnIndicatorRate] = false;
+
+  TURN_SERVO.write(TargetValue);
+}
+
+// Slip ball
+void SetSLIP(int TargetValue) {
+  if (SLIP_SERVO.attached() == false) {
+    SLIP_SERVO.attach(SLIP_PORT);
+  }
+  aServoLastupdate[SlipIndicatorBall] = millis();
+  aServoIdle[SlipIndicatorBall] = false;
+
+  SLIP_SERVO.write(TargetValue);
+}
+
 void UpdateServoPos() {
   bool positionUpdated = false;
 
@@ -469,6 +532,12 @@ void UpdateServoPos() {
           break;
         case AttitudeIndicatorPitchDegrees:
           SetPITCH(aServoPosition[AttitudeIndicatorPitchDegrees]);
+          break;
+        case TurnIndicatorRate:
+          SetTURN(aServoPosition[TurnIndicatorRate]);
+          break;
+        case SlipIndicatorBall:
+          SetSLIP(aServoPosition[SlipIndicatorBall]);
           break;
         default:
           break;
@@ -563,6 +632,26 @@ void CheckServoIdleTime() {
       }
       aServoIdle[AttitudeIndicatorBankDegrees] = true;
       SendDebug("Detaching Roll Servo");
+    }
+  };
+
+  // TURN (no debug message: the turn needle moves and rests often)
+  if (aServoIdle[TurnIndicatorRate] == false) {
+    if ((millis() - aServoLastupdate[TurnIndicatorRate]) >= ServoIdleTime) {
+      if (TURN_SERVO.attached() == true) {
+        TURN_SERVO.detach();
+      }
+      aServoIdle[TurnIndicatorRate] = true;
+    }
+  };
+
+  // SLIP
+  if (aServoIdle[SlipIndicatorBall] == false) {
+    if ((millis() - aServoLastupdate[SlipIndicatorBall]) >= ServoIdleTime) {
+      if (SLIP_SERVO.attached() == true) {
+        SLIP_SERVO.detach();
+      }
+      aServoIdle[SlipIndicatorBall] = true;
     }
   };
 }
@@ -722,6 +811,18 @@ void HandleOutputValuePair(String str) {
     } else if (ParameterName == "PITCHRAW") {
       // Distinct raw-position code, bypassing pitchDegToServoPos() above.
       aTargetServoPosition[AttitudeIndicatorPitchDegrees] = ParameterValue.toInt();
+    } else if (ParameterName == "TURN") {
+      // Turn needle in degrees per second (right positive, 3 = standard rate), through TURN_DEG_TABLE.
+      aTargetServoPosition[TurnIndicatorRate] = tableToServoPos(TURN_DEG_TABLE, TURN_DEG_TABLE_SIZE, ParameterValue.toFloat());
+    } else if (ParameterName == "SLIP") {
+      // Slip ball in percent of full deflection (right positive), through SLIP_PCT_TABLE.
+      aTargetServoPosition[SlipIndicatorBall] = tableToServoPos(SLIP_PCT_TABLE, SLIP_PCT_TABLE_SIZE, ParameterValue.toFloat());
+    } else if (ParameterName == "TURNRAW") {
+      // Raw servo position for calibrating the turn needle (bypasses TURN_DEG_TABLE).
+      aTargetServoPosition[TurnIndicatorRate] = constrain(ParameterValue.toInt(), 0, 180);
+    } else if (ParameterName == "SLIPRAW") {
+      // Raw servo position for calibrating the slip ball (bypasses SLIP_PCT_TABLE).
+      aTargetServoPosition[SlipIndicatorBall] = constrain(ParameterValue.toInt(), 0, 180);
     } else if (ParameterName == "RLOW") {
       if (Rotor_RPM_Low != ParameterValue) {
         //SendDebug("Rotor Low RPM changed");
@@ -930,6 +1031,23 @@ void swingBank() {
   SendDebug("End Bank swing");
 }
 
+// Turn needle and slip ball self-test sweeps (C,SWINGTURN:1 and C,SWINGSLIP:1, value ignored): min to max and back, then park at zero, as above.
+void swingServo(int idx, void (*setter)(int), const char* name) {
+  SendDebug(String("Start ") + name + " swing");
+  for (int i = 0; i <= 100; i++) {
+    setter(int(map(i, 0, 100, long(aServMinPosition[idx]), long(aServMaxPosition[idx]))));
+    delay(10);
+  }
+  for (int i = 100; i >= 0; i--) {
+    setter(int(map(i, 0, 100, long(aServMinPosition[idx]), long(aServMaxPosition[idx]))));
+    delay(10);
+  }
+  setter(aServZeroPosition[idx]);
+  aServoPosition[idx] = aServZeroPosition[idx];
+  aTargetServoPosition[idx] = aServZeroPosition[idx];
+  SendDebug(String("End ") + name + " swing");
+}
+
 // ###################### Remote reset over UDP ######################
 // UDP control packet "C,RESET:1" reboots this board (value ignored). Done with
 // the AVR watchdog, which resets the whole chip: debug message, a short delay so
@@ -985,6 +1103,10 @@ void HandleControlString(String str) {
       swingPitch();
     } else if (command == "SWINGBANK") {
       swingBank();
+    } else if (command == "SWINGTURN") {
+      swingServo(TurnIndicatorRate, SetTURN, "Turn");
+    } else if (command == "SWINGSLIP") {
+      swingServo(SlipIndicatorBall, SetSLIP, "Slip");
     } else if (command == "VERSION") {
       SendDebug(firmwareText());
     } else if (command == "RESET") {
@@ -1215,6 +1337,9 @@ void setup() {
     }
     SetPITCH(aServZeroPosition[AttitudeIndicatorPitchDegrees]);
     SetROLL(aServZeroPosition[AttitudeIndicatorBankDegrees]);
+    // The turn needle and slip ball are not swept at power-up (C,SWINGTURN:1 and C,SWINGSLIP:1 do that); they are only centred.
+    SetTURN(aServZeroPosition[TurnIndicatorRate]);
+    SetSLIP(aServZeroPosition[SlipIndicatorBall]);
     // Let the servos finish travelling back before setup ends.
     delay(500);
 

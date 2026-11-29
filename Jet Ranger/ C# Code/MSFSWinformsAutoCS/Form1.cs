@@ -109,6 +109,9 @@ namespace MSFSWinformsAutoCS
             ("ZULU YEAR", "number"),
             ("ZULU MONTH OF YEAR", "number"),
             ("ZULU DAY OF MONTH", "number"),
+            // Turn and slip indicator for the Servo board (turn needle and slip ball servos on the ELEC LOAD and FUEL LOAD ports, D28 and D29).
+            ("TURN INDICATOR RATE", "degrees per second"),
+            ("TURN COORDINATOR BALL", "position 128"),
         };
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
@@ -159,6 +162,8 @@ namespace MSFSWinformsAutoCS
             public double ZULU_YEAR;
             public double ZULU_MONTH_OF_YEAR;
             public double ZULU_DAY_OF_MONTH;
+            public double TURN_INDICATOR_RATE;
+            public double TURN_COORDINATOR_BALL;
         }
 
         // The autopilot and audio panel LEDs (Radio controller's MAX7219) are read through two separate, slower requests, so a
@@ -741,6 +746,8 @@ namespace MSFSWinformsAutoCS
             RadarAltFeet = d.PLANE_ALT_ABOVE_GROUND,
             PitchDegrees = d.ATTITUDE_INDICATOR_PITCH_DEGREES,
             BankDegrees = d.ATTITUDE_INDICATOR_BANK_DEGREES,
+            TurnRateDegPerSec = d.TURN_INDICATOR_RATE,
+            SlipPercent = d.TURN_COORDINATOR_BALL / 127.0 * 100.0,
             // The aircraft's own L:var when it has one (non-zero), else the standard SimVar.
             RotorRpmPct = d.L_AIRCRAFT_ROTOR_RPM_PERCENT > 0 ? d.L_AIRCRAFT_ROTOR_RPM_PERCENT : d.ROTOR_RPM_PCT_1,
             EngineRpmPct = d.L_AIRCRAFT_ENGINE_1_TURBINE_N2_SMOOTH > 0 ? d.L_AIRCRAFT_ENGINE_1_TURBINE_N2_SMOOTH : d.GENERAL_ENG_PCT_MAX_RPM_1,
@@ -954,6 +961,8 @@ namespace MSFSWinformsAutoCS
                 "Radio Altimeter: " + s.RadarAltFeet.ToString("F2", inv) + " Feet" + nl +
                 "Attitude Pitch: " + s.PitchDegrees.ToString("F2", inv) + " Degrees" + nl +
                 "Attitude Bank: " + s.BankDegrees.ToString("F2", inv) + " Degrees" + nl +
+                "Turn Rate: " + s.TurnRateDegPerSec.ToString("F1", inv) + " Degrees/Second" + nl +
+                "Slip Ball: " + s.SlipPercent.ToString("F0", inv) + " %" + nl +
                 "Main Bus Voltage: " + s.MainBusVolts.ToString("F1", inv) + " V" + nl +
                 "Avionics Bus Voltage: " + s.AvionicsBusVolts.ToString("F1", inv) + " V" + nl +
                 "Outside Air Temperature: " + s.AmbientCelsius.ToString("F0", inv) + " C" + nl +
