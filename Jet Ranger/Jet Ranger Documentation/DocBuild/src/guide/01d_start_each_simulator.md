@@ -172,6 +172,54 @@ The three extra windows already existed in MSFS (forum reports place the command
 
 Script: `"Start Jet Ranger.bat" -Simulator DCS -DcsTimeZone 4`.
 
+## DCS World camera views
+
+DCS draws all four screens in **one window** and splits it into viewports with a *monitor setup* file. The setup **JetRanger P3D views** gives the Huey views based on the Prepar3D camera angles. These are the settings read from SIM-21 on 29 November 2026.
+
+| View | Viewport | Screen | Window x, y | Size | `viewDx` | `viewDy` | Looks |
+|---|---|---|---|---|---|---|---|
+| Forward | `CENTER` | 2 | 1920, 0 | 1920 x 1080 | 0 | -0.192 | Ahead, 11 down |
+| Chin | `CHIN` | 1 | 2906, 1080 | 1920 x 1080 | 0.2269 | -0.8203 | 13 left, 47 down |
+| Left | `LEFT` | 4 | 0, 0 | 1920 x 1080 | 1.4835 | 0 | 85 left, level |
+| Right | `RIGHT` | 3 | 3840, 0 | 1920 x 1080 | -1.4835 | -0.0698 | 85 right, 4 down |
+
+- `viewDx` and `viewDy` are angles in **radians** because each viewport has `useAbsoluteAnglesShift = true`. A negative `viewDy` looks down. A **positive `viewDx` looks left**: the side views came out swapped until their values were exchanged.
+- The chin viewport also has `useAbsoluteFOV = true` and `FOV = 1.56` (radians). The other three use the simulator's zoom.
+- **Screen** uses the view launcher's screen numbers (see Prepar3D v5 camera views).
+
+> Two angles differ from Prepar3D. The chin looks 13 degrees **left**, where Prepar3D looks 13 degrees right (set `viewDx = -0.2269` to match). The side pitches moved with the swap: in Prepar3D the left view is 4 down and the right view level (exchange the two `viewDy` values to match). The views were accepted as they are.
+
+DCS options used with this setup:
+
+| Option (Options, System) | Value |
+|---|---|
+| Monitors | JetRanger P3D views |
+| Resolution | 5760 x 2160 |
+| Full screen | Off |
+
+The setup expects all four monitors at **1920 x 1080**: three side by side, with the lower one below them, its left edge about 2906 pixels from the left edge of the left monitor. If Windows rearranges or resizes the monitors, the chin viewport has to be moved to match.
+
+| File | Where | Purpose |
+|---|---|---|
+| `JetRanger_P3Dviews.lua` | `Saved Games\DCS\Config\MonitorSetup`, copy in `Jet Ranger\Configurations\DCS` | This setup |
+| `JetRanger_20251123a.lua` | `Config\MonitorSetup` in the DCS install folder | The earlier layout, unchanged, to fall back to |
+
+### Using the views
+
+1. In **Options, System** choose **JetRanger P3D views** under **Monitors**, with the resolution above.
+2. Restart DCS (a monitor setup is read when DCS starts) and load a Huey mission.
+3. Press **Left Alt + F1** (*F1 HUD only view switch*) to remove the cockpit. Press it again to bring the cockpit back.
+4. Leave the head view level: the setup already pitches each view down.
+
+### What was done
+
+1. Read the earlier setup, `JetRanger 20251123a`. It spelled the angle option `useAsoluteAnglesShift`; the DCS program file contains `useAbsoluteAnglesShift`.
+2. Made a new setup from it in `Saved Games` (changing the installed one needs administrator rights), with the Prepar3D angles converted to radians and the option spelled in full.
+3. Exchanged the left and right angles so that each side view appeared on the correct side.
+4. Removed the cockpit with Left Alt + F1.
+5. The chin view had a black bar on its right. The lower monitor, a 1920 x 1080 panel, was running at 1280 x 800: it was set to 1920 x 1080 in Windows and the chin viewport was sized to match.
+6. After a restart of the PC, the views were checked in DCS and accepted.
+
 ## X-Plane
 
 1. Reflector, Health Monitor and GPS interface as above.
