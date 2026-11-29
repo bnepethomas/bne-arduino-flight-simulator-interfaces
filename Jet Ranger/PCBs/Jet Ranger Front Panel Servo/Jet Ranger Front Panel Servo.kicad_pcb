@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(date "2026-10-18")
-		(rev "1.4")
+		(date "2026-11-29")
+		(rev "1.5")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -191,7 +191,7 @@
 	(net 71 "/COL9")
 	(net 72 "/PIN_21")
 	(net 73 "Net-(D5-A)")
-	(net 74 "/PWM_ELEC_LOAD")
+	(net 74 "/PWM_TURN")
 	(net 75 "/+5v_SERVO")
 	(net 76 "/SC_Fail")
 	(net 77 "/GroupB9")
@@ -206,7 +206,7 @@
 	(net 86 "/Low_Fuel")
 	(net 87 "/GroupB6")
 	(net 88 "/Gen_Fail")
-	(net 89 "/PWM_FUEL_LOAD")
+	(net 89 "/PWM_SLIP")
 	(net 90 "/COL10")
 	(net 91 "/GroupB3")
 	(net 92 "/GroupB5")
@@ -8944,7 +8944,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 74 "/PWM_ELEC_LOAD")
+			(net 74 "/PWM_TURN")
 			(pinfunction "Pin_3")
 			(pintype "passive")
 			(uuid "a0de29c1-6a9f-451f-9591-157f77dafa1b")
@@ -8955,7 +8955,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 89 "/PWM_FUEL_LOAD")
+			(net 89 "/PWM_SLIP")
 			(pinfunction "Pin_4")
 			(pintype "passive")
 			(uuid "fc31ff5e-4b40-49b7-9de7-c4ef3a759ea5")
@@ -9247,7 +9247,7 @@
 				)
 			)
 		)
-		(property "Value" "ELEC_LOAD"
+		(property "Value" "TURN"
 			(at 0 7.46 0)
 			(layer "F.Fab")
 			(uuid "ce623614-63f0-49ea-9562-3e90ca73a3a8")
@@ -9425,7 +9425,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 74 "/PWM_ELEC_LOAD")
+			(net 74 "/PWM_TURN")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "410a456d-54f0-4182-862a-a8f6f1428162")
@@ -19332,7 +19332,7 @@
 				)
 			)
 		)
-		(property "Value" "FUEL_LOAD"
+		(property "Value" "SLIP"
 			(at 0 7.46 0)
 			(layer "F.Fab")
 			(uuid "89695f78-fa4d-4524-bf45-d5844a953b7e")
@@ -19510,7 +19510,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 89 "/PWM_FUEL_LOAD")
+			(net 89 "/PWM_SLIP")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "70ced6e6-1439-42c6-9528-566936bbfa9d")
@@ -25944,7 +25944,7 @@
 			(drill 1.016)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 74 "/PWM_ELEC_LOAD")
+			(net 74 "/PWM_TURN")
 			(pinfunction "D28")
 			(pintype "bidirectional")
 			(uuid "b54d791b-6a32-428b-831b-18e1e1b663e1")
@@ -25955,7 +25955,7 @@
 			(drill 1.016)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 89 "/PWM_FUEL_LOAD")
+			(net 89 "/PWM_SLIP")
 			(pinfunction "D29")
 			(pintype "bidirectional")
 			(uuid "f4636f47-4064-4606-b84d-ac871a364d25")
@@ -28721,7 +28721,7 @@
 			(justify right bottom)
 		)
 	)
-	(gr_text "ELEC_LOAD"
+	(gr_text "TURN"
 		(at 56.5 126 90)
 		(layer "F.SilkS")
 		(uuid "64dd167b-1ddf-44ff-b883-880be5164396")
@@ -28903,7 +28903,7 @@
 			(justify right bottom)
 		)
 	)
-	(gr_text "FUEL_LOAD"
+	(gr_text "SLIP"
 		(at 63 126 90)
 		(layer "F.SilkS")
 		(uuid "9307c0ef-7250-41cc-afa7-5d6354825f57")

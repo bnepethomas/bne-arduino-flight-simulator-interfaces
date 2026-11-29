@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(date "2026-10-18")
-		(rev "1.4")
+		(rev "1.5")
 	)
 	(lib_symbols
 		(symbol "Arduino_NW_Template-rescue:GND-power"
@@ -9860,7 +9860,7 @@
 		)
 		(uuid "26cdb892-4b0f-4c81-816c-a2a35ec86902")
 	)
-	(label "PWM_ELEC_LOAD"
+	(label "PWM_TURN"
 		(at 373.38 68.58 180)
 		(effects
 			(font
@@ -10150,7 +10150,7 @@
 		)
 		(uuid "479855ad-87c4-4f67-bb80-7ba5b67c7bec")
 	)
-	(label "PWM_FUEL_LOAD"
+	(label "PWM_SLIP"
 		(at 279.4 208.28 180)
 		(effects
 			(font
@@ -10751,7 +10751,7 @@
 		)
 		(uuid "91e482d0-1a18-432c-ab4e-160ee5df6ae5")
 	)
-	(label "PWM_ELEC_LOAD"
+	(label "PWM_TURN"
 		(at 232.3881 207.8481 180)
 		(effects
 			(font
@@ -11111,7 +11111,7 @@
 		)
 		(uuid "b5bb414f-8670-4b92-b11d-7f6914c958d6")
 	)
-	(label "PWM_FUEL_LOAD"
+	(label "PWM_SLIP"
 		(at 373.38 71.12 180)
 		(effects
 			(font
@@ -19132,7 +19132,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "FUEL_LOAD"
+		(property "Value" "SLIP"
 			(at 285.75 212.0899 0)
 			(effects
 				(font
@@ -19500,7 +19500,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ELEC_LOAD"
+		(property "Value" "TURN"
 			(at 238.76 211.658 0)
 			(effects
 				(font
