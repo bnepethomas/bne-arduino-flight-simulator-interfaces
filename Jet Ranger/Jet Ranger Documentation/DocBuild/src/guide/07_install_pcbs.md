@@ -24,7 +24,7 @@ Revision 1.4 (31 October 2026, with the Huey Warning Panel connectors J20 to J23
 
 ## Jet Ranger Front Panel Servo
 
-Revision 1.4, for the Servo controller (172.16.1.102). Connectors with the name left off in the picture (a row of gauge sockets, for example) are listed in the table.
+Revision 1.5, for the Servo controller (172.16.1.102). Connectors with the name left off in the picture (a row of gauge sockets, for example) are listed in the table.
 
 ![Jet Ranger Front Panel Servo, top side with the external connectors labelled](pcb/front_panel_servo_install.jpg)
 
@@ -59,8 +59,8 @@ Revision 1.4, for the Servo controller (172.16.1.102). Connectors with the name 
 | J33 | XMSN OIL PRESS | Pin header | 3 |  |
 | J42 | PITCH | Pin header | 3 | Attitude indicator pitch servo |
 | J43 | ROLL | Pin header | 3 | Attitude indicator bank (roll) servo |
-| J44 | ELEC LOAD | Pin header | 3 |  |
-| J45 | FUEL LOAD | Pin header | 3 |  |
+| J44 | TURN | Pin header | 3 | Turn needle servo (D28; ELEC LOAD before revision 1.5) |
+| J45 | SLIP | Pin header | 3 | Slip ball servo (D29; FUEL LOAD before revision 1.5) |
 | SW1 | TOT CLEAR | Molex KK-254 | 2 | TOT clear switch (D43), to ground when pressed |
 | SW2 | FUEL VALVE | Molex KK-254 | 2 | Fuel valve switch (D48), to ground when on |
 | SW3 | WARNING MUTE | Molex KK-254 | 2 | Warning mute switch (D47), to ground when pressed |

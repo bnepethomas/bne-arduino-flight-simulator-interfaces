@@ -18,12 +18,13 @@ def fsuipc_bridge():
         "0x02BC airspeed    0x02C8 vertical speed",
         "0x3324 altitude    0x31E4 radar altitude",
         "0x2F70 / 0x2F78 pitch / bank",
+        "0x037C / 0x0380 turn rate / slip ball",
         "0x2840 / 0x2850 main / avionics bus volts",
         "0x2F28 annunciator bits",
         "0x0238 / 0x0239 Zulu time, 0x0E8C air temp",
         "radio stack: COM, NAV standby frequencies"], "white", title_size=14, line_size=12, mono_lines=False)
     s.card(420, 176, 444, 172, "Payload builders", [
-        "Servo      D,PITCH,BANK + 15 lamp codes",
+        "Servo      D,PITCH,BANK,TURN,SLIP + 15 lamp codes",
         "Stepper    D,IAS,VSI,AGL,FUEL,TQ,ITT,N1",
         "Dual       D,PWR,ALT,RPMR,RPME,ZULU,OILT,OILP,",
         "                  XMSNT,XMSNP,FUELLOAD,ELECTRICALLOAD,TEMP",

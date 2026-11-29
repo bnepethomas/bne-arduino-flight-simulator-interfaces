@@ -79,7 +79,7 @@ Use it to check that a board has the code you think it has: after flashing, the 
 | Controller | Sketch | Version and build now (all but the USB HID board flashed 7 and 8 November 2026) |
 |---|---|---|
 | Radio controller | `JET_RANGER_RADIO_CONTROLLER` | 1.0 build 15 |
-| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 6 |
+| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 7 (turn and slip; not flashed yet) |
 | Stepper controller | `JET_RANGER_STEPPER_CONTROLLER` | 1.0 build 5 |
 | Dual Stepper controller | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` | 1.0 build 7 |
 | ADF and Upper controller | `JET_RANGER_ADF_CONTROLLER` | 1.0 build 16 |
@@ -95,7 +95,7 @@ The Mega sits on a carrier PCB that breaks its pins out to servo headers, lamp o
 
 | PCB | Revision | Used by | Main parts |
 |---|---|---|---|
-| Jet Ranger Front Panel Servo | 1.4 | Servo board | Mega shield, ULN2803A lamp drivers, servo headers, lamp outputs, three switch inputs, backlight MOSFET |
+| Jet Ranger Front Panel Servo | 1.5 | Servo board | Mega shield, ULN2803A lamp drivers, servo headers (pitch, roll, turn, slip), lamp outputs, three switch inputs, backlight MOSFET |
 | Jet Ranger 13 Stepper | 1.6 | Stepper board | Mega shield, USR-ES1 Ethernet, 14 six-pin gauge sockets, 12 V lamp supply with polyfuses, backlight MOSFET |
 | Jet Ranger OLED Dual Stepper | 1.5 | Dual stepper board | Mega shield, USR-ES1, six-pin gauge sockets, TCA9548A sockets for the OLEDs, backlight MOSFET |
 | Jet Ranger X27 Small Stepper | not set | Each stepper gauge | One X27 or VID29 stepper, backlight LED, six-pin connector to the controller |
@@ -157,7 +157,7 @@ The rule that matters most: **never power servos from the Mega's 5 V pin.** Serv
 
 # Calibration
 
-The servo board turns attitude degrees into a servo position (0 to 180) with two small tables in the sketch. The stepper boards do the same for steps. Between table points the boards interpolate in a straight line; beyond the ends they hold the end value.
+The servo board turns attitude degrees, turn rate and slip into a servo position (0 to 180) with small tables in the sketch. The stepper boards do the same for steps. Between table points the boards interpolate in a straight line; beyond the ends they hold the end value.
 
 | Instrument | Attitude | Servo position |
 |---|---|---|
@@ -167,17 +167,23 @@ The servo board turns attitude degrees into a servo position (0 to 180) with two
 | Bank (`BANK_DEG_TABLE`) | -90 degrees | 5 |
 | Bank | 0 (level) | 93 |
 | Bank | +90 degrees | 179 |
+| Turn (`TURN_DEG_TABLE`, first guess) | -6 degrees per second | 30 |
+| Turn | 0 (no turn) | 90 |
+| Turn | +6 degrees per second | 150 |
+| Slip (`SLIP_PCT_TABLE`, first guess) | -100 percent (full left) | 30 |
+| Slip | 0 (centred) | 90 |
+| Slip | +100 percent (full right) | 150 |
 
-The self-test sweep uses `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70) and parks at `aServZeroPosition[]` (bank 93, pitch 113).
+The self-test sweep uses `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70) and parks at `aServZeroPosition[]` (bank 93, pitch 113). The turn and slip tables, and their minimum, maximum and zero positions (30, 150 and 90), are a straight-line first guess: calibrate them before use.
 
 ![The calibration loop](diagrams/calibration_flow.svg)
 
 ## Calibrating a servo
 
-1. Send raw positions with `BANKRAW` or `PITCHRAW` (for example `D,PITCHRAW:113`) until the instrument shows a known attitude.
+1. Send raw positions with `BANKRAW`, `PITCHRAW`, `TURNRAW` or `SLIPRAW` (for example `D,PITCHRAW:113`) until the instrument shows a known attitude, the turn needle sits on a standard-rate mark, or the slip ball is centred or against one end.
 2. Note the position for each attitude you check: at least both ends and level.
-3. Enter them in `PITCH_DEG_TABLE` or `BANK_DEG_TABLE`, and set `aServZeroPosition[]` to the level position so the self-test parks there.
-4. Upload, then check with real values, for example `D,PITCH:0` and `D,BANK:30`.
+3. Enter them in `PITCH_DEG_TABLE`, `BANK_DEG_TABLE`, `TURN_DEG_TABLE` (3 degrees per second at the standard-rate marks) or `SLIP_PCT_TABLE` (plus and minus 100 percent at the ends), and set `aServZeroPosition[]` to the level or centre position so the self-test and the no-data reset park there. If a needle moves the wrong way, swap its two end positions.
+4. Upload, then check with real values, for example `D,PITCH:0`, `D,BANK:30`, `D,TURN:3` and `D,SLIP:100`. `C,SWINGTURN:1` and `C,SWINGSLIP:1` sweep the turn and slip servos end to end.
 
 ## Calibrating a stepper gauge
 

@@ -165,6 +165,31 @@ def attitude(cx, cy, r, bank=12, pitch=6):
     add('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="url(#glass)"/>' % (cx - r * 0.2, cy - r * 0.35, r * 0.55, r * 0.4))
 
 
+def turn_slip(cx, cy, r, turn=14, ball=0.25):
+    """A needle-type turn and slip indicator: turn needle pivoted below the centre, standard-rate marks either side, slip ball in a curved tube."""
+    add('<g filter="url(#shadow)"><circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#bezel)" stroke="#4a4a4a" stroke-width="0.6"/></g>' % (cx, cy, r))
+    add('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#face)"/>' % (cx, cy, r * 0.9))
+    px, py = cx, cy + r * 0.18                      # needle pivot
+    for d in (-22, 0, 22):                          # centre mark and the two standard-rate ("2 MIN") marks
+        a = math.radians(d)
+        x1, y1 = px + math.sin(a) * r * 0.62, py - math.cos(a) * r * 0.62
+        x2, y2 = px + math.sin(a) * r * 0.76, py - math.cos(a) * r * 0.76
+        add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#fff" stroke-width="%.1f"/>' % (x1, y1, x2, y2, 2.4 if d else 1.6))
+    text(cx - r * 0.5, cy - r * 0.28, "L", size=r * 0.17, fill="#fff", weight=700)
+    text(cx + r * 0.5, cy - r * 0.28, "R", size=r * 0.17, fill="#fff", weight=700)
+    text(cx, cy + r * 0.8, "2 MIN TURN", size=r * 0.1, fill="#ddd")
+    a = math.radians(turn)
+    add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#fff" stroke-width="%.1f" stroke-linecap="round"/>' % (px, py, px + math.sin(a) * r * 0.7, py - math.cos(a) * r * 0.7, r * 0.06))
+    add('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#hub)"/>' % (px, py, r * 0.08))
+    tw, ty = r * 0.62, cy + r * 0.5                 # slip tube
+    add('<path d="M %.1f %.1f Q %.1f %.1f %.1f %.1f" fill="none" stroke="#E8E2C8" stroke-width="%.1f" stroke-linecap="round"/>' % (cx - tw, ty - r * 0.1, cx, ty + r * 0.12, cx + tw, ty - r * 0.1, r * 0.2))
+    for dx in (-0.12, 0.12):
+        add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#222" stroke-width="0.8"/>' % (cx + dx * r, ty - r * 0.09, cx + dx * r, ty + r * 0.11))
+    bx = cx + ball * tw
+    add('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#111" stroke="#555" stroke-width="0.5"/>' % (bx, ty + r * 0.01 - abs(ball) * r * 0.08, r * 0.08))
+    add('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="url(#glass)"/>' % (cx - r * 0.2, cy - r * 0.35, r * 0.55, r * 0.4))
+
+
 # ----------------------------------------------------------------------------------------------------------------------------- lamps and displays
 def lamp(x, y, w, h, lines, colour="amber", code=None, size=None, dark=False):
     """An annunciator lamp: metal bezel, glowing lens with the legend engraved in it."""
@@ -340,7 +365,7 @@ def build():
     boards = {
         "stepper": Board(X["stepper"][0] + 10, BY, X["stepper"][1] - X["stepper"][0] - 20, BH, "STEPPER CONTROLLER", "172.16.1.105", "JET_RANGER_STEPPER_CONTROLLER", "Jet Ranger 13 Stepper v1.6", STEPPER_C),
         "dual": Board(X["dual"][0] + 10, BY, X["dual"][1] - X["dual"][0] - 20, BH, "DUAL STEPPER CONTROLLER", "172.16.1.106", "JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER", "OLED Dual Stepper v1.5", DUAL_C),
-        "servo": Board(X["servo"][0] + 10, BY, X["servo"][1] - X["servo"][0] - 20, BH, "SERVO CONTROLLER", "172.16.1.102", "JET_RANGER_SERVO_CONTROLLER", "Front Panel Servo v1.4", SERVO_C),
+        "servo": Board(X["servo"][0] + 10, BY, X["servo"][1] - X["servo"][0] - 20, BH, "SERVO CONTROLLER", "172.16.1.102", "JET_RANGER_SERVO_CONTROLLER", "Front Panel Servo v1.5", SERVO_C),
         "radio": Board(X["radio"][0] + 10, BY, X["radio"][1] - X["radio"][0] - 20, BH, "RADIO CONTROLLER", "172.16.1.101", "JET_RANGER_RADIO_CONTROLLER", "Radio Auto Pilot v1.4", RADIO_C),
         "adf": Board(X["adf"][0] + 8, BY, X["adf"][1] - X["adf"][0] - 12, BH, "ADF + UPPER", "172.16.1.107", "JET_RANGER_ADF_CONTROLLER", "Upper ADF v1.0", ADF_C),
     }
@@ -394,13 +419,21 @@ def build():
 
     # ------------------------------------------------ Servo: attitude indicator
     vb = boards["servo"]
-    section("servo", "ATTITUDE INDICATOR  (pitch and bank servos)")
-    acx, acy, ar = vb.x + vb.w / 2, 242, 108
-    pitch_x, roll_x = vb.port_x("top", 1, 4), vb.port_x("top", 2, 4)
-    cable((acx - 30, acy + ar - 4), (pitch_x, vb.y), SERVO_C)
-    cable((acx + 30, acy + ar - 4), (roll_x, vb.y), SERVO_C)
-    inst_draw.append(lambda: (attitude(acx, acy, ar), tag(acx - 46, acy + ar + 10, "PITCH servo", SERVO_C), tag(acx + 46, acy + ar + 10, "ROLL servo", SERVO_C),
-                              connector(vb, "top", pitch_x, "J42 PITCH", pins=3), connector(vb, "top", roll_x, "J43 ROLL", pins=3)))
+    section("servo", "ATTITUDE, TURN AND SLIP  (4 servos)")
+    acx, acy, ar = vb.x + 70, 215, 66
+    tcx, tcy, tr = vb.x + vb.w - 66, 215, 60
+    pitch_x, roll_x = vb.port_x("top", 0, 4), vb.port_x("top", 1, 4)
+    turn_x, slip_x = vb.port_x("top", 2, 4), vb.port_x("top", 3, 4)
+    cable((acx - 22, acy + ar - 4), (pitch_x, vb.y), SERVO_C)
+    cable((acx + 22, acy + ar - 4), (roll_x, vb.y), SERVO_C)
+    cable((tcx - 20, tcy + tr - 4), (turn_x, vb.y), SERVO_C)
+    cable((tcx + 20, tcy + tr - 4), (slip_x, vb.y), SERVO_C)
+    inst_draw.append(lambda: (attitude(acx, acy, ar), tag(acx - 30, acy + ar + 12, "PITCH", SERVO_C), tag(acx + 30, acy + ar + 12, "ROLL", SERVO_C),
+                              text(acx, acy - ar - 8, "ATTITUDE", size=8.6, fill="#444", weight=700),
+                              turn_slip(tcx, tcy, tr), tag(tcx - 28, tcy + tr + 12, "TURN", SERVO_C), tag(tcx + 28, tcy + tr + 12, "SLIP", SERVO_C),
+                              text(tcx, tcy - tr - 8, "TURN AND SLIP", size=8.6, fill="#444", weight=700),
+                              connector(vb, "top", pitch_x, "J42 PITCH", pins=3), connector(vb, "top", roll_x, "J43 ROLL", pins=3),
+                              connector(vb, "top", turn_x, "J44 TURN", pins=3), connector(vb, "top", slip_x, "J45 SLIP", pins=3)))
 
     # ------------------------------------------------ Radio board: Huey panel above, three panels below
     rb = boards["radio"]
@@ -546,7 +579,7 @@ def build():
     text(kx0 + 68, ky0 + 63, "token in the coloured pill", size=9.4, anchor="start", fill="#666")
     attitude(kx0 + 226, ky0 + 56, 26)
     text(kx0 + 258, ky0 + 50, "Attitude indicator", size=9.4, anchor="start")
-    text(kx0 + 258, ky0 + 63, "(2 servos)", size=9.4, anchor="start", fill="#666")
+    text(kx0 + 258, ky0 + 63, "(2 servos; turn and slip 2 more)", size=9.4, anchor="start", fill="#666")
     lamp(kx0 + 14, ky0 + 96, 62, 32, ["CAUTION", "LAMP"], "amber", None, size=8)
     text(kx0 + 84, ky0 + 108, "Legend lamp on a Mega pin", size=9.4, anchor="start")
     text(kx0 + 84, ky0 + 121, "or a MAX7219 LED", size=9.4, anchor="start", fill="#666")
@@ -568,7 +601,7 @@ def build():
     draw_cables()
     for f in inst_draw:
         f()
-    text(W - 28, H - 18, "Jet Ranger cockpit instrument map - 8 November 2026 - from the sketches, PCB layouts and tables in the Program Summary", size=9, fill="#888", anchor="end")
+    text(W - 28, H - 18, "Jet Ranger cockpit instrument map - 29 November 2026 - from the sketches, PCB layouts and tables in the Program Summary", size=9, fill="#888", anchor="end")
     add('</svg>')
     return "\n".join(out)
 
@@ -610,7 +643,7 @@ CROPS = [
     ("full", "The whole map (the A3 original is Jet Ranger Instrument Map A3.pdf; zoom in the PDF to read it)", 0, 0, W, H, 2.0),
     ("stepper", "Stepper gauges and the Stepper controller", 10, 84, 370, 590, 2.8),
     ("dual", "Dual Stepper gauges and the Dual Stepper controller", 372, 84, 354, 590, 2.8),
-    ("servo", "Attitude indicator and the Servo controller", 726, 84, 300, 590, 2.8),
+    ("servo", "Attitude, turn and slip indicators and the Servo controller", 726, 84, 300, 590, 2.8),
     ("radio_top", "Huey Warning Panel, key, and the top of the Radio and ADF boards", 1026, 84, 646, 590, 2.6),
     ("lower_left", "Dual Stepper displays and the Servo annunciator lamps", 372, 648, 654, 500, 2.6),
     ("lower_right", "Radio panels (COM and NAV, Auto Pilot, Audio) and the ADF panel", 1026, 648, 646, 472, 2.6),
@@ -666,6 +699,8 @@ def md_tables():
         rows.append("| %s | %s | Dual Stepper .106: %s | %s |" % (a, b, c, d))
     rows.append("| Attitude indicator pitch | `PITCH` | Servo .102: J42 PITCH | -30 to +30 degrees |")
     rows.append("| Attitude indicator bank | `BANK` | Servo .102: J43 ROLL | -90 to +90 degrees |")
+    rows.append("| Turn needle (turn and slip indicator) | `TURN` | Servo .102: J44 TURN | degrees per second, 3 = standard rate (calibration a first guess) |")
+    rows.append("| Slip ball (turn and slip indicator) | `SLIP` | Servo .102: J45 SLIP | -100 to +100 percent of full deflection (calibration a first guess) |")
     gauges = "\n".join(rows)
     lamps = ["| Lamps and displays | Tokens | Connector on the board |", "|---|---|---|",
              "| 15 annunciator lamps (engine out, rotor low, transmission oil pressure and temperature, battery hot and temperature, engine chip, tail rotor chip, transmission chip, baggage door, fuel pump, aft fuel filter, generator fail, low fuel, SC fail) | `EOUT`, `RLOW`, `TOPW`, `TOTW`, `BHOT`, `BTMP`, `EC`, `TRC`, `TC`, `BD`, `FPMP`, `FFLTR`, `GENF`, `LOWF`, `SCF` on Mega pins A1 to A15 | Servo .102: J4 LHS_ANNUC and J5 RHS_ANNUC (how the lamps divide between the two is not recorded) |",

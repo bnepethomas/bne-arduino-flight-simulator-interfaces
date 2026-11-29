@@ -8,7 +8,7 @@ Notes from reading the KiCad projects in `Jet Ranger/PCBs` (schematics, PCB layo
 
 | PCB | Revision (title block) | Used by | Notes |
 |---|---|---|---|
-| Jet Ranger Front Panel Servo | 1.4 (2026-10-18) | Servo controller | Mega shield, two ULN2803A lamp drivers, servo headers (16, 2 used), 15 lamp outputs, three switch inputs, backlight MOSFET. Change log: 1.3 had the MOSFET pinned wrongly (source and drain need swapping), 1.4 corrects it |
+| Jet Ranger Front Panel Servo | 1.5 (2026-11-29) | Servo controller | Mega shield, two ULN2803A lamp drivers, servo headers (18, 4 used: J42 PITCH, J43 ROLL, J44 TURN, J45 SLIP), 15 lamp outputs, three switch inputs, backlight MOSFET. Change log: 1.3 had the MOSFET pinned wrongly (source and drain need swapping), 1.4 corrects it, 1.5 repurposes J44 ELEC LOAD and J45 FUEL LOAD as J44 TURN and J45 SLIP for the turn and slip indicator (labels and net names only) |
 | Jet Ranger 13 Stepper | 1.6 (2026-10-18) | Stepper controller | Mega shield, USR-ES1 Ethernet, 14 six-pin gauge sockets, 12 V lamp supply with polyfuses, backlight MOSFET. The change log lists up to 1.5 (1.4 moved the LEDs away from the USB connectors, 1.5 selected the IRF540N); the title block now says 1.6 |
 | Jet Ranger OLED Dual Stepper | 1.5 (2026-10-18) | Dual stepper controller | Mega shield, USR-ES1, gauge sockets, TCA9548A sockets for the OLEDs, backlight MOSFET. No change log text; the schematic now uses the IRF540N |
 | Jet Ranger X27 Small Stepper | not set | Each stepper gauge | One X27 or VID29 stepper, backlight LED, six-pin connector to the controller |

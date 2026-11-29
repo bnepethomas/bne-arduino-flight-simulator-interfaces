@@ -42,7 +42,7 @@ Common to every window: the board's address in the title and status bar, the pac
 
 ![Servo controller emulator](screenshots/emulator_servo.png)
 
-**Servo .102.** The attitude indicator (pitch -30 to +30 degrees, bank -90 to +90; the servos move at a limited speed) and the 15 caution and warning lamps, lit by their tokens (`RLOW:1` and so on). The direction in which the horizon turns for a positive bank is drawn as in a real indicator; it has not been checked against the servo's mounting.
+**Servo .102.** The attitude indicator (pitch -30 to +30 degrees, bank -90 to +90; the servos move at a limited speed) and the 15 caution and warning lamps, lit by their tokens (`RLOW:1` and so on). The direction in which the horizon turns for a positive bank is drawn as in a real indicator; it has not been checked against the servo's mounting. The turn and slip indicator (`TURN`, `SLIP`) is not drawn yet.
 
 ![Radio controller emulator](screenshots/emulator_radio.png)
 

@@ -17,7 +17,7 @@ It builds with no warnings and passes `tests\test_bridge.py` (a fake X-Plane ans
 |---|---|
 | Stepper | `IAS` (`airspeed_kts_pilot`), `VSI` (`vvi_fpm_pilot`), `AGL` (`radio_altimeter_height_ft_pilot`), `N1` (`N1_percent[0]`), `ITT` (`ITT_deg_C[0]`), `TQ` (`torque_n_mtr[0]` over `POINT_max_TRQ[0]`, as a percent), `FUEL` (`m_fuel_total` in kg times 0.3303, as US gallons of jet fuel) |
 | Dual Stepper | `ALT` (`altitude_ft_pilot`), `RPME` (`N2_percent[0]`), `OILP`, `OILT` (`oil_pressure_psi[0]`, `oil_temperature_deg_C[0]`), `FUELLOAD` (`fuel_pressure_psi[0]`), `ZULU` (zulu hours and minutes), `TEMP` (outside air temperature with the C suffix) |
-| Servo | `PITCH` (`pitch_AHARS_deg_pilot`), `BANK` (`roll_AHARS_deg_pilot`), and the lamps `RLOW`, `GENF`, `LOWF`, `EC`, `FPMP` and `EOUT` (engine 1 not running) from X-Plane's generic annunciators |
+| Servo | `PITCH` (`pitch_AHARS_deg_pilot`), `BANK` (`roll_AHARS_deg_pilot`), `TURN` (the yaw rate `sim/flightmodel/position/R`, degrees per second), `SLIP` (`slip_deg` times 10, taking 10 degrees as full deflection; scale and sign unchecked), and the lamps `RLOW`, `GENF`, `LOWF`, `EC`, `FPMP` and `EOUT` (engine 1 not running) from X-Plane's generic annunciators |
 | Radio | Ten Huey Warning Panel LEDs from the nearest generic annunciator (approximations: X-Plane has no Huey caution panel) |
 | GPS interface | `LAT`, `LON` (6 decimals), `ALT`, `IAS`, `HDG` (`true_psi`), and `UTC`: the simulator's date and time from `sim/time/zulu_time_sec` with `sim/cockpit2/clock_timer/zulu_month` and `zulu_day` (X-Plane has no year, so the PC's UTC year is used), sent as `UTC:yyyyMMddHHmmss.fff` so the Lowrance GPS follows the simulator's clock |
 

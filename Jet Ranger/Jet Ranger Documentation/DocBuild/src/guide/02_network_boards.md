@@ -90,13 +90,13 @@ From power-up every controller keeps its backlight **on at full brightness (100 
 
 # Arduino servo controller
 
-The servo board is an Arduino Mega 2560 with an Ethernet module, on the Jet Ranger Front Panel Servo PCB at 172.16.1.102. It drives the attitude indicator's two servos, switches the 15 caution and warning lamps and reads three front-panel switches. It runs `JET_RANGER_SERVO_CONTROLLER.ino`. The other gauges that were once servo-driven now run on the two stepper boards.
+The servo board is an Arduino Mega 2560 with an Ethernet module, on the Jet Ranger Front Panel Servo PCB at 172.16.1.102. It drives four servos (the attitude indicator's pitch and bank, and the turn and slip indicator's turn needle and slip ball), switches the 15 caution and warning lamps and reads three front-panel switches. It runs `JET_RANGER_SERVO_CONTROLLER.ino`. The other gauges that were once servo-driven now run on the two stepper boards.
 
 ![Servo board](diagrams/servo_blocks.svg)
 
 ## Physical connections
 
-The Servo controller drives the attitude indicator servos, the annunciator lamps and the panel backlights, and reads three front panel switches. Only two of the board's servo headers are used.
+The Servo controller drives the attitude indicator and turn and slip indicator servos, the annunciator lamps and the panel backlights, and reads three front panel switches. Four of the board's servo headers are used: J42 PITCH, J43 ROLL, J44 TURN and J45 SLIP (J44 and J45 were ELEC LOAD and FUEL LOAD until PCB revision 1.5).
 
 ![Servo controller connections](diagrams/servo_connectivity.svg)
 
@@ -104,7 +104,7 @@ The Servo controller drives the attitude indicator servos, the annunciator lamps
 
 1. Open the sketch in the Arduino IDE and select *Board: Arduino Mega or Mega 2560* (or use `arduino-cli`, see Flashing a board).
 2. Install the libraries it uses: Ethernet (with SPI), Servo, Ewma (jonnieZG) and DCS-BIOS.
-3. Upload, then watch the start-up self-test: both servos sweep and all 15 lamps light.
+3. Upload, then watch the start-up self-test: the pitch and bank servos sweep, the turn needle and slip ball centre, and all 15 lamps light.
 
 ## Servos
 
@@ -112,8 +112,10 @@ The Servo controller drives the attitude indicator servos, the annunciator lamps
 |---|---|---|---|
 | Attitude bank (roll) | 27 | `BANK` | -90 to +90 degrees |
 | Attitude pitch | 26 | `PITCH` | -30 to +30 degrees |
+| Turn needle | 28 (J44 TURN) | `TURN` | degrees per second, right turn positive (3 = standard rate) |
+| Slip ball | 29 (J45 SLIP) | `SLIP` | percent of full deflection, -100 (left) to +100 (right) |
 
-Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4.5,BANK:-12`). The board turns degrees into a servo position with the tables in Calibration. `BANKRAW` and `PITCHRAW` take a raw servo position (0 to 180) and skip the tables. The PCB still has 16 servo headers from the earlier design; only pins 26 and 27 are used.
+Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4.5,BANK:-12`). The board turns degrees into a servo position with the tables in Calibration. `TURN` and `SLIP` take the turn needle in degrees per second and the slip ball in percent of its full movement (`D,TURN:3.0,SLIP:-20`). `BANKRAW`, `PITCHRAW`, `TURNRAW` and `SLIPRAW` take a raw servo position (0 to 180) and skip the tables. The PCB still has 18 servo headers from the earlier design; four are used, on pins 26 to 29. The turn and slip servos were added in firmware build 7 (29 November 2026) on the two headers that were spare, and their calibration is still a first guess (see Calibration).
 
 ## Other pins
 
@@ -135,7 +137,7 @@ Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4
 1. All 15 lamps switch on as a lamp test.
 2. The Ethernet module is reset and starts at 172.16.1.102; the red LED flashes for 3 seconds.
 3. *Ethernet Started* goes to the debug listener.
-4. Pitch, then bank, sweeps from minimum to maximum and back (about 2 seconds each) and parks at its calibrated level position.
+4. Pitch, then bank, sweeps from minimum to maximum and back (about 2 seconds each) and parks at its calibrated level position. The turn needle and slip ball are not swept; they are moved to their centre.
 5. All lamps switch off.
 6. The starting state of the three switches is sent to the USB HID board, *Setup Complete* is logged and the 30 second watchdog starts.
 
@@ -144,7 +146,8 @@ Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4
 - Every 5 ms the board checks UDP 13136 and stores each value as a new target; each servo steps one position towards its target, so the attitude indicator moves smoothly.
 - A servo that has not moved for 1 second is detached to stop buzz; the next movement re-attaches it.
 - Lamps change as soon as a 0 or 1 arrives.
-- `C,SWINGPITCH:1` or `C,SWINGBANK:1` re-runs one sweep on demand (the board pauses for about 2 seconds).
+- `C,SWINGPITCH:1`, `C,SWINGBANK:1`, `C,SWINGTURN:1` or `C,SWINGSLIP:1` runs one sweep on demand (the board pauses for about 2 seconds).
+- The no-data watchdog centres the turn needle and slip ball along with the other servos.
 
 # Stepper controller (13 Stepper board)
 

@@ -85,7 +85,7 @@ KiCad projects are in `Jet Ranger/PCBs/`. The schematic and board layout of ever
 |---|---|---|
 | Jet Ranger Radio Auto Pilot | 1.4 | Radio controller |
 | Jet Ranger COM and NAV | no revision set | Radio panel (four swap switches, encoders) |
-| Jet Ranger Front Panel Servo | 1.4 | Servo controller |
+| Jet Ranger Front Panel Servo | 1.5 | Servo controller |
 | Jet Ranger Upper ADF Controller | 1.0 | ADF and Upper controller (the reference PCB for the ADF controller; replaces the Jet Ranger Upper Controller 1.4 and Jet Ranger ADF Controller 1.6 boards) |
 | Jet Ranger 13 Stepper | 1.6 | Stepper controller |
 | Jet Ranger OLED Dual Stepper | 1.5 | Dual stepper controller |

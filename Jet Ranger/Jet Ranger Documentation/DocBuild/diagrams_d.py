@@ -32,7 +32,7 @@ def pcb_map():
     pcbs = [
         ("Jet Ranger Radio Auto Pilot  v1.4", "Radio controller (.101)", ["autopilot knobs, volume pots, MAX7219 display", "lines; backlight MOSFET on D5"], "blue"),
         ("Jet Ranger COM and NAV", "Radio controller (.101)", ["four swap switches in a diode matrix:", "column D26, rows D22-D25"], "blue"),
-        ("Jet Ranger Front Panel Servo  v1.4", "Servo controller (.102)", ["switches D43, D47, D48; backlight D5", "MOSFET pin-out corrected in 1.4"], "green"),
+        ("Jet Ranger Front Panel Servo  v1.5", "Servo controller (.102)", ["switches D43, D47, D48; backlight D5", "1.5: J44 TURN, J45 SLIP servo headers"], "green"),
         ("Jet Ranger 13 Stepper  v1.6", "Stepper controller (.105)", ["backlight D5, VSI coil B D8", "IRF540N backlight MOSFET"], "amber"),
         ("Jet Ranger OLED Dual Stepper  v1.5", "Dual stepper controller (.106)", ["D2 / D32 short removed in 1.4", "IRF540N backlight MOSFET"], "amber"),
         ("Jet Ranger Upper ADF Controller  v1.0", "ADF + Upper controller (.107)", ["ADF and Upper merged: knobs, keypads, switch matrix,", "12 V monitor (A8), gear lamps, backlight D5"], "teal"),

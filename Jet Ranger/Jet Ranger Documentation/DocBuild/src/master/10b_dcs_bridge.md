@@ -49,6 +49,7 @@ The window shows the stream status, the aircraft name and the profile in use; th
 | `ELECTRICALLOAD` | `MAIN_GEN_LOAD` | 0 to 1 = 0 to 100 percent |
 | `FUELLOAD` | `FUEL_PRESS` | 0 to 1 = 0 to 30 psi |
 | `PITCH`, `BANK` | `PADI_PITCH`, `PADI_ROLL` | -1 to +1 = -90 to +90 and -180 to +180 degrees (scale and sign unchecked) |
+| `TURN`, `SLIP` | `TURN_PTR`, `SIDESLIP` | -1 to +1 = -6 to +6 degrees per second and -100 to +100 percent (scale and sign unchecked) |
 
 They show **uncalibrated** in the Status column. To calibrate one, select its row, fly to a reading, press **Calibrate selected...** and type what the cockpit gauge reads (in the units the panel board uses); the bridge stores the needle position DCS-BIOS reports at that moment as a point of that value. Two or more points replace the guess (straight lines between the points, held beyond the ends) and the Status shows *calibrated (n points)*. The points are kept in `profiles\UH-1H.calibration.json` next to the profile; **Clear its calibration** removes a token's points. The airspeed, altitude and clock gauges of the Huey are not mapped (the real airspeed and altitude come from CommonData).
 

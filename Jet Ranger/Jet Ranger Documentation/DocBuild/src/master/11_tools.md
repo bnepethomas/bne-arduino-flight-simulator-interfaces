@@ -44,7 +44,7 @@ A Windows Forms bench tool that sends real-unit values or raw step counts straig
 |---|---|
 | Stepper .105 | `VSI`, `AGL`, `ITT`, `IAS`, `TQ`, `N1`, `FUEL` (real values, with sliders for VSI, AGL, ITT, IAS); `OILT`, `OILP`, `XMSNT`, `XMSNP` (also broadcast to .106) |
 | Dual Stepper .106 | `ALT`, `RPME`, `RPMR` (broadcast to both stepper boards), `FUELLOAD`, `ELECTRICALLOAD`, `ZULU` (hour and minute boxes), `TEMP` (text) |
-| Servo .102 | `PITCH`, `BANK` (degrees, one decimal) and `PITCHRAW`, `BANKRAW` |
+| Servo .102 | `PITCH`, `BANK` (degrees, one decimal) and `PITCHRAW`, `BANKRAW` (no turn and slip controls yet: send `TURN`, `SLIP`, `TURNRAW` and `SLIPRAW` from the packet test commands) |
 | Raw step panel | A drop-down of raw codes (`IASRAW`, `VSIRAW`, `ALTRAW`, `OILTRAW`, `OILPRAW`, `XMSNTRAW`, `XMSNPRAW`, `ITTRAW`, `RPMERAW`, `RPMRRAW`, `N1RAW`, `FUELRAW`, `TQRAW`, `FUELLOADRAW`, `ELECTRICALLOADRAW`) sent to both stepper boards, with -1 step and +1 step buttons |
 
 Each row has a slider or text box, *Send* (or Enter) and *Zero*. Values are sent as typed, with no conversion; `RPME` and `RPMR` carry one decimal. Raw codes that a board does not have are silent no-ops there (for example `FUELLOADRAW` on the Stepper board).

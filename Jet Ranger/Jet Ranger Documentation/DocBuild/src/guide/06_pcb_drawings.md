@@ -26,7 +26,7 @@ No revision set (title block dated 2024-08-10). Radio panel board behind the COM
 
 ## Jet Ranger Front Panel Servo
 
-Revision 1.4 (2026-10-18). Mega shield for the Servo controller (172.16.1.102). ULN2803A lamp drivers for the 15 warning lamps, headers for the pitch and bank servos, three front-panel switch inputs, the USR-ES1 Ethernet module and the backlight MOSFET. Version 1.4 corrected the MOSFET pin-out.
+Revision 1.5 (2026-11-29). Mega shield for the Servo controller (172.16.1.102). ULN2803A lamp drivers for the 15 warning lamps, headers for the pitch, roll, turn and slip servos, three front-panel switch inputs, the USR-ES1 Ethernet module and the backlight MOSFET. Version 1.4 corrected the MOSFET pin-out; version 1.5 renamed J44 ELEC LOAD and J45 FUEL LOAD to J44 TURN and J45 SLIP (nets `PWM_TURN` on D28 and `PWM_SLIP` on D29) for the turn and slip indicator. The copper is unchanged.
 
 ![Jet Ranger Front Panel Servo schematic](pcb/front_panel_servo_sch.jpg)
 

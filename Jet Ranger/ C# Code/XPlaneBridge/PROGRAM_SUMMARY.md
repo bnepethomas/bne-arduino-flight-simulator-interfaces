@@ -21,7 +21,7 @@ X-Plane 12's `Resources\plugins\DataRefs.txt` (every dataref in the profiles exi
    added to every aircraft profile (the aircraft's own value for a token wins); on its own ("Generic (common values, any aircraft)" in the Profile box) it drives any aircraft.
    X-Plane gives no reliable aircraft name over this interface, so the profile is **chosen by hand** (or `--module <name>`). A value is `token`, `dataref` (or `datarefs` for a
    clock), optional `divisor` dataref (a ratio, for torque), `type` (`analog`, `lamp` or `hhmm`), `scale`, `offset`, `decimals`, `suffix`, `threshold`, `invert`, `hint` and `note`.
-4. **Common values.** `IAS`, `ALT`, `VSI`, `AGL` (radio altimeter), `PITCH`, `BANK`, `HDG`, `LAT`, `LON`, engine 1 `N1`, `RPME` (N2), `ITT`, `TQ` (torque over the
+4. **Common values.** `IAS`, `ALT`, `VSI`, `AGL` (radio altimeter), `PITCH`, `BANK`, `TURN` (yaw rate `sim/flightmodel/position/R`, degrees per second), `SLIP` (`slip_deg` times 10 as a percent, 10 degrees taken as full deflection; scale and sign unchecked), `HDG`, `LAT`, `LON`, engine 1 `N1`, `RPME` (N2), `ITT`, `TQ` (torque over the
    maximum torque, as a percent), `OILP`, `OILT`, `FUELLOAD` (fuel pressure), `FUEL` (total fuel kg to US gallons), `ZULU` (hhmm from the zulu hours and minutes), `TEMP` (outside
    air, with the C suffix), the six Servo lamps (`RLOW`, `GENF`, `LOWF`, `EC`, `FPMP`, `EOUT`) and ten Huey Warning Panel LEDs from the nearest generic annunciator
    (approximations: X-Plane has no Huey caution panel). Some aircraft leave datarefs at 0, then that gauge sits at zero; use **Search datarefs...** and an aircraft profile.

@@ -41,7 +41,7 @@ offsets. Written 2026-10-17 and since run against MSFS 2024.
 
 | Board | Packet |
 |---|---|
-| Servo `.102` | `PITCH` (degrees, one decimal, negated: the sim reports nose-down positive), `BANK`, and the 15 lamp codes as `:1`/`:0` (all `0` while the main bus is below 20 V) |
+| Servo `.102` | `PITCH` (degrees, one decimal, negated: the sim reports nose-down positive), `BANK`, `TURN` (`TURN INDICATOR RATE`, degrees per second), `SLIP` (`TURN COORDINATOR BALL` as a percent of full deflection, -100 to +100; added 29 November 2026 for the turn and slip indicator on J44/J45), and the 15 lamp codes as `:1`/`:0` (all `0` while the main bus is below 20 V) |
 | Stepper `.105` | `IAS` (knots, one decimal), `VSI` (fpm), `AGL` (feet, `0` below 20 V), `FUEL` (US gal), `TQ` (%), `ITT` (deg C), `N1` (%) |
 | Dual Stepper `.106` | `PWR` (`1`, or `0` while the main bus is below 24 V: blanks that board's four OLEDs), `ALT`, `RPMR`, `RPME`, `ZULU` (HHMM), `OILT`, `OILP`, `XMSNT`, `XMSNP`, `FUELLOAD` (fuel pressure, psi), `ELECTRICALLOAD` (percent: the magnitude of `ELECTRICAL TOTAL LOAD AMPS` / 300 A - the sign goes negative while the battery supplies the bus, e.g. with the engine stopped - `ElectricalLoadFullScaleAmps`; a guess from one reading, the FlyInside B206's 143 A with its cockpit LOAD gauge at about 50 %), `TEMP` (outside air, e.g. `21C`) |
 | Radio `.101` | `C1A`, `C1S`, `C2A`, `C2S` (MHz, three decimals), `MAINBUS` (volts), `NAVCOM1` (`1` when the **avionics bus is 24 V or more**, else `0`: below that the Radio blanks its COM/NAV displays; if the aircraft reports the avionics bus as exactly 0, as the FlyInside B206 does, the **main bus** is used instead) |
@@ -49,7 +49,7 @@ offsets. Written 2026-10-17 and since run against MSFS 2024.
 ## SimVars requested
 
 `PLANE ALTITUDE`, `AIRSPEED INDICATED`, `VERTICAL SPEED`, `PLANE ALT ABOVE GROUND`,
-`ATTITUDE INDICATOR PITCH/BANK DEGREES`, `ROTOR RPM PCT:1`, `GENERAL ENG PCT MAX RPM:1`,
+`ATTITUDE INDICATOR PITCH/BANK DEGREES`, `TURN INDICATOR RATE`, `TURN COORDINATOR BALL`, `ROTOR RPM PCT:1`, `GENERAL ENG PCT MAX RPM:1`,
 `ENG TORQUE PERCENT:1`, `ELECTRICAL TOTAL LOAD AMPS`, `TURB ENG ITT:1`,
 `ENG OIL TEMPERATURE:1`, `FUEL TOTAL QUANTITY`, `TURB ENG CORRECTED N1:1`,
 `ENG OIL PRESSURE:1`, `ENG TRANSMISSION PRESSURE:1`, `ENG TRANSMISSION TEMPERATURE:1`,

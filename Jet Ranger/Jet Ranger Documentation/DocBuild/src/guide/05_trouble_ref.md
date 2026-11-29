@@ -67,6 +67,8 @@ From the current sketches. Gauge tokens take real units; lamp tokens take 0 (off
 |---|---|---|---|
 | `BANK` | Attitude bank | Servo (.102) | degrees, plus and minus 90 |
 | `PITCH` | Attitude pitch | Servo (.102) | degrees, plus and minus 30 |
+| `TURN` | Turn needle | Servo (.102) | degrees per second, right positive (3 = standard rate) |
+| `SLIP` | Slip ball | Servo (.102) | percent of full deflection, -100 (left) to +100 (right) |
 | `IAS` | Airspeed | Stepper (.105) | knots, one decimal allowed |
 | `VSI` | Vertical speed | Stepper (.105) | ft/min |
 | `AGL` | Radar altitude | Stepper (.105) | feet |
@@ -84,7 +86,7 @@ From the current sketches. Gauge tokens take real units; lamp tokens take 0 (off
 | `FUELLOAD` | Fuel load | Dual (.106) | psi |
 | `ELECTRICALLOAD` | Electrical load | Dual (.106) | % |
 
-Every gauge token also has a `RAW` twin (for example `PITCHRAW`, `IASRAW`) that takes a raw servo position or stepper step count and skips the calibration table.
+Every gauge token also has a `RAW` twin (for example `PITCHRAW`, `TURNRAW`, `IASRAW`) that takes a raw servo position or stepper step count and skips the calibration table.
 
 ## Lamp tokens (servo board)
 

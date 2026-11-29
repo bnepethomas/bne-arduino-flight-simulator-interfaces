@@ -34,7 +34,7 @@ def radio_blocks():
 def servo_blocks():
     s = Svg(880, 640)
     mega(s, 300, 190, 280, 200, "Arduino Mega 2560", ["JET_RANGER_SERVO_CONTROLLER", "172.16.1.102", "status LEDs 14 / 15, W5500 reset 53"])
-    s.card(16, 40, 250, 100, "Attitude servos", ["pin 26  pitch   -30..+30 deg", "pin 27  bank    -90..+90 deg", "eased 1 step per 5 ms"], "white", title_size=14.5, line_size=12.5)
+    s.card(16, 40, 250, 116, "Servos", ["pin 26  pitch   -30..+30 deg", "pin 27  bank    -90..+90 deg", "pin 28  turn  deg/s,  29  slip  %", "eased 1 step per 5 ms"], "white", title_size=14.5, line_size=12.5)
     s.arrow([(266, 100), (300, 230)], None, color=BLUE)
     s.card(16, 170, 250, 120, "Servo power (separate)", ["5 - 6 V supply for the servos,", "ground tied to the Mega.", "Never power servos from the", "Mega 5 V pin."], "amber", title_size=14.5, line_size=12.5)
     s.arrow([(266, 230), (300, 250)], None, dash="4 3", color=AMBER)
@@ -42,13 +42,14 @@ def servo_blocks():
     s.arrow([(580, 250), (614, 120)], "lamps", color=BLUE, label_dx=18, label_dy=0)
     s.card(614, 200, 250, 126, "3 front-panel switches", ["D43 TOT CLEAR", "D47 WARNING MUTE", "D48 FUEL VALVE", "to GND, 30 ms debounce"], "white", title_size=14.5, line_size=12)
     s.arrow([(614, 255), (580, 290)], None, color=BLUE)
-    s.card(300, 440, 280, 74, "UDP 13136 in", ["D,PITCH:..,BANK:..,<lamp>:1/0", "C,SWINGPITCH / SWINGBANK / RESET"], "gray", title_size=14, line_size=12.5, center=True)
+    s.card(300, 440, 280, 74, "UDP 13136 in", ["D,PITCH,BANK,TURN,SLIP,<lamp>:1/0", "C,SWING<servo> / RESET"], "gray", title_size=14, line_size=12.5, center=True)
     s.arrow([(440, 440), (440, 390)], None, color=BLUE)
     s.card(614, 380, 250, 134, "UDP 4210 out to the HID board", ["\"<index>,<state>\" on every change:", "WARNING MUTE  ->  index 7", "TOT CLEAR  ->  index 8", "FUEL VALVE  ->  index 9"], "amber", title_size=13.5, line_size=12.5)
     s.arrow([(580, 340), (614, 420)], None, color=AMBER)
     s.card(16, 380, 250, 134, "Safety nets", ["no packet for 30 s: servos to", "calibrated zero, lamps off", "C,RESET:1: reboot via the", "AVR watchdog (2 s)"], "white", title_size=14.5, line_size=12.5)
     s.text(16, 560, "Joystick 1 buttons 8, 9 and 10 in Windows (the firmware counts from 0). FSUIPC needs them bound to DS206 events.", size=12.5, fill=INK2)
     s.text(16, 582, "Calibration: PITCH_DEG_TABLE  -30 deg 179, 0 deg 113, +30 deg 70;  BANK_DEG_TABLE  -90 deg 5, 0 deg 93, +90 deg 179 (servo positions).", size=12.5, fill=INK2)
+    s.text(16, 604, "TURN_DEG_TABLE  -6 deg/s 30, 0 90, +6 deg/s 150;  SLIP_PCT_TABLE  -100 % 30, 0 90, +100 % 150 (first guess, not yet calibrated).", size=12.5, fill=INK2)
     return s
 
 

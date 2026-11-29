@@ -1,6 +1,6 @@
 # Appendix A: UDP token reference {-}
 
-From the current sketches. Gauge tokens take real units; lamp tokens take 0 (off) or 1 (on). `UDP_Interface_Values.xlsx` still lists the old 16-servo plan, so use these tables instead. Every gauge token also has a `RAW` twin (`PITCHRAW`, `IASRAW`) that takes a raw servo position or step count and skips the calibration table.
+From the current sketches. Gauge tokens take real units; lamp tokens take 0 (off) or 1 (on). `UDP_Interface_Values.xlsx` still lists the old 16-servo plan, so use these tables instead. Every gauge token also has a `RAW` twin (`PITCHRAW`, `TURNRAW`, `IASRAW`) that takes a raw servo position or step count and skips the calibration table.
 
 ## Gauge tokens
 
@@ -8,6 +8,8 @@ From the current sketches. Gauge tokens take real units; lamp tokens take 0 (off
 |---|---|---|---|
 | `PITCH` | Attitude pitch | Servo .102 | degrees, -30 to +30 |
 | `BANK` | Attitude bank | Servo .102 | degrees, -90 to +90 |
+| `TURN` | Turn needle | Servo .102 | degrees per second, right positive (3 = standard rate) |
+| `SLIP` | Slip ball | Servo .102 | percent of full deflection, -100 (left) to +100 (right) |
 | `IAS` | Airspeed | Stepper .105 | knots, one decimal allowed |
 | `VSI` | Vertical speed | Stepper .105 | ft/min |
 | `AGL` | Radar altitude | Stepper .105 | feet, 0 to 2500 |

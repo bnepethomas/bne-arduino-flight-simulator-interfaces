@@ -24,7 +24,7 @@ no `Scripts` folder before). It sends nothing to the simulator (no inputs, no po
 4. **Profile values.** Each row maps a generic token to a control: `type` `lamp` (1 when the value is at or above `threshold` of its maximum, optionally
    `invert`), `analog` (the control as a fraction of its maximum, or its raw value with `raw`, times `scale` plus `offset`, `decimals`; or the calibration `points`),
    `digits` (drum digits, most significant first: the radar altimeter) or `coordinate` (degrees, minutes and fraction of a minute plus the N/S/E/W letter). The tokens are the ones the boards already understand: `LED_H_*` (the Huey Warning Panel
-   LEDs), `LED_*`, `PITCH`, `BANK`, `IAS`, `VSI`, `AGL`, `FUEL`, `TQ`, `ITT`, `N1`, `ALT`, `RPMR`, `RPME`, `OILT`, `OILP`, `XMSNT`, `XMSNP`, `FUELLOAD`,
+   LEDs), `LED_*`, `PITCH`, `BANK`, `TURN`, `SLIP`, `IAS`, `VSI`, `AGL`, `FUEL`, `TQ`, `ITT`, `N1`, `ALT`, `RPMR`, `RPME`, `OILT`, `OILP`, `XMSNT`, `XMSNP`, `FUELLOAD`,
    `ELECTRICALLOAD`, `TEMP`, `ZULU`, the servo lamp codes, `LAT`, `LON`, `HDG`, and the power inputs `MAINBUS` and `AVIONICSBUS` (volts). A new aircraft is a
    new profile file, not new code.
 5. **Boards.** `Payloads.Build` sorts the tokens by board (`Boards.BoardFor`) and builds one packet each: Radio (.101) `D,NAVCOM1:x,BPWR:x,LED_...`, Servo
@@ -80,6 +80,7 @@ and only have a **first-guess scale**: the dial's whole sweep is mapped onto the
 | `ELECTRICALLOAD` | `MAIN_GEN_LOAD` | 0 to 1 = 0 to 100 percent |
 | `FUELLOAD` | `FUEL_PRESS` | 0 to 1 = 0 to 30 psi |
 | `PITCH`, `BANK` | `PADI_PITCH`, `PADI_ROLL` | -1 to +1 = -90 to +90 and -180 to +180 degrees (scale and sign unchecked) |
+| `TURN`, `SLIP` | `TURN_PTR`, `SIDESLIP` | -1 to +1 = -6 to +6 degrees per second and -100 to +100 percent (scale and sign unchecked; added 29 November 2026) |
 
 They show **"uncalibrated"** in the Status column. To calibrate one: select its row, fly to a reading, press **Calibrate selected...** and type what the cockpit gauge reads
 (in the units the panel board uses); the bridge stores the needle position DCS-BIOS reports at that moment as a point of that value. Two or more points replace the guess (straight
