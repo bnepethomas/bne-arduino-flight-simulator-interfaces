@@ -53,8 +53,8 @@ The libraries (Ethernet, AccelStepper, Servo, Ewma, U8g2, DCS-BIOS and the other
 
 1. Clone the repository somewhere with a short path, for example `C:\Jet Ranger`, with the first command below. With GitHub Desktop instead: *File, Clone repository, URL*, enter `https://github.com/bnepethomas/bne-arduino-flight-simulator-interfaces`, choose the folder and click *Clone*.
 2. The programs are in the `Jet Ranger` folder, in a folder called **` C# Code`**. Its name **starts with a space**, so put paths that contain it in quotes in a command window.
-3. Build each program in Release with the second command below. The first build downloads the NuGet packages the programs use (for example the FSUIPC client for the FSUIPC bridge), so the PC needs the internet for it. The MSFS bridge carries its SimConnect files with it, so the MSFS SDK is not needed to build.
-4. Each program is then in its own `bin\Release` folder. The start-up script (Starting each simulator) starts the right ones and reports any that are not built.
+3. The repository already holds a Release build of each program, so building is only needed after changing code, or if a stored build is older than the code. To build in Release, use the second command below. The first build downloads the NuGet packages the programs use (for example the FSUIPC client for the FSUIPC bridge), so the PC needs the internet for it. The MSFS bridge carries its SimConnect files with it, so the MSFS SDK is not needed to build.
+4. Each program is in its own `bin\Release` folder. The start-up script (Starting each simulator) starts the right ones and reports any that are not built.
 5. The UDP debug reflector is not part of the repository's programs: use your own small listener on UDP port 27000 (the start-up script only checks that something is listening, and can start one for you if you set its command in `Start Jet Ranger.json`).
 
 Clone:
@@ -63,7 +63,7 @@ Clone:
 git clone https://github.com/bnepethomas/bne-arduino-flight-simulator-interfaces.git "C:\Jet Ranger"
 ```
 
-Build every program:
+Build the main programs:
 
 ```
 cd "C:\Jet Ranger\Jet Ranger\ C# Code"

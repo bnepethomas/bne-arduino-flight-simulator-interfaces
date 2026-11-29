@@ -176,7 +176,7 @@ In these simulators the panel's switches are ordinary joystick buttons: the brid
 
 ### Build prerequisites
 
-The bridges and tools are .NET Windows programs built from the repository's `C# Code` folder; build output is not stored in git. Install **Visual Studio** with the **.NET desktop development** workload, open the solution or the project's `.csproj`, and build. The target framework of each project is set in its `.csproj`; install the matching .NET SDK if Visual Studio asks. **[CONFIRM: Visual Studio and .NET versions in use]**
+The bridges and tools are .NET Windows programs in the repository's `C# Code` folder. A **Release build of each program is stored in the repository**, in its `bin\Release` folder, so a fresh copy can run them once the **.NET 10** runtime (included in the .NET 10 SDK) is installed; the Prepar3D view launcher uses .NET Framework 4.8. Debug builds and `obj` folders are not stored. To change a program, install **Visual Studio** with the **.NET desktop development** workload, open the solution or the project's `.csproj`, and build. The target framework of each project is set in its `.csproj`; install the matching .NET SDK if Visual Studio asks. **[CONFIRM: Visual Studio and .NET versions in use]**
 
 ### Arduino setup
 
@@ -184,7 +184,7 @@ The boards are programmed from the **Arduino IDE**. Install the IDE from `arduin
 
 ## Running the MSFS bridge
 
-1. Build the project `MSFSWinformsAutoCS` (in the repository's `C# Code` folder) and run `MSFSWinformsAutoCS.exe` from its `bin\Debug` folder. Build output is not stored in git, so a fresh copy of the repository has to be built first.
+1. Run `MSFSWinformsAutoCS.exe` from the `bin\Release\net10.0-windows10.0.19041.0` folder of the `MSFSWinformsAutoCS` project (in the repository's `C# Code` folder). The build stored in the repository can be run as it is; after changing the code, build it again with `dotnet build -c Release`.
 2. Close the FSUIPC bridge if it is running, then start MSFS and load a Jet Ranger. The status bar changes from *Disconnected* (red) to *Connected to MSFS* with the aircraft name (green) once data arrives.
 3. The window lists the values being sent and the warning lamps. The Avionics Master box follows the simulator and can also be used to switch it.
 4. If the status turns orange and says no data, the simulator is paused or loading and the bridge has stopped sending; the boards return their gauges to zero after 30 seconds and carry on when data returns.
