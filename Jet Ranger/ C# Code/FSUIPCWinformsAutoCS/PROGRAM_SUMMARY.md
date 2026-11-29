@@ -326,3 +326,7 @@ The retired Upper board (172.16.1.103) is no longer a target: it is gone from th
 ## No dialog box when the connection is lost (26 November 2026, build 16)
 
 When `timerMain_Tick` fails (for example the simulator closes), the bridge no longer shows the *Communication with FSUIPC Failed* message box, which waited to be acknowledged and held up reconnection. It closes the FSUIPC connection, turns the status bar to the red *Disconnected* message, puts the time and error as the first line of the data out box, and goes straight back to looking for the simulator.
+
+## Release build with the turn and slip tokens (30 November 2026, build 17)
+
+The turn and slip indicator change of 29 November (the `TURN` and `SLIP` tokens in the Servo board packet) was built in Release; the build number was raised for it. Builds with no errors; not run against a simulator.

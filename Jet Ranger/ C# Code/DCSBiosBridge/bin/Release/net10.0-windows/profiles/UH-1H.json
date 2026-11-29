@@ -49,6 +49,8 @@
     { "token": "ELECTRICALLOAD", "control": "MAIN_GEN_LOAD", "type": "analog", "scale": 100, "decimals": 0, "provisional": true, "hint": "main generator load, dial 0-1 = 0-100 percent" },
     { "token": "FUELLOAD",       "control": "FUEL_PRESS",    "type": "analog", "scale": 30, "decimals": 0, "provisional": true, "hint": "fuel pressure, dial 0-1 = 0-30 psi" },
     { "token": "PITCH",          "control": "PADI_PITCH",    "type": "analog", "scale": 180, "offset": -90, "decimals": 1, "provisional": true, "hint": "pilot ADI pitch, +-1 of the dial = +-90 degrees (sign and scale unchecked)" },
-    { "token": "BANK",           "control": "PADI_ROLL",     "type": "analog", "scale": 360, "offset": -180, "decimals": 1, "provisional": true, "hint": "pilot ADI roll, +-1 of the dial = +-180 degrees (sign and scale unchecked)" }
+    { "token": "BANK",           "control": "PADI_ROLL",     "type": "analog", "scale": 360, "offset": -180, "decimals": 1, "provisional": true, "hint": "pilot ADI roll, +-1 of the dial = +-180 degrees (sign and scale unchecked)" },
+    { "token": "TURN",           "control": "TURN_PTR",      "type": "analog", "scale": 12, "offset": -6, "decimals": 1, "provisional": true, "hint": "turn needle, +-1 of the dial = +-6 degrees per second (twice standard rate; sign and scale unchecked)" },
+    { "token": "SLIP",           "control": "SIDESLIP",      "type": "analog", "scale": 200, "offset": -100, "decimals": 0, "provisional": true, "hint": "slip ball, +-1 of the dial = +-100 percent of full deflection (sign unchecked)" }
   ]
 }

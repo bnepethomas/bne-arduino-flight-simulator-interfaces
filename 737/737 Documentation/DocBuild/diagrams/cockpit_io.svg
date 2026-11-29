@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520">
+<rect width="880" height="520" fill="#FFFFFF"/>
+<defs>
+<marker id="ah8A8A85" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+<marker id="ahs8A8A85" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+</defs>
+<text x="24.0" y="34.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#1F1F1F" text-anchor="start">Cockpit hardware and the software that reads it</text>
+<rect x="20.0" y="60.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="83.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">FDS high capacity I/O board</text>
+<text x="32.0" y="106.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">forward overhead: switches in, annunciators out</text>
+<rect x="560.0" y="60.0" width="300.0" height="48.0" rx="10" ry="10" fill="#E7F4EA" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="572.0" y="83.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim (USB)</text>
+<path d="M 460.0 84.0 L 560.0 84.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="116.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="139.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Leo Bodnar BU0836 boards</text>
+<text x="32.0" y="162.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">overhead selectors, IRS keypad, dimmer pots</text>
+<rect x="560.0" y="116.0" width="300.0" height="48.0" rx="10" ry="10" fill="#E7F4EA" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="572.0" y="139.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim (DirectInput)</text>
+<path d="M 460.0 140.0 L 560.0 140.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="172.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="195.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Leo Bodnar BU0836X_2</text>
+<text x="32.0" y="218.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">yoke, rudder pedals, toe brakes, tiller</text>
+<rect x="560.0" y="172.0" width="300.0" height="48.0" rx="10" ry="10" fill="#E8F0FB" stroke="#2F6FEB" stroke-width="1.2"/>
+<text x="572.0" y="195.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">FSUIPC (axes)</text>
+<path d="M 460.0 196.0 L 560.0 196.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="228.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="251.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">CP Flight MCP737 and modules</text>
+<text x="32.0" y="274.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">MCP, EFIS, MIP board, pedestal panels</text>
+<rect x="560.0" y="228.0" width="300.0" height="48.0" rx="10" ry="10" fill="#E7F4EA" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="572.0" y="251.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim MCP (COM4)</text>
+<path d="M 460.0 252.0 L 560.0 252.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="284.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="307.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Open Cockpits USB cards</text>
+<text x="32.0" y="330.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">brake pressure and flap gauges, throttle motors</text>
+<rect x="560.0" y="284.0" width="300.0" height="48.0" rx="10" ry="10" fill="#FFF3DC" stroke="#C77700" stroke-width="1.2"/>
+<text x="572.0" y="307.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">SIOC (IOCP 8092)</text>
+<path d="M 460.0 308.0 L 560.0 308.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="340.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="363.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">RevSim throttle quadrant</text>
+<text x="32.0" y="386.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">motorised throttle, its own USB cards</text>
+<rect x="560.0" y="340.0" width="300.0" height="48.0" rx="10" ry="10" fill="#FFF3DC" stroke="#C77700" stroke-width="1.2"/>
+<text x="572.0" y="363.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">RevSim software, SIOC</text>
+<path d="M 460.0 364.0 L 560.0 364.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="396.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="419.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Flight Illusion instruments</text>
+<text x="32.0" y="442.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">serial gauges (clock, standby speed)</text>
+<rect x="560.0" y="396.0" width="300.0" height="48.0" rx="10" ry="10" fill="#E7F4EA" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="572.0" y="419.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim (COM7)</text>
+<path d="M 460.0 420.0 L 560.0 420.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="452.0" width="440.0" height="48.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="475.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Overhead Arduino</text>
+<text x="32.0" y="498.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">pressurisation displays, LEDs, starter servos</text>
+<rect x="560.0" y="452.0" width="300.0" height="48.0" rx="10" ry="10" fill="#F0EAFB" stroke="#6A3FC7" stroke-width="1.2"/>
+<text x="572.0" y="475.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim splitter (UDP)</text>
+<path d="M 460.0 476.0 L 560.0 476.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+</svg>

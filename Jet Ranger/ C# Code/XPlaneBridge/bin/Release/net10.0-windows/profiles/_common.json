@@ -11,6 +11,8 @@
     { "token": "AGL",   "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot", "type": "analog", "decimals": 0 },
     { "token": "PITCH", "dataref": "sim/cockpit2/gauges/indicators/pitch_AHARS_deg_pilot", "type": "analog", "decimals": 1 },
     { "token": "BANK",  "dataref": "sim/cockpit2/gauges/indicators/roll_AHARS_deg_pilot", "type": "analog", "decimals": 1 },
+    { "token": "TURN",  "dataref": "sim/flightmodel/position/R", "type": "analog", "decimals": 1, "note": "yaw rate in degrees per second, which is what a turn needle's rate gyro senses (3 = standard rate)" },
+    { "token": "SLIP",  "dataref": "sim/cockpit2/gauges/indicators/slip_deg", "type": "analog", "scale": 10.0, "decimals": 0, "note": "ball deflection in degrees to percent of full deflection, taking 10 degrees as full; scale and sign unchecked" },
     { "token": "HDG",   "dataref": "sim/flightmodel/position/true_psi", "type": "analog", "decimals": 0 },
     { "token": "LAT",   "dataref": "sim/flightmodel/position/latitude", "type": "analog", "decimals": 6 },
     { "token": "LON",   "dataref": "sim/flightmodel/position/longitude", "type": "analog", "decimals": 6 },

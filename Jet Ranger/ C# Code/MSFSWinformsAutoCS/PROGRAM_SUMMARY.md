@@ -268,3 +268,7 @@ The retired Upper board (172.16.1.103) is no longer a target: it is gone from th
 ## FlyInside transmission pressure warning (27 November 2026, build 13)
 
 The `TOPW` lamp stayed on all the time with the FlyInside B206, whose estimated pressure is 35 psi at normal rotor speed against a 40 psi threshold. That aircraft now has its own threshold of 30 psi, so the lamp comes on below about 86 % rotor speed. The gauge reading and other aircraft are unchanged.
+
+## Release build with the turn and slip tokens (30 November 2026, build 14)
+
+The turn and slip indicator change of 29 November (the `TURN` and `SLIP` tokens in the Servo board packet) was built in Release; the build number was raised for it. Builds with no errors; not run against a simulator.

@@ -83,3 +83,7 @@ The program icon is a suspension bridge (`bridge.ico` in the project folder: 256
 ## Upper .103 removed (15 November 2026, build 3)
 
 The retired Upper board (172.16.1.103) is no longer a target: it is gone from the packet monitor's board list and its filter. This bridge never sent to it. Builds clean in Release.
+
+## Release build with the turn and slip tokens (30 November 2026, build 4)
+
+The turn and slip indicator change of 29 November (the `TURN` and `SLIP` tokens in the Servo board packet) was built in Release; the build number was raised for it. The `profiles` folder beside the exe was updated with the new `_common.json` (the build had skipped the copy). Builds with no errors; not run against a simulator.

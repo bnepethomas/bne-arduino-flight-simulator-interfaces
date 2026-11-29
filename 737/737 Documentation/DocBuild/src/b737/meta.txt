@@ -1,0 +1,3 @@
+title = Pete's 737 Technical Document
+subtitle = Boeing 737-800 cockpit: operation, computers, network, ProSim, hardware interfaces and software
+version = Based on "Petes 737v012" - Regenerated 30 November 2026

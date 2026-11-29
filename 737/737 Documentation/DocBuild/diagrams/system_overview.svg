@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="550" viewBox="0 0 880 550">
+<rect width="880" height="550" fill="#FFFFFF"/>
+<defs>
+<marker id="ah8A8A85" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+<marker id="ahs8A8A85" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+</defs>
+<text x="24.0" y="34.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#1F1F1F" text-anchor="start">System overview</text>
+<text x="24.0" y="56.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">What connects to what, from v012 and the saved configuration files</text>
+<rect x="20.0" y="72.0" width="250.0" height="250.0" rx="14" ry="14" fill="#E8F0FB" fill-opacity="0.55" stroke="#2F6FEB" stroke-width="1.2"/>
+<text x="34.0" y="95.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="start">Sim16 - flight simulator PC</text>
+<text x="34.0" y="113.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">192.168.2.210</text>
+<rect x="34.0" y="128.0" width="222.0" height="58.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="46.0" y="153.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">Prepar3D</text>
+<text x="46.0" y="177.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">with WideFS (FSUIPC)</text>
+<rect x="34.0" y="194.0" width="222.0" height="58.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="46.0" y="219.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">TruView</text>
+<text x="46.0" y="243.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">warps the three projectors</text>
+<rect x="34.0" y="260.0" width="222.0" height="50.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="46.0" y="283.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="start">Projectors x 3 and sound</text>
+<rect x="315.0" y="72.0" width="250.0" height="250.0" rx="14" ry="14" fill="#E7F4EA" fill-opacity="0.55" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="329.0" y="95.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="start">Sim15 - ProSim PC</text>
+<text x="329.0" y="113.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">192.168.2.200</text>
+<rect x="329.0" y="128.0" width="222.0" height="58.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="341.0" y="153.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">ProSim737</text>
+<text x="341.0" y="177.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">base, MCP and IOS (port 8080)</text>
+<rect x="329.0" y="194.0" width="222.0" height="58.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="341.0" y="219.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">SIOC</text>
+<text x="341.0" y="243.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">gauges and throttle (IOCP 8092)</text>
+<rect x="329.0" y="260.0" width="222.0" height="50.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="341.0" y="283.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="start">WideClient, splitter</text>
+<rect x="610.0" y="72.0" width="250.0" height="250.0" rx="14" ry="14" fill="#F0EAFB" fill-opacity="0.55" stroke="#6A3FC7" stroke-width="1.2"/>
+<text x="624.0" y="95.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="start">Display PCs</text>
+<rect x="624.0" y="128.0" width="222.0" height="72.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="636.0" y="153.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">MIP PC (Sim5)</text>
+<text x="636.0" y="177.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">192.168.2.55</text>
+<text x="636.0" y="195.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">ProSim Display and Audio</text>
+<rect x="624.0" y="208.0" width="222.0" height="72.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="636.0" y="233.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">CDU PC</text>
+<text x="636.0" y="257.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">192.168.2.56</text>
+<text x="636.0" y="275.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">two CDU displays</text>
+<path d="M 270.0 215.0 L 315.0 215.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<path d="M 565.0 215.0 L 610.0 215.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="360.0" width="840.0" height="54.0" rx="10" ry="10" fill="#F1F1EE" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="32.0" y="385.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F1F1F" text-anchor="start">Router 192.168.2.1 (Linksys WRT110) - network 192.168.2.0/24, wireless name 737</text>
+<text x="32.0" y="409.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="start">All the PCs, the overhead Arduino and the instructor's tablet; connects on to the home network</text>
+<path d="M 145.0 322.0 L 145.0 360.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<path d="M 440.0 322.0 L 440.0 360.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<path d="M 735.0 322.0 L 735.0 360.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="20.0" y="450.0" width="270.0" height="80.0" rx="10" ry="10" fill="#FFF3DC" stroke="#C77700" stroke-width="1.2"/>
+<text x="32.0" y="473.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Overhead Arduino</text>
+<text x="32.0" y="496.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">192.168.2.205</text>
+<text x="32.0" y="512.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">displays, LEDs, starter switches</text>
+<path d="M 155.0 414.0 L 155.0 450.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="305.0" y="450.0" width="270.0" height="80.0" rx="10" ry="10" fill="#FFF3DC" stroke="#C77700" stroke-width="1.2"/>
+<text x="317.0" y="473.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Stick shaker Pi</text>
+<text x="317.0" y="496.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">192.168.2.206</text>
+<text x="317.0" y="512.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">relay for the shaker motor</text>
+<path d="M 440.0 414.0 L 440.0 450.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+<rect x="590.0" y="450.0" width="270.0" height="80.0" rx="10" ry="10" fill="#FFF3DC" stroke="#C77700" stroke-width="1.2"/>
+<text x="602.0" y="473.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Instructor station</text>
+<text x="602.0" y="496.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">web browser to</text>
+<text x="602.0" y="512.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#555555" text-anchor="start">192.168.2.200:8080</text>
+<path d="M 725.0 414.0 L 725.0 450.0" fill="none" stroke="#8A8A85" stroke-width="1.6" marker-end="url(#ah8A8A85)" marker-start="url(#ahs8A8A85)"/>
+</svg>

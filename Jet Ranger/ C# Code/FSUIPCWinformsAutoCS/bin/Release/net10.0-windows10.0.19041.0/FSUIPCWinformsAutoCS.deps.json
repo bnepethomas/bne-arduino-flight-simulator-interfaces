@@ -9,21 +9,21 @@
       "FSUIPCWinformsAutoCS/1.0.0": {
         "dependencies": {
           "FSUIPCClientDLL": "3.3.6",
-          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.87"
+          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
         },
         "runtime": {
           "FSUIPCWinformsAutoCS.dll": {}
         }
       },
-      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.87": {
+      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
         "runtime": {
           "Microsoft.Windows.SDK.NET.dll": {
             "assemblyVersion": "10.0.19041.38",
-            "fileVersion": "10.0.19041.86"
+            "fileVersion": "10.0.19041.55"
           },
           "WinRT.Runtime.dll": {
-            "assemblyVersion": "2.3.1.0",
-            "fileVersion": "2.3.1.54291"
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.48161"
           }
         }
       },
@@ -34,8 +34,7 @@
         "runtime": {
           "lib/net7.0-windows7.0/fsuipcClient.dll": {
             "assemblyVersion": "3.3.6.407",
-            "fileVersion": "3.3.6.407",
-            "localPath": "fsuipcClient.dll"
+            "fileVersion": "3.3.6.407"
           }
         }
       },
@@ -46,8 +45,7 @@
         "runtime": {
           "lib/net6.0/protobuf-net.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.1.26.27931",
-            "localPath": "protobuf-net.dll"
+            "fileVersion": "3.1.26.27931"
           }
         }
       },
@@ -55,8 +53,7 @@
         "runtime": {
           "lib/net6.0/protobuf-net.Core.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.1.26.27931",
-            "localPath": "protobuf-net.Core.dll"
+            "fileVersion": "3.1.26.27931"
           }
         }
       }
@@ -68,7 +65,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.87": {
+    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
       "type": "runtimepack",
       "serviceable": false,
       "sha512": ""
