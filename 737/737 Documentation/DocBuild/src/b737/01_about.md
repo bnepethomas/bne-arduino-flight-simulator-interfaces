@@ -10,7 +10,7 @@ Besides v012, the document draws on the other files in the `737` folder: the sta
 
 > Much of this information dates from 2016 and 2017, and the sources do not always agree. It has not been checked against the cockpit while writing this document. Items that need checking are noted where they occur and collected in Appendix G.
 
-Passwords are deliberately left out: the router administrator login, the wireless passphrase and the Windows account logins. Keep them somewhere private.
+The router administrator login and the Windows account logins are deliberately left out; keep them somewhere private. The wireless passphrase is given in the network chapter.
 
 ## Main parts
 

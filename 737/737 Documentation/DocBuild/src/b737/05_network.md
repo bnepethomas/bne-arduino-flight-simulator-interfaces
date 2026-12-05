@@ -2,7 +2,7 @@
 
 ## Network
 
-The cockpit has its own router, a Linksys WRT110, which connects by NAT to the home network. Its inside network is **192.168.2.0/24**; its outside interface takes a DHCP address, usually from the home 192.168.1.0/24 network. It provides the wireless network `737`, mainly for the instructor station on an iPad.
+The cockpit has its own router, a Linksys WRT110, which connects by NAT to the home network. Its inside network is **192.168.2.0/24**; its outside interface takes a DHCP address, usually from the home 192.168.1.0/24 network. It provides the wireless network `737`, mainly for the instructor station on an iPad. The wireless passphrase is `BOEING737`.
 
 | Device | IP address |
 |---|---|

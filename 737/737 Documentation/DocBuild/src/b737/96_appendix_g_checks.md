@@ -32,7 +32,7 @@
 
 | v012 content | Reason |
 |---|---|
-| Router, wireless and Windows passwords | Left out on purpose; keep them privately |
+| Router and Windows passwords | Left out on purpose; keep them privately |
 | Full ProSim configuration listing | The file is in `Prosim Settings`; its mappings are in Appendices A to C |
 | Rotary encoder example sketch and Arduino interrupt tables | General Arduino reference material |
 | CP Flight and Sim-Avionics compatibility text, FDS product description, Sim-Avionics price list | Suppliers' text; the manuals are in the folder |
