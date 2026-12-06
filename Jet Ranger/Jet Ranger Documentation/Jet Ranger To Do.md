@@ -10,6 +10,7 @@ Open jobs for the cockpit. Tick an item (`[x]`) when it is done and note the dat
 
 ## Firmware and software
 
+- [ ] **IR projector remote (`IR_PROJECTOR_REMOTE`, board `PCBs/IR Projector Remote`, added 2026-12-06):** try the sketch against the real projector and main screen and on the new board (Gerbers ordered 2026-11-28); confirm the screen's power code (0xBF00 / 0x0D) toggles; tune `SCREEN_POWER_DELAY_MS` (1 s, a guess) and the 35 s warm-up; learn more screen buttons with `IR_CODE_LEARNER` if wanted; record which PC USB port the Uno uses and add it to the COM tables.
 - [ ] **Turn and slip indicator (added 29 November 2026):** build and run the four bridges, flash Servo controller build 7, calibrate `TURN_DEG_TABLE` and `SLIP_PCT_TABLE` (and the turn and slip min, max and zero positions) with `TURNRAW` and `SLIPRAW`, and check the direction in each simulator. The DCS and X-Plane scales are first guesses. The BenchTester and the Servo panel emulator do not have turn and slip yet.
 - [ ] **Huey LED states in the FSUIPC and MSFS bridges.** The DCS bridge now sends all 20 `LED_H_xxx` tokens from the UH-1H caution panel (tested live, 2026-10-31) and the X-Plane bridge sends ten approximations from generic annunciators. Still to decide for the Prepar3D / FSX and MSFS bridges: which simulator state drives each lamp, and make them send it.
 - [ ] **The ADF sketch has no pause for a missing USB HID board** (the Radio has one), so with the HID board unplugged each switch or key change can stall the scan for up to about 80 ms.

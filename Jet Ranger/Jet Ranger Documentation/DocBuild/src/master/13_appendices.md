@@ -140,6 +140,7 @@ Radio Controller firmware 1.0 build 15 compiled Nov  8 2026 09:50:00
 | Dual stepper controller | .106 | Mega 2560 | COM16 |
 | ADF and Upper controller (combined) | .107 | Mega 2560 | COM20 |
 | USB HID board | .11 | Arduino Leonardo | COM21 |
+| IR remote (not on the network) | none | Arduino Uno | COM3 on the bench PC (not recorded for SIM-21) |
 
 The Lowrance GPS cable is not one of these boards: the GPS interface asks for its serial port the first time it runs and remembers it (saved as COM25 on the primary flight simulator computer). These are the board ports on that computer (SIM-21), read on 28 November 2026. They follow the USB socket and the board: the Servo clone has no USB serial number, so its COM number is tied to the socket it is plugged into, and a replaced Mega gets a new number. Check before every upload.
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560">
-<rect width="880" height="560" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="630" viewBox="0 0 880 630">
+<rect width="880" height="630" fill="#FFFFFF"/>
 <defs>
 <marker id="ahC77700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C77700"/></marker>
 <marker id="ahsC77700" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C77700"/></marker>
@@ -29,9 +29,11 @@
 <path d="M 70.0 300.0 L 70.0 350.0" fill="none" stroke="#2F6FEB" stroke-width="2.6" marker-end="url(#ah2F6FEB)"/>
 <rect x="76.6" y="317.0" width="30.7" height="16.0" rx="3" ry="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
 <text x="92.0" y="328.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="middle">USB</text>
-<path d="M 232.0 300.0 L 232.0 475.0 L 206.0 475.0" fill="none" stroke="#2F6FEB" stroke-width="2.6" marker-end="url(#ah2F6FEB)"/>
-<rect x="216.6" y="380.5" width="30.7" height="16.0" rx="3" ry="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
-<text x="232.0" y="391.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="middle">USB</text>
+<path d="M 222.0 300.0 L 222.0 475.0 L 206.0 475.0" fill="none" stroke="#2F6FEB" stroke-width="2.6" marker-end="url(#ah2F6FEB)"/>
+<rect x="16.0" y="540.0" width="190.0" height="70.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
+<text x="111.0" y="562.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1F1F1F" text-anchor="middle">IR remote</text>
+<text x="111.0" y="586.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555555" text-anchor="middle">Arduino Uno</text>
+<path d="M 240.0 300.0 L 240.0 575.0 L 206.0 575.0" fill="none" stroke="#2F6FEB" stroke-width="2.6" marker-end="url(#ah2F6FEB)"/>
 <rect x="262.0" y="44.0" width="438.0" height="474.0" rx="14" ry="14" fill="#F1F1EE" fill-opacity="0.55" stroke="#C9C9C4" stroke-width="1.2"/>
 <text x="276.0" y="67.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="start">Front assembly</text>
 <rect x="284.0" y="80.0" width="112.0" height="410.0" rx="10" ry="10" fill="#E8F0FB" stroke="#2F6FEB" stroke-width="1.2"/>
@@ -68,4 +70,6 @@
 <path d="M 678.0 440.0 L 730.0 440.0" fill="none" stroke="#C77700" stroke-width="2.4" marker-end="url(#ahC77700)"/>
 <text x="704.0" y="431.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="middle">serial</text>
 <text x="262.0" y="545.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">The sound card, the flight controls and the CKAS platform connect to the PC directly, not through the hub.</text>
+<text x="262.0" y="568.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">The IR remote (an Arduino Uno that sends the projector and screen codes) has its own USB cable to the PC;</text>
+<text x="262.0" y="586.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">which PC port or hub socket it uses is not recorded.</text>
 </svg>

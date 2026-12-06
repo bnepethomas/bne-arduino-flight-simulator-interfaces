@@ -14,6 +14,7 @@ Each Arduino is programmed over its own USB cable from the primary PC. The cockp
 | Dual stepper controller | 172.16.1.106 | Mega 2560 | **COM16** | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` |
 | ADF and Upper controller (combined) | 172.16.1.107 | Mega 2560 | **COM20** | `JET_RANGER_ADF_CONTROLLER` (the old `JET_RANGER_UPPER_CONTROLLER` is retired) |
 | USB HID board | 172.16.1.11 | Arduino Leonardo | **COM21** | `UDP_TO_HID` |
+| IR remote (not on the network) | none | Arduino Uno | COM3 on the bench PC (not recorded for SIM-21) | `IR_PROJECTOR_REMOTE` |
 
 These are the ports on the primary flight simulator computer (SIM-21), read on 28 November 2026. A COM number belongs to a USB socket and a board together, so it **can change**:
 

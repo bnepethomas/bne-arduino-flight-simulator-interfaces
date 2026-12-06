@@ -19,14 +19,17 @@
 
   Serial: 115200 baud, one command per line:
     POWER   LEFT   RIGHT   UP   DOWN   OK
-    STARTUP   power, wait 35 s, LEFT, wait 1 s, OK (the buttons and other commands keep working while it waits)
-    SHUTDOWN  power, wait 1 s, OK
+    SCREEN    the main screen's power button (its own remote: NEC, address 0xBF00, command 0x0D)
+    STARTUP   SCREEN, wait 1 s, projector power, wait 35 s, LEFT, wait 1 s, OK (the buttons and other commands keep working while it waits)
+    SHUTDOWN  SCREEN, wait 1 s, projector power, wait 1 s, OK
     OFF       power, wait 1 s, power again
     CANCEL    stops the sequence that is running
     CMD 15    send any NEC command number (hex), to try codes that have not been captured
   Replies "SENT <command>" or "UNKNOWN <text>".
 
-  The codes were captured with IR_CODE_LEARNER on 27 November 2026: NEC, address 0x00.
+  The projector codes were captured with IR_CODE_LEARNER on 27 November 2026: NEC, address 0x00.
+  The main screen's power code was captured on 6 December 2026: NEC, address 0xBF00, command 0x0D. The screen's power button
+  toggles, so STARTUP and SHUTDOWN send the same press; the screen is switched before the projector in both.
 */
 
 #include <IRremote.hpp>
@@ -35,8 +38,10 @@
 #define POWER_SWITCH_PIN A5
 #define STATUS_LED_PIN 7
 #define PROJECTOR_ADDRESS 0x00
+#define SCREEN_ADDRESS 0xBF00
 #define STATUS_TOGGLE_MS 250UL         // on 250 ms, off 250 ms: two flashes a second
 #define DEBOUNCE_MS 30                 // a push button or the switch must hold its new state this long before it counts
+#define SCREEN_POWER_DELAY_MS 1000UL   // STARTUP and SHUTDOWN: wait after the screen's power before the projector's
 #define STARTUP_WARMUP_MS 35000UL      // STARTUP: wait after POWER before LEFT
 #define STARTUP_OK_DELAY_MS 1000UL     // STARTUP: wait after LEFT before OK
 #define SHUTDOWN_OK_DELAY_MS 1000UL    // SHUTDOWN: wait after POWER before OK
@@ -55,6 +60,7 @@ struct Sequence {
 
 struct Button {
   const char *name;
+  uint16_t address;
   uint8_t command;
 };
 
@@ -68,12 +74,13 @@ struct DebouncedInput {
 };
 
 const Button buttons[] = {
-  { "POWER", 0x14 },
-  { "LEFT", 0x0E },
-  { "RIGHT", 0x1A },
-  { "UP", 0x03 },
-  { "DOWN", 0x02 },
-  { "OK", 0x07 },
+  { "POWER", PROJECTOR_ADDRESS, 0x14 },
+  { "LEFT", PROJECTOR_ADDRESS, 0x0E },
+  { "RIGHT", PROJECTOR_ADDRESS, 0x1A },
+  { "UP", PROJECTOR_ADDRESS, 0x03 },
+  { "DOWN", PROJECTOR_ADDRESS, 0x02 },
+  { "OK", PROJECTOR_ADDRESS, 0x07 },
+  { "SCREEN", SCREEN_ADDRESS, 0x0D },  // the main screen's power
 };
 const uint8_t buttonCount = sizeof(buttons) / sizeof(buttons[0]);
 
@@ -93,14 +100,14 @@ bool switchActedOn = false;  // the switch position already dealt with; a differ
 char line[24];
 uint8_t lineLength = 0;
 
-void sendCommand(uint8_t command) {
-  IrSender.sendNEC(PROJECTOR_ADDRESS, command, 0);  // one frame, no repeats: a single press
+void sendCommand(uint16_t address, uint8_t command) {
+  IrSender.sendNEC(address, command, 0);  // one frame, no repeats: a single press
 }
 
 bool sendButton(const char *name) {
   for (uint8_t i = 0; i < buttonCount; i++) {
     if (strcmp(name, buttons[i].name) == 0) {
-      sendCommand(buttons[i].command);
+      sendCommand(buttons[i].address, buttons[i].command);
       return true;
     }
   }
@@ -110,12 +117,14 @@ bool sendButton(const char *name) {
 // The sequences run from loop() without blocking: each step is sent when its wait since the step before has passed.
 // Only one sequence runs at a time.
 const SequenceStep startupSteps[] = {
-  { 0, "POWER" },
+  { 0, "SCREEN" },
+  { SCREEN_POWER_DELAY_MS, "POWER" },
   { STARTUP_WARMUP_MS, "LEFT" },
   { STARTUP_OK_DELAY_MS, "OK" },
 };
 const SequenceStep shutdownSteps[] = {
-  { 0, "POWER" },
+  { 0, "SCREEN" },
+  { SCREEN_POWER_DELAY_MS, "POWER" },
   { SHUTDOWN_OK_DELAY_MS, "OK" },
 };
 const SequenceStep offSteps[] = {
@@ -181,7 +190,7 @@ void handleLine() {
     char *end;
     long value = strtol(line + 4, &end, 16);
     sent = end != line + 4 && *end == 0 && value >= 0 && value <= 0xFF;
-    if (sent) sendCommand((uint8_t)value);
+    if (sent) sendCommand(PROJECTOR_ADDRESS, (uint8_t)value);
   } else {
     sent = sendButton(line);
   }
@@ -245,7 +254,7 @@ void setup() {
     pushButtons[i].active = pushButtons[i].lastReading = digitalRead(pushButtons[i].pin) == LOW;
   }
   powerSwitch.active = powerSwitch.lastReading = switchActedOn = digitalRead(powerSwitch.pin) == LOW;
-  Serial.println(F("IR projector remote ready on D3: POWER STARTUP SHUTDOWN OFF CANCEL LEFT RIGHT UP DOWN OK, or CMD <hex>"));
+  Serial.println(F("IR projector remote ready on D3: POWER SCREEN STARTUP SHUTDOWN OFF CANCEL LEFT RIGHT UP DOWN OK, or CMD <hex>"));
   Serial.println(powerSwitch.active ? F("Switch is ON (nothing sent)") : F("Switch is OFF (nothing sent)"));
 }
 

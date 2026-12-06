@@ -4,7 +4,7 @@ Uses kicad-cli (SVG export) and headless Edge to rasterise. Output: DocBuild/pcb
 """
 import os, re, subprocess, sys, glob, shutil, tempfile
 
-K = r"C:\Program Files\KiCad\9.0\bin\kicad-cli.exe"
+K = r"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PCBS = r"C:\Users\admin\bne-arduino-flight-simulator-interfaces\Jet Ranger\PCBs"
 OUT = r"C:\Users\admin\bne-arduino-flight-simulator-interfaces\Jet Ranger\Jet Ranger Documentation\DocBuild\pcb"
@@ -24,6 +24,7 @@ BOARDS = [
     ("Jet Ranger Audio Panel", "Jet Ranger Audio Panel", "audio_panel"),
     ("Jet Ranger Auto Pilot Panel", "Jet Ranger Auto Pilot Panel", "auto_pilot_panel"),
     ("Jet Ranger ADF Panel", "Jet Ranger ADF Panel", "adf_panel"),
+    ("IR Projector Remote", "IR Projector Remote", "ir_projector_remote"),
     ("Annunciator", "Annunciator", "annunciator"),
     ("Jet Ranger Altimeter", "Jet Ranger Altimeter", "altimeter"),
     ("Large Guage", "Simmeters Large Guage Replacement", "large_gauge"),

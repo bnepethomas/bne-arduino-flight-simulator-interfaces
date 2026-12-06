@@ -41,7 +41,15 @@ other way up (it only fits with the Uno on the component side), so the pads were
 the stock rows and was wrong.
 
 Checked in KiCad 9.0.7: electrical rules check and design rules check (with schematic parity) report no violations and no
-unconnected pads. Routed with Freerouting 2.1.0. Gerbers have not been generated and the board has not been made.
+unconnected pads. Routed with Freerouting 2.1.0. Gerbers and drill files are in the board folder's `Manufacturing` folder, and the board has been made (the order file is `Ordered - IR Projector Remote-v1.0.zip`, saved 28 November 2026).
+
+## Power switch
+
+## Main screen
+
+The main screen has its own remote, which is not the projector's. Its power button was captured on 6 December 2026: NEC, address `0xBF00`, command `0x0D`. The serial command `SCREEN` sends it. It is a toggle, so `STARTUP` and `SHUTDOWN` both send the same press.
+
+`STARTUP` is now: screen power, 1 s, projector power, 35 s, LEFT, 1 s, OK. `SHUTDOWN` is: screen power, 1 s, projector power, 1 s, OK. The 1 s after the screen is `SCREEN_POWER_DELAY_MS`.
 
 ## Power switch
 
@@ -56,4 +64,4 @@ already held at start-up sends nothing.
 
 ## Status
 
-Compiled for `arduino:avr:uno` (6,220 bytes flash, 704 bytes RAM) with the power switch and status LED, and flashed to an Uno (COM3) on 28 November 2026. Not yet tried against the projector or on the new board.
+Compiled for `arduino:avr:uno` (6,288 bytes flash, 740 bytes RAM) with the screen power step added, and flashed to an Uno (COM3) on 6 December 2026. Not yet tried against the projector and screen, or on the new board.

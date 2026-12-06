@@ -45,6 +45,7 @@ All sketches are in `Jet Ranger Arduino Sketches/`. Each is an Arduino Mega 2560
 | `UDP_TO_HID` | .11 | Leonardo-class board: UDP in, four 32-button joysticks and a keyboard out over USB |
 | `JET_RANGER_STEPPER_CONTROLLER` | .105 | Stepper gauges: airspeed, vertical speed, radar altitude, torque, gas producer, turbine out temperature, fuel quantity |
 | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` | .106 | Stepper gauges: engine and transmission oil, engine and rotor RPM, electrical load, fuel load, altimeter; four OLEDs (barometer, altimeter, clock, temperature) |
+| `IR_PROJECTOR_REMOTE`, `IR_CODE_LEARNER` | none (Arduino Uno, USB) | Sends the projector's and main screen's infrared remote codes: start-up and shut-down sequences from a switch, six buttons and serial commands; the learner reads codes from a remote |
 
 Common to the three gauge boards (Servo, Stepper, Dual Stepper):
 
@@ -90,6 +91,7 @@ KiCad projects are in `Jet Ranger/PCBs/`. The schematic and board layout of ever
 | Jet Ranger 13 Stepper | 1.6 | Stepper controller |
 | Jet Ranger OLED Dual Stepper | 1.5 | Dual stepper controller |
 | Jet Ranger X27 Small Stepper | not set | One per stepper gauge |
+| IR Projector Remote | 1.0 | IR projector remote (Arduino Uno shield; made, not yet tried) |
 | Jet Ranger Audio Panel, Auto Pilot Panel, ADF Panel | 1.1 | Switch panels for the Radio Auto Pilot and ADF controllers |
 | Annunciator, Altimeter, Large Guage, Simkits gauge boards | | Other panels and gauges |
 
@@ -107,6 +109,8 @@ Bench-verified with UDP debug logs from the boards and real swing timings: every
 
 Backlight control (Servo, Stepper and Dual Stepper boards, and later the Radio controller) and the GPS interface were added on 18 October 2026: the backlight follows the main bus, the last commanded brightness and the 30 second no-data watchdog, and the GPS interface feeds a Lowrance AirMap 2000C from the simulator. Both are tested on the bench with packets; the GPS interface has not been tested against the real GPS, and the FSUIPC and MSFS bridges' GPS output has not been run against a simulator.
 
+The IR projector remote (an Arduino Uno, not a Mega controller and not on the network) is built as a board and its sketch is flashed (6 December 2026). It sends the projector's and the main screen's infrared codes; it has not yet been tried on the projector and screen, or on the new board, and the screen code is assumed to be a toggle (see the IR projector remote chapter).
+
 Open items:
 
 - The three servo-board switches reach the HID board but are not sent to the PC itself (the bridges treat an unrecognised string on port 27001 as a radio frequency, so they would need updating first).
@@ -115,5 +119,6 @@ Open items:
 - The estimates in the MSFS bridge for the FlyInside and CowaSim aircraft come from a few dial readings; check them at other power settings.
 - The brightness pot on A0 of the combined board was switched on on 15 November 2026 (`USE_BRIGHTNESS_POT` is 1, build 14, still the same in build 15). The other panels followed it straight away. The ADF and Upper board's own backlight did not follow the pot at first; that was corrected the same day, with no firmware change (the board is still on build 15), and the cause was not written down. Remember the start-up hold: every board's backlight stays at 100 percent, whatever the pot says, until the Stepper announces that start-up is complete (or three minutes pass), and after the hold the board is dark until a bridge or the BenchTester sends `D,BPWR:1`.
 - The Radio controller emulator still sends a bare frequency for every radio, so only COM1 tunes from it; the real board sends labelled COM2, NAV1 and NAV2 values, which both bridges understand.
+- IR remote: try it against the real projector and screen and on the new board, confirm that the screen's power code toggles, and tune the 1 s screen delay (`SCREEN_POWER_DELAY_MS`) and the 35 s projector warm-up.
 - The Dual Stepper's RAM use is high (79 percent); be careful adding code to it.
 - Calibration tables, swing times and waits come from bench measurements; recheck them after any mechanical change to a gauge.

@@ -207,7 +207,7 @@ def power_supply():
 
 @diagram
 def usb_wiring():
-    s = Svg(880, 560)
+    s = Svg(880, 630)
     USB, SERIAL = BLUE, AMBER
     s.text(16, 26, "USB wiring", size=17, weight=700)
     # the key
@@ -223,7 +223,9 @@ def usb_wiring():
     s.card(16, 440, 190, 70, "CKAS 6DOF platform", ["motion platform"], "white", title_size=14, center=True)
     s.arrow([(70, 210), (70, 130)], "USB", color=USB, sw=2.6, label_dx=22, label_dy=3)
     s.arrow([(70, 300), (70, 350)], "USB", color=USB, sw=2.6, label_dx=22, label_dy=3)
-    s.arrow([(232, 300), (232, 475), (206, 475)], "USB", color=USB, sw=2.6, label_at=0.5, label_dx=0, label_dy=4)
+    s.arrow([(222, 300), (222, 475), (206, 475)], None, color=USB, sw=2.6)
+    s.card(16, 540, 190, 70, "IR remote", ["Arduino Uno"], "white", title_size=14, center=True)
+    s.arrow([(240, 300), (240, 575), (206, 575)], None, color=USB, sw=2.6)
 
     # the front assembly: the hub and everything on it
     s.frame(262, 44, 438, 474, "Front assembly")
@@ -252,6 +254,8 @@ def usb_wiring():
     s.text(704, cy - 9, "serial", size=12, anchor="middle", fill=INK2)
 
     s.text(262, 545, "The sound card, the flight controls and the CKAS platform connect to the PC directly, not through the hub.", size=12.5, fill=INK2)
+    s.text(262, 568, "The IR remote (an Arduino Uno that sends the projector and screen codes) has its own USB cable to the PC;", size=12.5, fill=INK2)
+    s.text(262, 586, "which PC port or hub socket it uses is not recorded.", size=12.5, fill=INK2)
     return s
 
 

@@ -21,7 +21,7 @@ In the diagram 12 V cables are red and 5 V cables are gray. Each cable is drawn 
 
 A **7 port USB hub** in the front assembly (powered directly from the ATX power supply PCB, see Power supply) is connected to the PC. The hub has a connection to each controller PCB (Radio, Servo, Stepper, Dual Stepper, and ADF and Upper), to the USB HID board, and to a **USB to serial adapter**, which connects to the GPS by a serial cable.
 
-Three things connect to the PC by their own USB cables and not through the hub: the external **Sound Blaster** sound card, the **primary flight controls** and the **CKAS 6DOF platform**.
+Four things connect to the PC by their own USB cables and not through the hub: the external **Sound Blaster** sound card, the **primary flight controls** and the **CKAS 6DOF platform**. The **IR remote** (an Arduino Uno that sends the projector's and the main screen's infrared codes, see the IR remote chapter) is the fourth: it has its own USB cable to the PC, and the port or hub socket it uses is not recorded.
 
 ## CKAS 6DOF platform
 
