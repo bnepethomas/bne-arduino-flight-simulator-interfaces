@@ -28,6 +28,17 @@ All inputs use the internal pull-ups, so no resistors are needed on the buttons 
 
 D1 is the status LED. The push buttons connect to J3, between their pin and a GND pin.
 
+## Status LED
+
+| State | D1 |
+|---|---|
+| STARTUP being sent | Steady on |
+| STARTUP finished | 3 flashes a second |
+| SHUTDOWN (or OFF) finished | 1 flash a second |
+| After a reset | Follows the switch: closed = 3 flashes a second, open = 1 flash a second |
+
+A STARTUP or SHUTDOWN typed on the serial port changes the LED the same way. SHUTDOWN, OFF and CANCEL leave the previous pattern until the sequence finishes.
+
 The board sits **on top of the Uno's headers**, component side up, on male headers soldered to it and pointing down; the Uno
 hangs underneath. Seen from above, the USB socket is at the left, the digital pins run along the top and the power and analogue
 pins along the bottom. The board's left edge stops 3 mm inboard of the back of the USB socket (taken as 16 mm deep), so it does
@@ -64,4 +75,4 @@ already held at start-up sends nothing.
 
 ## Status
 
-Compiled for `arduino:avr:uno` (6,288 bytes flash, 740 bytes RAM) with the screen power step added, and flashed to an Uno (COM3) on 6 December 2026. Not yet tried against the projector and screen, or on the new board.
+Compiled for `arduino:avr:uno` (6,376 bytes flash, 741 bytes RAM) with the status LED patterns of 12 December 2026 and flashed to an Uno (COM3) on 12 December 2026. Not yet tried against the projector and screen, or on the new board.

@@ -9,7 +9,11 @@
       switch CLOSED (turned on)  -> STARTUP is sent
       switch OPENED (turned off) -> SHUTDOWN is sent
       Commands are sent only when the switch changes. Its position at power-up sends nothing.
-    Status LED on D7 (through 330 ohm to GND): flashes twice a second while the sketch is running.
+    Status LED on D7 (through 330 ohm to GND) shows the state:
+      STARTUP running                  steady on
+      after STARTUP has finished       flashes 3 times a second
+      after SHUTDOWN (or OFF) finished flashes once a second
+      After a reset it follows the switch: closed = 3 times a second, open = once a second.
     Push buttons, each between its pin and GND (the Uno's internal pull-ups are used, so no resistors):
       A0 POWER   A1 UP   A2 DOWN   A3 LEFT   D5 OK   D6 RIGHT
       A press sends the code once (holding a button does not repeat it).
@@ -39,7 +43,8 @@
 #define STATUS_LED_PIN 7
 #define PROJECTOR_ADDRESS 0x00
 #define SCREEN_ADDRESS 0xBF00
-#define STATUS_TOGGLE_MS 250UL         // on 250 ms, off 250 ms: two flashes a second
+#define STATUS_FAST_TOGGLE_MS 167UL    // on 167 ms, off 167 ms: three flashes a second (powered up)
+#define STATUS_SLOW_TOGGLE_MS 500UL    // on 500 ms, off 500 ms: one flash a second (powered down)
 #define DEBOUNCE_MS 30                 // a push button or the switch must hold its new state this long before it counts
 #define SCREEN_POWER_DELAY_MS 1000UL   // STARTUP and SHUTDOWN: wait after the screen's power before the projector's
 #define STARTUP_WARMUP_MS 35000UL      // STARTUP: wait after POWER before LEFT
@@ -141,6 +146,7 @@ const uint8_t sequenceCount = sizeof(sequences) / sizeof(sequences[0]);
 const Sequence *running = nullptr;  // the sequence being sent, or nullptr
 uint8_t nextStep = 0;
 unsigned long stepSentAt = 0;
+bool poweredUp = false;  // the last STARTUP finished (true) or the last SHUTDOWN or OFF finished (false)
 
 const Sequence *findSequence(const char *name) {
   for (uint8_t i = 0; i < sequenceCount; i++) {
@@ -174,6 +180,7 @@ void runSequence() {
   if (++nextStep >= running->stepCount) {
     Serial.print(running->name);
     Serial.println(F(" done"));
+    poweredUp = strcmp(running->name, "STARTUP") == 0;
     running = nullptr;
   }
 }
@@ -236,8 +243,14 @@ void servicePowerSwitch() {
   }
 }
 
+// Steady on while STARTUP is being sent, then 3 flashes a second once it is done; 1 flash a second once SHUTDOWN is done.
 void flashStatusLed() {
-  digitalWrite(STATUS_LED_PIN, (millis() / STATUS_TOGGLE_MS) % 2 == 0 ? HIGH : LOW);
+  if (running != nullptr && strcmp(running->name, "STARTUP") == 0) {
+    digitalWrite(STATUS_LED_PIN, HIGH);
+    return;
+  }
+  unsigned long toggleMs = poweredUp ? STATUS_FAST_TOGGLE_MS : STATUS_SLOW_TOGGLE_MS;
+  digitalWrite(STATUS_LED_PIN, (millis() / toggleMs) % 2 == 0 ? HIGH : LOW);
 }
 
 void setup() {
@@ -254,6 +267,7 @@ void setup() {
     pushButtons[i].active = pushButtons[i].lastReading = digitalRead(pushButtons[i].pin) == LOW;
   }
   powerSwitch.active = powerSwitch.lastReading = switchActedOn = digitalRead(powerSwitch.pin) == LOW;
+  poweredUp = powerSwitch.active;
   Serial.println(F("IR projector remote ready on D3: POWER SCREEN STARTUP SHUTDOWN OFF CANCEL LEFT RIGHT UP DOWN OK, or CMD <hex>"));
   Serial.println(powerSwitch.active ? F("Switch is ON (nothing sent)") : F("Switch is OFF (nothing sent)"));
 }

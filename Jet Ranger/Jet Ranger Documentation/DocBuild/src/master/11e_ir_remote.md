@@ -13,7 +13,16 @@ A small Arduino Uno that stands in for the infrared remote controls of the **pro
 | Buttons POWER, UP, DOWN, LEFT, OK, RIGHT | Send that projector code once per press (debounced) |
 | Serial command | Same codes, the sequences, or any projector code by number |
 
-The power-switch position at power-up sends nothing (the switch is only acted on when it changes), and a change during a sequence waits until the sequence has finished. The status LED flashes at 2 Hz while a sequence runs.
+The power-switch position at power-up sends nothing (the switch is only acted on when it changes), and a change during a sequence waits until the sequence has finished. The status LED shows the state:
+
+| State | Status LED (D1) |
+|---|---|
+| STARTUP being sent | Steady on |
+| STARTUP finished | 3 flashes a second |
+| SHUTDOWN (or OFF) finished | 1 flash a second |
+| After a reset | Follows the switch: closed = 3 flashes a second, open = 1 flash a second |
+
+SHUTDOWN, OFF and CANCEL leave the previous pattern until the sequence has finished.
 
 ### Sequences
 

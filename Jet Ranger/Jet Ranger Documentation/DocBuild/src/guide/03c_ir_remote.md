@@ -7,8 +7,8 @@ A small Arduino Uno with two infrared LEDs does what the projector's and the mai
 ## Using it
 
 1. Point the two IR LEDs at the projector's and the screen's receivers.
-2. Close the power switch to **start up**: the screen's power code is sent, one second later the projector's, 35 seconds later LEFT, then OK (to pick the projector's start-up menu choice). The status LED flashes while this happens.
-3. Open the switch to **shut down**: the screen code, the projector's POWER, then OK to confirm.
+2. Close the power switch to **start up**: the screen's power code is sent, one second later the projector's, 35 seconds later LEFT, then OK (to pick the projector's start-up menu choice). The status LED stays **on** while this happens, then flashes **3 times a second** when the start-up is finished.
+3. Open the switch to **shut down**: the screen code, the projector's POWER, then OK to confirm. The status LED flashes **once a second** when the shut-down is finished.
 4. If the screen was already in the wrong state, send `SCREEN` from the serial monitor once to put it right (its remote button is a toggle).
 
 The switch is only read when it changes, so switching the Uno on with the switch closed does nothing. If you flip the switch during a sequence, the Uno finishes the sequence first. Type `CANCEL` to stop one.
