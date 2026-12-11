@@ -106,7 +106,7 @@ Revision 1.1 (2026-10-17). Panel for the ADF controller's `ADF` connector. The A
 
 ## IR Projector Remote
 
-Revision 1.0 (silkscreen "rev 1.0"; order file saved 28 November 2026). Uno shield for the projector and main screen infrared remote (IR_PROJECTOR_REMOTE sketch); not on the network. The board sits on the Uno's headers: BC547 driver for two IR LEDs on D3, power switch on A5 (J2), six buttons on the J3 test header and a status LED on D7. Board made; not yet tried against the projector and screen.
+Revision 1.1 (12 December 2026; revision 1.0 was ordered on 28 November 2026 and has one 3-way LED connector and no receiver). Uno shield for the projector and main screen infrared remote (IR_PROJECTOR_REMOTE sketch); not on the network. The board sits on the Uno's headers: BC547 driver on D3 for three IR LEDs (two-pin connectors J1, J4, J5, anode A and cathode K marked), power switch on A5 (J2), six buttons on the J3 test header, status LED on D7, activity LED on D4 and an IR receiver on D8. Revision 1.1 has not been made.
 
 ![IR Projector Remote schematic](pcb/ir_projector_remote_sch.jpg)
 

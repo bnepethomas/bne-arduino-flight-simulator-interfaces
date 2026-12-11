@@ -2,7 +2,7 @@
 
 A small Arduino Uno that stands in for the infrared remote controls of the **projector** and the **main screen**, so that the cockpit can switch them on and off with one switch instead of two handsets. It is separate from the Mega controller boards: it has no Ethernet, takes no UDP packets and is not on the 172.16.1.x network. It is on its own USB cable (COM3 on the bench PC) and is also controlled by typed commands over that cable. The sketches are in `Jet Ranger Arduino Sketches/IR_PROJECTOR_REMOTE` and `IR_CODE_LEARNER`; the board is the KiCad project `Jet Ranger/PCBs/IR Projector Remote`.
 
-> **Status (6 December 2026):** the sketch compiles (6,288 bytes of flash, 740 bytes of RAM) and has been flashed to an Uno. The board has been made (Gerbers in the project's `Manufacturing` folder, order file `Ordered - IR Projector Remote-v1.0.zip`, saved 28 November 2026). It has **not** yet been tried against the projector and the screen, or on the new board. The screen's delay (see below) is a first guess.
+> **Status (12 December 2026):** the sketch compiles (6,478 bytes of flash, 746 bytes of RAM) and the 6 December build (status LED and screen power, no activity LED yet) is on an Uno. **Board revision 1.0** has been made (Gerbers in the project's `Manufacturing` folder, order file `Ordered - IR Projector Remote-v1.0.zip`, saved 28 November 2026): it has one 3-way connector for two IR LEDs and no receiver. **Revision 1.1** (this chapter's drawings, 12 December 2026) has three two-pin LED connectors, an on-board IR receiver and an activity LED; it has not been ordered or made, and the Gerbers in `Manufacturing` are still revision 1.0. Nothing has been tried against the projector and the screen, or on a new board. The screen's delay (see below) is a first guess.
 
 ## What it does
 
@@ -64,22 +64,24 @@ The screen code was captured on 6 December 2026 with the learner sketch (five id
 
 ## Learning a code (IR_CODE_LEARNER)
 
-`IR_CODE_LEARNER` is a second sketch for the same Uno with an IR receiver module (OUT to D8, GND, 5 V). Open a serial monitor at 115200, type the name of a button, then press that button on the original remote pointing at the receiver; the sketch prints the protocol, address and command. Put the numbers in the `buttons` table of `IR_PROJECTOR_REMOTE`, compile and flash it again. The learner is not on the Uno once the remote firmware has been loaded.
+`IR_CODE_LEARNER` is a second sketch for the same Uno and an IR receiver on D8 (revision 1.1 of the board has one on board, U1; on revision 1.0 use a receiver module with OUT to D8, GND and 5 V). Open a serial monitor at 115200, type the name of a button, then press that button on the original remote pointing at the receiver; the sketch prints the protocol, address and command. Put the numbers in the `buttons` table of `IR_PROJECTOR_REMOTE`, compile and flash it again. The learner is not on the Uno once the remote firmware has been loaded.
 
 ## The board
 
-A 55.9 x 71.3 mm two-layer board that sits on the Uno's headers (the Uno hangs underneath, the board on male headers pointing down) and is held by four M3 holes outside the Uno's outline on standoffs of at least 20 mm. There are no copper pours. It was routed with Freerouting and passes ERC and DRC in KiCad 9.0.7. The USB end of the board stops 3 mm inboard of the Uno's USB socket and there is a notch around the ICSP header.
+A 55.9 x 71.3 mm two-layer board that sits on the Uno's headers (the Uno hangs underneath, the board on male headers pointing down) and is held by four M3 holes outside the Uno's outline on standoffs of at least 20 mm. There are no copper pours. Revision 1.1 was edited and routed in KiCad 10 (Freerouting for the new connections) and passes ERC and DRC. The USB end of the board stops 3 mm inboard of the Uno's USB socket and there is a notch around the ICSP header.
 
 | Ref | Part | Connection |
 |---|---|---|
 | Q1 | BC547 | Drives the IR LEDs from D3 through R1 (1 k to the base) |
-| R2, R3 | 100 R | One in series with each IR LED to 5 V |
+| R2, R3, R7 | 100 R | One in series with each IR LED to 5 V |
 | D1, R4 | LED, 330 R | Status LED on D7 |
-| J1 | 3-way Molex KK254 | 1 = IR LED 1 anode, 2 = both cathodes (BC547 collector), 3 = IR LED 2 anode |
+| D2, R6 | LED, 330 R | Activity LED on D4: on for at least 100 ms whenever a code is sent |
+| U1, R5, C1 | TSOP38238 type, 100 R, 100 nF | IR receiver, output to D8, supplied from 5 V through R5 with C1 across it |
+| J1, J4, J5 | 2-way Molex KK254, one per IR LED | 1 = anode (marked A), 2 = cathode (marked K, all three cathodes are the BC547 collector); J1 = LED 1, J4 = LED 2, J5 = LED 3 |
 | J2 | 2-way KK254 | Power switch: 1 = A5, 2 = GND (closed = STARTUP) |
 | J3 | 10-way 2.54 mm header | 1 GND, 2 POWER (A0), 3 UP (A1), 4 DOWN (A2), 5 LEFT (A3), 6 OK (D5), 7 RIGHT (D6), 8 switch (A5), 9 D3 drive, 10 GND |
 
-The buttons connect between their pin and ground (internal pull-ups). The two IR LEDs are on a lead and point at the projector and the screen.
+The buttons connect between their pin and ground (internal pull-ups). The three IR LEDs are on leads, one per connector, so that they can be pointed at the projector and the screens, which face different ways. The three LEDs together draw about 100 mA through the BC547 while sending (each about 34 mA); the code is sent in short bursts.
 
 ## Where this has not been checked
 

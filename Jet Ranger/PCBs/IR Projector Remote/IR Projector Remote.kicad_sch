@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "6a0714de-8453-5c3e-b8b2-c0c7a1af9325") (paper "A4")
-(title_block (title "IR Projector Remote") (date "2026-11-28") (rev "1.0"))
+(title_block (title "IR Projector Remote") (date "2026-12-12") (rev "1.1"))
 (lib_symbols
 (symbol "MCU_Module:Arduino_UNO_R3"
 		(exclude_from_sim no)
@@ -2063,17 +2063,610 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Interface_Optical:TSOP382xx"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -10.16 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TSOP382xx"
+			(at -10.16 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "OptoDevice:Vishay_MINICAST-3Pin"
+			(at -1.27 -9.525 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/82462/tsop581.pdf"
+			(at 16.51 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Photo Modules for PCM Remote Control Systems"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "opto IR receiver"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Vishay*MINICAST*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TSOP382xx_0_0"
+			(arc
+				(start -10.287 -1.778)
+				(mid -11.0899 -0.1905)
+				(end -10.287 1.397)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 5.08) (xy 0.127 5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 -5.08) (xy 0.127 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "DEMOD"
+				(at -3.175 0.254 900)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+		)
+		(symbol "TSOP382xx_0_1"
+			(polyline
+				(pts
+					(xy -8.763 0.381) (xy -9.652 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.763 0.381) (xy -9.271 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.763 0.381) (xy -8.763 0.889)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.636 -0.635) (xy -9.525 0.254)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.636 -0.635) (xy -9.144 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.636 -0.635) (xy -8.636 -0.127)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.382 0.635) (xy -6.731 0.635) (xy -7.62 -1.016) (xy -8.382 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.382 -1.016) (xy -6.731 -1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -6.096 5.588)
+				(end 0.127 -5.588)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.096 1.397) (xy -7.62 1.397) (xy -7.62 -1.778) (xy -6.096 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.905) (xy 1.27 -3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -2.54) (xy 1.905 -1.905) (xy 1.905 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -2.921) (xy 0.127 -2.921)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -3.175) (xy 1.905 -3.81) (xy 1.905 -5.08) (xy 2.54 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.397 -3.556) (xy 1.524 -3.556)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 -3.556) (xy 1.524 -3.556)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 -3.556) (xy 1.651 -3.302)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 4.445) (xy 1.905 5.08) (xy 2.54 5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 0) (xy 1.905 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.54 1.27)
+				(end 1.27 4.445)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 7.62 6.35)
+				(end -10.16 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "TSOP382xx_1_1"
+			(pin output line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 10.16 -5.08 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "Vs"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 (symbol (lib_id "MCU_Module:Arduino_UNO_R3") (at 76.2 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5f8f91ab-a2b0-5b17-9e9a-d70d9693e2fb") (property "Reference" "A1" (at 76.2 71.12 0) (effects (font (size 1.27 1.27)))) (property "Value" "Arduino Uno R3" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "IR_Remote:Arduino_UNO_Shield" (at 76.2 101.6 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "15" (uuid "da24a871-b5e2-558a-8839-b78188b150a1")) (pin "16" (uuid "e8375e6b-7c7b-5f09-bb44-17e9dd2e76f9")) (pin "17" (uuid "3d74bff3-2454-57ca-9ef3-3ff84d343881")) (pin "18" (uuid "a7477aee-8713-5b8b-b829-1305d298a37e")) (pin "19" (uuid "3febf042-150f-5c36-851d-353a58bb64a1")) (pin "20" (uuid "78b28d8a-5a4b-53f2-9b1d-02b91f122896")) (pin "21" (uuid "783aacf6-0218-5ca4-830c-973295991e8f")) (pin "22" (uuid "22f5b770-e4d9-5508-8c11-2037c1e58538")) (pin "23" (uuid "3732ed48-e29d-5d54-96a6-ad330f67e743")) (pin "24" (uuid "72547354-fa6a-5258-a8c7-0f3afb325132")) (pin "25" (uuid "9e83110a-9190-5e2c-ace3-271e31c6edb2")) (pin "26" (uuid "d9cf0f6b-2f5b-5033-b94e-b2b3a2eff49d")) (pin "27" (uuid "790e612e-9d57-5a5e-ab39-80ead09a9b58")) (pin "28" (uuid "87db30a3-07b0-5357-afd0-f5619217564c")) (pin "1" (uuid "d551dd73-5e9c-55fc-ba16-4e4ad247ecf2")) (pin "8" (uuid "1bbdf7b8-c94c-5f52-ae0f-f10cda12a25b")) (pin "29" (uuid "98f0ac23-7a18-5851-a5eb-ba05663bc4e3")) (pin "6" (uuid "f81543ff-9512-524b-8d25-1f34bb4c9495")) (pin "4" (uuid "9b6a56b3-d8d7-5563-b94b-2a1e0dfa9d3f")) (pin "7" (uuid "5242a5cf-1ff2-5c4f-8e1d-ecaf7608c0ae")) (pin "5" (uuid "50be432e-de73-52d9-a781-9618b78b51c5")) (pin "3" (uuid "19d326ab-49bf-5767-997f-bd71f6038a5b")) (pin "2" (uuid "4ecbc910-294a-583a-98b5-ed5ba49e9777")) (pin "30" (uuid "21b5e82c-90d2-523a-8820-19d73c01245f")) (pin "9" (uuid "af43d6c7-7cc6-527a-b5e0-ade4f4afec17")) (pin "10" (uuid "a9cfed96-b4dc-59e8-a86e-eb22f0eb71b3")) (pin "11" (uuid "29c48230-94d9-56bd-8c3e-9124bc9f4bbd")) (pin "12" (uuid "f012a47c-08be-5402-9529-9c1153f1ffb3")) (pin "13" (uuid "aa35a9ca-dd81-5660-ac5f-cafc85808f26")) (pin "14" (uuid "10ba1f3c-16c4-5515-8695-f34ebcd0b0c8")) (pin "31" (uuid "5e8e40b3-8f1d-50c5-8beb-94e6c7046a21")) (pin "32" (uuid "586feaf9-2729-5239-9a36-ba1d9f7186b2")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "A1") (unit 1)))))
 (no_connect (at 63.5 86.36) (uuid "a1dfb4eb-7800-5e71-80fa-ebb2c0a5f481"))
 (no_connect (at 63.5 88.9) (uuid "486a8433-74c2-5fc4-90fa-389ab1b1b1fa"))
 (no_connect (at 63.5 91.44) (uuid "d0325db7-3e46-5287-a6b5-3e926c508a82"))
 (global_label "IR_DRIVE" (shape passive) (at 63.5 93.98 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ae2ced59-3112-53f1-8091-31cbf7a91ec3"))
-(no_connect (at 63.5 96.52) (uuid "2c6d9c64-e550-59f1-a115-aab8a87b711c"))
+(global_label "IR_ACT" (shape passive) (at 63.5 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "494d4fc6-7322-40b0-a0d8-b9eeb5e6160c"))
 (global_label "BTN_OK" (shape passive) (at 63.5 99.06 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6219158a-c1c5-51b0-ba86-85224c6735dc"))
 (global_label "BTN_RIGHT" (shape passive) (at 63.5 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fbdb1f8d-ac4e-5a85-9001-5ba556f527f5"))
 (global_label "STATUS_LED" (shape passive) (at 63.5 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5a403002-a860-53aa-ae2f-f998ef0c4b60"))
-(no_connect (at 63.5 106.68) (uuid "330fced5-73d7-51da-929d-da9d69d38bf1"))
+(global_label "IR_RX" (shape passive) (at 63.5 106.68 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "416da95a-3e2f-4672-956d-e70d7851f2ab"))
 (no_connect (at 63.5 109.22) (uuid "eaad5cb5-8513-5a59-8ae2-ca60c5ba9353"))
 (no_connect (at 63.5 111.76) (uuid "4d05ca43-4afe-594c-8dac-d511ccb56cd0"))
 (no_connect (at 63.5 114.3) (uuid "ca1cbb25-c592-50f1-80aa-5d93120137b5"))
@@ -2109,10 +2702,9 @@
 (symbol (lib_id "Device:R") (at 200.66 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e57db52-1248-5d05-bcdb-c983d96f2b41") (property "Reference" "R3" (at 208.28 44.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 208.28 46.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 200.66 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1ffbbac6-1145-5eec-a6aa-a482e886e262")) (pin "2" (uuid "de0274be-9640-53ef-afd9-48b39afb56df")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "R3") (unit 1)))))
 (global_label "+5V" (shape passive) (at 200.66 41.91 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0df2b9a2-052c-5367-af89-d6a4ccab63ce"))
 (global_label "LED2_A" (shape passive) (at 200.66 49.53 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2de597a1-c4e6-542a-aa36-f9a9126dd15e"))
-(symbol (lib_id "Connector_Generic:Conn_01x03") (at 233.68 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "08b13b01-864b-5359-bbe4-8f7ca54273b3") (property "Reference" "J1" (at 233.68 50.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "IR LEDs" (at 233.68 53.34 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical" (at 233.68 58.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e824e6fd-caa7-5767-943c-4bdc157c7b7e")) (pin "2" (uuid "717732fa-7409-5391-9156-9d8423aef50b")) (pin "3" (uuid "4b57268f-f3ef-586a-b9fb-4dc1e779f11c")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "J1") (unit 1)))))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 233.68 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "08b13b01-864b-5359-bbe4-8f7ca54273b3") (property "Reference" "J1" (at 236.22 54.61 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "IR LED 1" (at 236.22 57.15 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical" (at 233.68 55.88 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "11cd250d-26b1-49a8-a009-3d47ea37b607")) (pin "2" (uuid "6fc34502-6b1f-4ffb-8517-acbad702d229")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "J1") (unit 1)))))
 (global_label "LED1_A" (shape passive) (at 228.6 55.88 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "20f3de16-296b-5aaf-9265-ba74c71d88db"))
 (global_label "IR_SW" (shape passive) (at 228.6 58.42 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "473b77d6-db5d-556a-9985-e7ab48431f25"))
-(global_label "LED2_A" (shape passive) (at 228.6 60.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1ba2bbf2-051e-596c-ab4f-cd10a1f62d5f"))
 (symbol (lib_id "Connector_Generic:Conn_01x02") (at 233.68 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9298d639-b895-5643-84cb-06fde31f0fcf") (property "Reference" "J2" (at 233.68 88.9 0) (effects (font (size 1.27 1.27)))) (property "Value" "Power switch" (at 233.68 91.44 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical" (at 233.68 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "9e416959-6a2b-53aa-9aaa-5e8d4b8eeeb9")) (pin "2" (uuid "d6ac9aad-0177-503f-af88-5faa4d957999")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "J2") (unit 1)))))
 (global_label "PWR_SW" (shape passive) (at 228.6 93.98 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0960024e-7853-5bc3-b03c-2c7a804a15d5"))
 (global_label "GND" (shape passive) (at 228.6 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9b65eba0-a21f-5ccf-a480-b4e1f0b38750"))
@@ -2140,7 +2732,35 @@
 (symbol (lib_id "power:PWR_FLAG") (at 121.92 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "595b708d-d49f-520f-abb0-bb190b1695cc") (property "Reference" "#FLG01" (at 121.92 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 121.92 152.4 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 121.92 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2e46e9dd-b925-5739-b840-b0211da7e39a")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "#FLG01") (unit 1)))))
 (global_label "GND" (shape passive) (at 121.92 154.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4259784f-90e5-5d15-85cd-878dc0ffa7fc"))
 (text "IR Projector Remote shield for an Arduino Uno. The Uno plugs in underneath; H1-H4 carry the assembly." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "0209e972-6048-5528-a45e-c0ada7e22239"))
-(text "J1: 1 = LED 1 anode, 2 = both LED cathodes, 3 = LED 2 anode. LED current about 34 mA each." (exclude_from_sim no) (at 25.4 29.21 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "f080c5d1-af61-5677-b081-fdd1bb00f5f1"))
+(text "J1, J4, J5: one two-pin connector for each IR LED (the screens face different ways): 1 = anode (A), 2 = cathode (K). LED current about 34 mA each." (exclude_from_sim no) (at 25.4 29.21 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "9468a5b7-6411-4f26-9dd0-cd3d5a099609"))
 (text "J2: SPST switch. Closed = STARTUP, open = SHUTDOWN." (exclude_from_sim no) (at 25.4 33.02 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "9d73fcd8-3d0f-5956-a3d3-bb3518cb1cfd"))
 (text "J3 test header: 1 GND, 2 POWER, 3 UP, 4 DOWN, 5 LEFT, 6 OK, 7 RIGHT, 8 switch, 9 D3 to Q1, 10 GND." (exclude_from_sim no) (at 25.4 36.83 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "6a8fbb55-f808-59ef-9c53-891dd782ccd0"))
+(symbol (lib_id "Interface_Optical:TSOP382xx") (at 50.8 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "16e8d45b-782d-4830-8d53-e0b3900b68ff") (property "Reference" "U1" (at 47.8 186.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "TSOP38238" (at 47.8 168.8 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OptoDevice:Vishay_MINICAST-3Pin" (at 50.8 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fbadd411-cbcd-445f-8a41-566dc7ae0fbc")) (pin "2" (uuid "e90946f1-1238-4f43-a3e2-ce45f29c6225")) (pin "3" (uuid "29f9ed0b-6c1b-4f16-8eea-ac4bf9fbcec3")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "U1") (unit 1)))))
+(global_label "IR_RX" (shape passive) (at 60.96 177.8 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7558db52-5bd3-4eb2-8c98-b30d20858461"))
+(global_label "GND" (shape passive) (at 60.96 182.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0c07812e-1a10-4338-bb21-1c3d9ecfcf76"))
+(global_label "RX_VS" (shape passive) (at 60.96 172.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4e73e386-b0f3-4d68-be95-e5e4d284ae34"))
+(symbol (lib_id "power:PWR_FLAG") (at 60.96 172.72 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "914908db-7019-4ed1-bf5e-8280bdfd04bb") (property "Reference" "#FLG02" (at 60.96 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 60.96 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ff32b434-6c86-4e7a-8b0e-42e27bcf7c1e")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "#FLG02") (unit 1)))))
+(symbol (lib_id "Device:R") (at 88.9 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "427591fa-81a2-482b-ab25-47c356839f50") (property "Reference" "R5" (at 96.52 176.53 0) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 96.52 179.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 88.9 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "93e2584b-9fd7-4f23-954c-41ac0cf0bfc3")) (pin "2" (uuid "32f244ea-2ad4-4626-92a4-ab2bfa61520f")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "R5") (unit 1)))))
+(global_label "+5V" (shape passive) (at 88.9 173.99 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2ae592c7-33bf-44ca-9691-fe7247bc3556"))
+(global_label "RX_VS" (shape passive) (at 88.9 181.61 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7584dc0b-0024-4436-a95d-8cc1ab1d60ec"))
+(symbol (lib_id "Device:C") (at 104.14 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "96c16fbf-c588-4aad-a8a8-8dd9e039f196") (property "Reference" "C1" (at 111.76 176.53 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 111.76 179.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm" (at 104.14 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f26e688b-5acb-41c5-be75-ea7b9128d481")) (pin "2" (uuid "af3e6627-75e4-4f86-bf0f-b08e03cc7d58")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "C1") (unit 1)))))
+(global_label "RX_VS" (shape passive) (at 104.14 173.99 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0656d24a-fda8-4852-b041-12dffadff344"))
+(global_label "GND" (shape passive) (at 104.14 181.61 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4b063f73-5a17-4a1a-ba46-f96b8259feba"))
+(symbol (lib_id "Device:R") (at 124.46 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dad72e87-c6f3-494d-8982-ac06541a0b59") (property "Reference" "R6" (at 132.08 176.53 0) (effects (font (size 1.27 1.27)))) (property "Value" "330R" (at 132.08 179.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical" (at 124.46 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cc4831bb-86ad-49ad-93fc-e83d8a969b81")) (pin "2" (uuid "4c224097-48d9-4414-98af-527150c10b3e")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "R6") (unit 1)))))
+(global_label "IR_ACT" (shape passive) (at 124.46 173.99 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1c2a7b5a-23b2-4ee8-9c89-268d5d7f89fe"))
+(global_label "ACT_A" (shape passive) (at 124.46 181.61 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "408d6d60-96af-4bb4-ba32-69eb40ad24a2"))
+(symbol (lib_id "Device:LED") (at 139.7 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bef58c03-19ab-43a1-9fa9-3a3aa7de1700") (property "Reference" "D2" (at 139.7 181.61 0) (effects (font (size 1.27 1.27)))) (property "Value" "IR activity" (at 139.7 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LED_THT:LED_D3.0mm" (at 139.7 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "17c9222c-732a-4918-bc55-37d064d7ebf2")) (pin "2" (uuid "0645093c-f655-41e1-9f96-7f73b596e8bb")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "D2") (unit 1)))))
+(global_label "GND" (shape passive) (at 135.89 177.8 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8af67fe7-b23b-48e5-ad8d-03b4a9351f52"))
+(global_label "ACT_A" (shape passive) (at 143.51 177.8 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2e9c4374-2413-41b2-8249-19dd843877fb"))
+(symbol (lib_id "Device:R") (at 218.44 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0be70d38-42cb-4c33-a097-e4c037a6ef51") (property "Reference" "R7" (at 226.06 44.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 226.06 46.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 218.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ba8b64c4-be52-420a-a523-5a75dac653c2")) (pin "2" (uuid "436fdf3b-7320-4575-a86a-ea52d0f73a5f")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "R7") (unit 1)))))
+(global_label "+5V" (shape passive) (at 218.44 41.91 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "72448d26-5cd4-4b16-8a1f-5dcf194e1b6e"))
+(global_label "LED3_A" (shape passive) (at 218.44 49.53 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "89e2ba6c-61d5-467f-affb-980a906ffc0b"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 233.68 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "81f65b04-72df-45ea-b19d-c5a2531bcd47") (property "Reference" "J4" (at 236.22 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "IR LED 2" (at 236.22 78.74 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical" (at 233.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ee6b486e-624d-4ce0-ba28-feebfe5fabe6")) (pin "2" (uuid "6c6b4324-e32a-40a8-b5d0-9f5106b00c78")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "J4") (unit 1)))))
+(global_label "LED2_A" (shape passive) (at 228.6 76.2 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1046a81a-1931-42be-bbc8-5afb6323dfb3"))
+(global_label "IR_SW" (shape passive) (at 228.6 78.74 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dcc34232-02b0-488f-9879-8dfdd4b23e53"))
+(text "IR receiver (U1, TSOP38238 type): OUT to D8 (IR_RX); 100 R and 100 nF on its supply. IR activity LED D2 on D4 lights whenever a code is sent." (exclude_from_sim no) (at 25.4 156.2 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "4db4d51e-2599-4de6-9604-8f78ffe37abf"))
+
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 233.68 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f02e8ab9-308c-44d4-9ea7-2a3269207378") (property "Reference" "J5" (at 236.22 82.55 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "IR LED 3" (at 236.22 85.09 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical" (at 233.68 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "35b0d93a-46e7-4a51-ac2c-caddf17be135")) (pin "2" (uuid "739738d1-e1ce-4fee-8eb8-d1b3a10323fe")) (instances (project "IR Projector Remote" (path "/6a0714de-8453-5c3e-b8b2-c0c7a1af9325" (reference "J5") (unit 1)))))
+(global_label "LED3_A" (shape passive) (at 228.6 83.82 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "37200f95-67dd-4563-90c1-a254fccf2ed9"))
+(global_label "IR_SW" (shape passive) (at 228.6 86.36 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "04bbf52e-6658-4787-b1bc-d1612bd9dc1a"))
 (sheet_instances (path "/" (page "1"))) (embedded_fonts no))

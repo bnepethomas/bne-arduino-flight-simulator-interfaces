@@ -11,22 +11,24 @@ wiring by hand:
 
 | Pin | Connection |
 |---|---|
-| D3 | 1 k to the base of a BC547; emitter to GND; collector to the cathodes of both IR LEDs. Each LED anode has its own 100 ohm resistor to 5 V (about 34 mA each, 68 mA through the transistor) |
+| D3 | 1 k to the base of a BC547; emitter to GND; collector to the cathodes of all the IR LEDs (up to three). Each LED anode has its own 100 ohm resistor to 5 V (about 34 mA each, about 100 mA through the transistor with three) |
 | A5 | Projector power switch (SPST) to GND |
 | D7 | Status LED (3 mm) through 330 ohm to GND |
+| D4 | Activity LED (3 mm) through 330 ohm to GND: on for at least 100 ms whenever an IR code is sent |
+| D8 | IR receiver output (revision 1.1 board: U1, a TSOP38238 type; used by `IR_CODE_LEARNER`, not by this sketch) |
 | A0, A1, A2, A3, D5, D6 | Push buttons to GND: POWER, UP, DOWN, LEFT, OK, RIGHT |
 
-All inputs use the internal pull-ups, so no resistors are needed on the buttons or the switch. A4 is free.
+All inputs use the internal pull-ups, so no resistors are needed on the buttons or the switch.
 
 ## The board
 
 | Connector | Pins |
 |---|---|
-| J1, Molex KK 254, 3 way (IR LEDs) | 1 = LED 1 anode, 2 = both cathodes (collector), 3 = LED 2 anode |
+| J1, J4, J5, Molex KK 254, 2 way each (IR LEDs 1, 2 and 3; revision 1.1) | 1 = anode (marked A), 2 = cathode (marked K, to the collector) |
 | J2, Molex KK 254, 2 way (power switch) | 1 = A5, 2 = GND |
 | J3, 2.54 mm header, 10 way (test) | 1 GND, 2 POWER (A0), 3 UP (A1), 4 DOWN (A2), 5 LEFT (A3), 6 OK (D5), 7 RIGHT (D6), 8 switch (A5), 9 D3 (drive to the BC547 base resistor), 10 GND |
 
-D1 is the status LED. The push buttons connect to J3, between their pin and a GND pin.
+D1 is the status LED, D2 the activity LED, U1 the IR receiver (with R5 100 ohm and C1 100 nF on its supply). Revision 1.0 (ordered 28 November 2026) has one 3-way LED connector J1 (1 = LED 1 anode, 2 = both cathodes, 3 = LED 2 anode) and no receiver or activity LED; revision 1.1 (12 December 2026) is drawn and routed but not made. The push buttons connect to J3, between their pin and a GND pin.
 
 ## Status LED
 
@@ -75,4 +77,4 @@ already held at start-up sends nothing.
 
 ## Status
 
-Compiled for `arduino:avr:uno` (6,376 bytes flash, 741 bytes RAM) with the status LED patterns of 12 December 2026 and flashed to an Uno (COM3) on 12 December 2026. Not yet tried against the projector and screen, or on the new board.
+Compiled for `arduino:avr:uno` (6,478 bytes flash, 746 bytes RAM) with the status LED patterns and the activity LED on D4 (12 December 2026). The status LED patterns were flashed to an Uno (COM3) on 12 December 2026; the activity LED (D4) build is not flashed yet. Not yet tried against the projector and screen, or on the new board.

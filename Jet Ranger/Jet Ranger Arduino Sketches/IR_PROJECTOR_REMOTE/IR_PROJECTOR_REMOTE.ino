@@ -14,6 +14,8 @@
       after STARTUP has finished       flashes 3 times a second
       after SHUTDOWN (or OFF) finished flashes once a second
       After a reset it follows the switch: closed = 3 times a second, open = once a second.
+    Activity LED on D4 (through 330 ohm to GND): lights whenever an IR code is sent (for at least 100 ms), so the LED that
+      flashes with the IR LED can be seen.
     Push buttons, each between its pin and GND (the Uno's internal pull-ups are used, so no resistors):
       A0 POWER   A1 UP   A2 DOWN   A3 LEFT   D5 OK   D6 RIGHT
       A press sends the code once (holding a button does not repeat it).
@@ -41,10 +43,12 @@
 #define IR_SEND_PIN_NUMBER 3
 #define POWER_SWITCH_PIN A5
 #define STATUS_LED_PIN 7
+#define ACTIVITY_LED_PIN 4            // lit while an IR code is being sent (at least ACTIVITY_MIN_MS)
 #define PROJECTOR_ADDRESS 0x00
 #define SCREEN_ADDRESS 0xBF00
 #define STATUS_FAST_TOGGLE_MS 167UL    // on 167 ms, off 167 ms: three flashes a second (powered up)
 #define STATUS_SLOW_TOGGLE_MS 500UL    // on 500 ms, off 500 ms: one flash a second (powered down)
+#define ACTIVITY_MIN_MS 100UL          // the activity LED stays on at least this long, so a 67 ms code is easy to see
 #define DEBOUNCE_MS 30                 // a push button or the switch must hold its new state this long before it counts
 #define SCREEN_POWER_DELAY_MS 1000UL   // STARTUP and SHUTDOWN: wait after the screen's power before the projector's
 #define STARTUP_WARMUP_MS 35000UL      // STARTUP: wait after POWER before LEFT
@@ -105,8 +109,21 @@ bool switchActedOn = false;  // the switch position already dealt with; a differ
 char line[24];
 uint8_t lineLength = 0;
 
+unsigned long activityStartedAt = 0;
+bool activityOn = false;
+
 void sendCommand(uint16_t address, uint8_t command) {
+  digitalWrite(ACTIVITY_LED_PIN, HIGH);
+  activityStartedAt = millis();
+  activityOn = true;
   IrSender.sendNEC(address, command, 0);  // one frame, no repeats: a single press
+}
+
+void updateActivityLed() {
+  if (activityOn && millis() - activityStartedAt >= ACTIVITY_MIN_MS) {
+    digitalWrite(ACTIVITY_LED_PIN, LOW);
+    activityOn = false;
+  }
 }
 
 bool sendButton(const char *name) {
@@ -257,6 +274,7 @@ void setup() {
   Serial.begin(115200);
   IrSender.begin(IR_SEND_PIN_NUMBER);
   pinMode(STATUS_LED_PIN, OUTPUT);
+  pinMode(ACTIVITY_LED_PIN, OUTPUT);
   pinMode(powerSwitch.pin, INPUT_PULLUP);
   for (uint8_t i = 0; i < pushButtonCount; i++) {
     pinMode(pushButtons[i].pin, INPUT_PULLUP);
@@ -274,6 +292,7 @@ void setup() {
 
 void loop() {
   flashStatusLed();
+  updateActivityLed();
   scanPushButtons();
   servicePowerSwitch();
   runSequence();

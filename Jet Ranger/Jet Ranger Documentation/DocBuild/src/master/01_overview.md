@@ -91,7 +91,7 @@ KiCad projects are in `Jet Ranger/PCBs/`. The schematic and board layout of ever
 | Jet Ranger 13 Stepper | 1.6 | Stepper controller |
 | Jet Ranger OLED Dual Stepper | 1.5 | Dual stepper controller |
 | Jet Ranger X27 Small Stepper | not set | One per stepper gauge |
-| IR Projector Remote | 1.0 | IR projector remote (Arduino Uno shield; made, not yet tried) |
+| IR Projector Remote | 1.1 (1.0 made) | IR projector remote (Arduino Uno shield; 1.0 made, 1.1 with three LED connectors, receiver and activity LED drawn but not made; not yet tried) |
 | Jet Ranger Audio Panel, Auto Pilot Panel, ADF Panel | 1.1 | Switch panels for the Radio Auto Pilot and ADF controllers |
 | Annunciator, Altimeter, Large Guage, Simkits gauge boards | | Other panels and gauges |
 

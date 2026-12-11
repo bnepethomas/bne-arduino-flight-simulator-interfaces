@@ -1,12 +1,12 @@
-%TF.GenerationSoftware,KiCad,Pcbnew,9.0.7*%
-%TF.CreationDate,2026-11-28T08:07:44+10:00*%
-%TF.ProjectId,IR Projector Remote,49522050-726f-46a6-9563-746f72205265,rev?*%
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
+%TF.CreationDate,2026-12-12T07:59:40+10:00*%
+%TF.ProjectId,IR Projector Remote,49522050-726f-46a6-9563-746f72205265,1.1*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.7) date 2026-11-28 08:07:44*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-12 07:59:40*
 %MOMM*%
 %LPD*%
 G01*
