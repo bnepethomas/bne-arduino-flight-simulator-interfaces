@@ -42,6 +42,27 @@ The Uno answers `SENT <command>`, or `UNKNOWN <text>` if it did not understand.
 
 The board sits on the Uno's headers and is held by four M3 screws and standoffs at least 20 mm tall.
 
+### Wiring the IR LED leads
+
+The three LEDs share one 6-way cable, split into three pairs, one pair per 2-way connector. Each connector's **A** pin goes through its own 100 R resistor to 5 V; each **K** pin goes to the BC547, so every LED needs its own pair. The LEDs sit in the printed three-LED clip on the steel angle: two point along the rail (one each way) and one points forward, all angled down.
+
+| Connector on the board | LED in the clip | A (anode, long leg) | K (cathode, short leg, flat side) |
+|---|---|---|---|
+| J1 (LED 1) | Along the rail, one way | Red | Black |
+| J4 (LED 2) | Along the rail, the other way | Yellow | Blue |
+| J5 (LED 3) | Forward | White | Green |
+
+The rule is: the bright colour is the anode, the dark colour the cathode. If the cable is a flat ribbon with the colours in the order yellow, red, blue, black, white, green, keep neighbouring wires together instead: LED 1 red (A) and yellow (K), LED 2 blue (A) and black (K), LED 3 white (A) and green (K).
+
+1. Push the cable into the large hole in the back of the clip, pull about 40 mm through and split it into the three pairs.
+2. Take the front pair through the wide passage to the front pocket, and each side pair through its own channel. Bring the wires out of the pockets.
+3. Slide heat-shrink onto each wire and solder it to its LED leg, with the two joints staggered so they cannot touch. Shrink the tubing and pull the cable back gently until each LED sits on its ledge.
+4. Crimp each pair into a Molex KK 2-pin housing with the anode wire in the pin beside the **A** on the board.
+5. Mark each pair "1", "2" and "3" at both ends.
+6. Run a STARTUP or type `POWER` and look at each LED through a phone camera: a lit IR LED shows as a faint purple glow. A dark one is most likely the wrong way round.
+
+The three LEDs are wired the same way on the board, so swapping two pairs does no harm, but the labels make faults easier to trace.
+
 ## Flashing and learning a code
 
 - **Remote firmware:** open `IR_PROJECTOR_REMOTE.ino`, choose **Arduino Uno**, close every serial monitor and upload (the bench Uno was on COM3). The IRremote library (version 4.7.1) must be installed.

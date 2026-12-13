@@ -83,8 +83,21 @@ A 55.9 x 71.3 mm two-layer board that sits on the Uno's headers (the Uno hangs u
 
 The buttons connect between their pin and ground (internal pull-ups). The three IR LEDs are on leads, one per connector, so that they can be pointed at the projector and the screens, which face different ways. The three LEDs together draw about 100 mA through the BC547 while sending (each about 34 mA); the code is sent in short bursts.
 
+### IR LED leads
+
+The LEDs are on a 6-way cable split into three pairs, one per connector, and sit in the printed three-LED clip on the steel angle (two pointing along the rail, one each way, and one forward, all angled down). Colours (bright = anode, dark = cathode):
+
+| Connector | LED in the clip | Pin 1, A (anode) | Pin 2, K (cathode) |
+|---|---|---|---|
+| J1 (LED 1) | Along the rail, one way | Red | Black |
+| J4 (LED 2) | Along the rail, the other way | Yellow | Blue |
+| J5 (LED 3) | Forward | White | Green |
+
+For a flat ribbon in the order yellow, red, blue, black, white, green, neighbouring pairs are used instead: J1 red/yellow, J4 blue/black, J5 white/green (first colour on A). The anode is the LED's long leg; the cathode is the short leg on the flat side of the flange. Joints are staggered and sleeved in heat-shrink, each pair is marked 1, 2, 3 at both ends, and each LED is checked through a phone camera while a code is sent.
+
 ## Where this has not been checked
 
 - The projector, the screen and the new board have not yet been tried with the sketch.
 - The screen code is assumed to toggle; the 1 s delay after it is untested.
 - The Uno and its cable are not in the cockpit wiring drawings yet.
+- The LED lead colours above are a recommendation; check them against the leads as actually made.
