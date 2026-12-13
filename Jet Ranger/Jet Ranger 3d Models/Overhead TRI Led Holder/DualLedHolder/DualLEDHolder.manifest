@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Dual 3 mm LED holder that mounts through a 9.6 mm hole"
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
