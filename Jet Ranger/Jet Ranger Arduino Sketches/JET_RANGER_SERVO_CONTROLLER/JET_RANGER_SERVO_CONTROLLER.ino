@@ -10,6 +10,13 @@
 
 
 */
+// One row of a calibration table: an input value (deg) and the raw servo position (pos) for it. Declared here, before any function, so that the prototypes
+// the Arduino builder generates can refer to it.
+struct DegToServoPosEntry {
+  long deg;
+  int pos;
+};
+
 // Master flag for throwing debug messages
 bool Debug_Display = false;
 
@@ -150,7 +157,7 @@ char outpacketBuffer[1000];  //buffer to store the outgoing data
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 #define FIRMWARE_NAME "Servo Controller"
 #define FIRMWARE_VERSION "1.0"
-#define FIRMWARE_BUILD 7
+#define FIRMWARE_BUILD 8
 
 String firmwareText() {
   return String(F(FIRMWARE_NAME " firmware ")) + F(FIRMWARE_VERSION) + F(" build ") + String(FIRMWARE_BUILD) + F(" compiled ") + F(__DATE__ " " __TIME__);
@@ -307,8 +314,8 @@ Servo SLIP_SERVO;
 #define PITCH_PORT 26  // PCB: D26 = PWM_PITCH (J42 PITCH)
 #define ROLL_PORT 27   // PCB: D27 = PWM_ROLL (J43 ROLL)
 // Turn and slip indicator, on the two servo ports that were unused: the turn needle on the ELEC LOAD port and the slip ball on the FUEL LOAD port.
-#define TURN_PORT 28   // PCB: D28 = PWM_ELEC_LOAD (J44 ELEC_LOAD)
-#define SLIP_PORT 29   // PCB: D29 = PWM_FUEL_LOAD (J45 FUEL_LOAD)
+#define TURN_PORT 28   // PCB: D28 = PWM_TURN (J44 TURN)
+#define SLIP_PORT 29   // PCB: D29 = PWM_SLIP (J45 SLIP)
 
 
 enum Servos {
@@ -355,10 +362,7 @@ bool aServoIdle[] = { 0, 0, 0, 0 };
 // behaviour, where the incoming "PITCH" value was assumed to already be a
 // pre-converted servo position computed on the sender's side - the wire
 // value is real degrees now.
-struct DegToServoPosEntry {
-  long deg;
-  int pos;
-};
+// (struct DegToServoPosEntry is declared near the top of the file, before the first function, so that the Arduino-generated prototypes can use it.)
 
 const DegToServoPosEntry PITCH_DEG_TABLE[] = {
   { -30, 179 },

@@ -122,5 +122,5 @@ Pin 5 (the PCB's `BACKLIGHT_PWM`) drives the panel backlights through the board'
 
 - `powerAvailable` is set from `NAVCOM1` but nothing uses it, so the attitude indicator and lamps stay live when the simulator's power is off (the bridge itself sends all lamps off and `BPWR:0` below 20 V).
 - Several lamps log "Transmission Temperature changed" to the debug stream whichever lamp changed.
-- The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) is a first guess; build 7 has not been flashed or bench-tested yet.
+- The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) is a first guess; build 8 (the first build of the turn and slip code that compiles; build 7 did not) was flashed on 25 December 2026 but has not been bench-tested yet.
 - The PCB labels 10 of the 15 lamp outputs on different Mega pins from the sketch (A1/A2, A5/A6, A7 to A10, A11/A12). Test each lamp on its own and correct whichever side is wrong.

@@ -141,6 +141,57 @@ namespace JetRangerPanelEmulator
             using (var br = new SolidBrush(Color.FromArgb(12, 255, 255, 255))) g.FillEllipse(br, cx - r * 0.7f, cy - r * 0.7f, r * 0.9f, r * 0.5f);
         }
 
+        // The turn and slip indicator: the needle shows the turn rate in degrees per second (standard rate, 3 degrees a second, is the L and R mark at 20 degrees either way;
+        // the needle is limited to +-6 degrees a second, the ends of the scale), the ball in the tube below it shows the slip in percent of full deflection (positive to the right).
+        public static void TurnSlip(Graphics g, float cx, float cy, float r, double turn, double slip, double light)
+        {
+            var bezel = new RectangleF(cx - r, cy - r, 2 * r, 2 * r);
+            using (var br = new LinearGradientBrush(bezel, Color.FromArgb(240, 240, 238), Color.FromArgb(95, 95, 92), 45f)) g.FillEllipse(br, bezel);
+            using (var br = new SolidBrush(Color.FromArgb(17, 17, 17))) g.FillEllipse(br, cx - r * 0.9f, cy - r * 0.9f, r * 1.8f, r * 1.8f);
+            Color ink = Mix(Color.FromArgb(70, 70, 70), Color.FromArgb(235, 235, 235), light);
+            // the scale: the centre mark and the two standard rate marks (L and R), each with a half mark for half standard rate
+            using (var pen = new Pen(ink, 2f))
+                foreach (int d in new[] { -40, -20, 0, 20, 40 })
+                    g.DrawLine(pen, Polar(cx, cy, r * 0.8f, d), Polar(cx, cy, r * (d == 0 ? 0.64f : 0.68f), d));
+            using (var pen = new Pen(ink, 1f))
+                foreach (int d in new[] { -30, -10, 10, 30 })
+                    g.DrawLine(pen, Polar(cx, cy, r * 0.8f, d), Polar(cx, cy, r * 0.73f, d));
+            Text(g, "L", Polar(cx, cy, r * 0.56f, -20).X, Polar(cx, cy, r * 0.56f, -20).Y, Math.Max(10f, r * 0.14f), ink, true);
+            Text(g, "R", Polar(cx, cy, r * 0.56f, 20).X, Polar(cx, cy, r * 0.56f, 20).Y, Math.Max(10f, r * 0.14f), ink, true);
+            Text(g, "2 MIN", cx, cy - r * 0.34f, Math.Max(9f, r * 0.1f), ink, false);
+            // the needle: the little aeroplane seen from behind, tilted by the turn rate
+            var state = g.Save();
+            g.TranslateTransform(cx, cy - r * 0.06f);
+            g.RotateTransform((float)(Math.Clamp(turn, -6, 6) / 3.0 * 20.0));
+            using (var pen = new Pen(Color.FromArgb(255, 212, 59), Math.Max(2.5f, r * 0.045f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            {
+                g.DrawLine(pen, -r * 0.62f, 0, r * 0.62f, 0);
+                g.DrawLine(pen, 0, -r * 0.14f, 0, 0);
+            }
+            using (var br = new SolidBrush(Color.FromArgb(255, 212, 59))) g.FillEllipse(br, -r * 0.07f, -r * 0.07f, r * 0.14f, r * 0.14f);
+            g.Restore(state);
+            // the inclinometer: a curved glass tube with the ball in it
+            float ty = cy + r * 0.52f, tw = r * 0.8f;
+            using (var pen = new Pen(Color.FromArgb(200, 200, 200), 1.4f))
+            {
+                var tube = new RectangleF(cx - tw, ty - r * 0.12f, 2 * tw, r * 0.24f);
+                using var path = RoundRect(tube, tube.Height / 2);
+                using (var br = new SolidBrush(Color.FromArgb(34, 34, 34))) g.FillPath(br, path);
+                g.DrawPath(pen, path);
+            }
+            using (var pen = new Pen(ink, 2f))
+            {
+                g.DrawLine(pen, cx - r * 0.1f, ty - r * 0.12f, cx - r * 0.1f, ty + r * 0.12f);
+                g.DrawLine(pen, cx + r * 0.1f, ty - r * 0.12f, cx + r * 0.1f, ty + r * 0.12f);
+            }
+            float bx = cx + (float)(Math.Clamp(slip, -100, 100) / 100.0) * (tw - r * 0.13f);
+            float by = ty + (float)Math.Pow(Math.Clamp(slip, -100, 100) / 100.0, 2) * r * 0.03f;
+            using (var br = new SolidBrush(Color.FromArgb(235, 235, 235))) g.FillEllipse(br, bx - r * 0.09f, by - r * 0.09f, r * 0.18f, r * 0.18f);
+            if (light < 0.99)
+                using (var br = new SolidBrush(Color.FromArgb((int)((1 - light) * 90), 0, 0, 0))) g.FillEllipse(br, cx - r * 0.84f, cy - r * 0.84f, r * 1.68f, r * 1.68f);
+            using (var br = new SolidBrush(Color.FromArgb(12, 255, 255, 255))) g.FillEllipse(br, cx - r * 0.7f, cy - r * 0.7f, r * 0.9f, r * 0.5f);
+        }
+
         // A caution lamp (legend of one or two lines): lit it shows its colour, dark it only shows the legend, and only while the panel backlight is on.
         public static void Lamp(Graphics g, RectangleF r, string line1, string line2, Color colour, bool on, double light, float fixedSize = 0)
         {

@@ -178,8 +178,8 @@ at the top of this file.)
 | 53 | W5500 Ethernet shield manual reset (`ES1_RESET_PIN`) |
 | 26 | Attitude Pitch servo (`PITCH_PORT`, PCB net PWM_PITCH, connector J42 PITCH) |
 | 27 | Attitude Bank/Roll servo (`ROLL_PORT`, PCB net PWM_ROLL, connector J43 ROLL) |
-| 28 | Turn needle servo (`TURN_PORT`, PCB net PWM_ELEC_LOAD, connector J44 ELEC_LOAD), build 7 |
-| 29 | Slip ball servo (`SLIP_PORT`, PCB net PWM_FUEL_LOAD, connector J45 FUEL_LOAD), build 7 |
+| 28 | Turn needle servo (`TURN_PORT`, PCB net PWM_TURN, connector J44 TURN; ELEC_LOAD before PCB 1.5), build 7 |
+| 29 | Slip ball servo (`SLIP_PORT`, PCB net PWM_SLIP, connector J45 SLIP; FUEL_LOAD before PCB 1.5), build 7 |
 | A1 | Engine Out warning lamp |
 | A2 | Rotor RPM Low warning lamp |
 | A3 | Transmission Oil Pressure warning lamp |
@@ -297,7 +297,7 @@ While the start-up hold is on the backlight is **100 percent** (`STARTUP_BACKLIG
 
 ## Turn and slip indicator (build 7, 29 November 2026)
 
-The turn needle and slip ball are driven by two servos on the PCB's two unused servo ports: the **turn needle on J44 ELEC_LOAD (D28)** and the **slip ball on J45 FUEL_LOAD (D29)**. Both work like the pitch and bank servos: they ease one step every 5 ms towards their target, detach after 1 second without movement, and go back to centre when the no-data watchdog fires.
+The turn needle and slip ball are driven by two servos on the PCB's two unused servo ports: the **turn needle on J44 TURN (D28)** and the **slip ball on J45 SLIP (D29)** (ELEC_LOAD and FUEL_LOAD before PCB 1.5). Both work like the pitch and bank servos: they ease one step every 5 ms towards their target, detach after 1 second without movement, and go back to centre when the no-data watchdog fires.
 
 | Code | Meaning |
 |---|---|
@@ -310,4 +310,4 @@ The turn needle and slip ball are driven by two servos on the PCB's two unused s
 
 All four bridges send `TURN` and `SLIP` in the servo packet: FSUIPC from offsets `0x037C` (turn rate, 512 = standard rate) and `0x0380` (ball, -1 to +1), MSFS from `TURN INDICATOR RATE` and `TURN COORDINATOR BALL`, DCS from the UH-1H's `TURN_PTR` and `SIDESLIP` (scale and sign provisional), and X-Plane from the yaw rate `sim/flightmodel/position/R` and `sim/cockpit2/gauges/indicators/slip_deg` (10 degrees taken as full deflection; scale and sign unchecked).
 
-Compiled with avr-gcc 14.1 against ArduinoCore-avr at 37,280 bytes flash and 3,545 bytes RAM (build 6 measured the same way: 34,960 and 3,415); not flashed or tested on the board yet.
+Build 7 did not compile with the Arduino builder (its generated function prototype came before `struct DegToServoPosEntry`); **build 8 (25 December 2026)** moves the struct to the top of the sketch. Compiled for `arduino:avr:mega:cpu=atmega2560` at 29,720 bytes flash and 2,791 bytes RAM and **flashed to the Servo Mega (COM9) on 25 December 2026**; the heartbeat to 172.16.1.10:13137 reads `SERVO V5:4.91 FW:1.0.8`. The servos have not been calibrated on the bench yet.

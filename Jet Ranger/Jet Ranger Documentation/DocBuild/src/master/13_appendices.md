@@ -122,7 +122,7 @@ Radio Controller firmware 1.0 build 15 compiled Nov  8 2026 09:50:00
 | Controller | Sketch | `FIRMWARE_NAME` | Version and build now (all but the USB HID board flashed 7 and 8 November 2026) |
 |---|---|---|---|
 | Radio controller .101 | `JET_RANGER_RADIO_CONTROLLER` | Radio Controller | 1.0 build 15 |
-| Servo controller .102 | `JET_RANGER_SERVO_CONTROLLER` | Servo Controller | 1.0 build 6 |
+| Servo controller .102 | `JET_RANGER_SERVO_CONTROLLER` | Servo Controller | 1.0 build 8 |
 | Stepper controller .105 | `JET_RANGER_STEPPER_CONTROLLER` | Stepper Controller | 1.0 build 5 |
 | Dual Stepper controller .106 | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` | OLED Dual Stepper Controller | 1.0 build 7 |
 | ADF and Upper controller .107 | `JET_RANGER_ADF_CONTROLLER` | ADF and Upper Controller | 1.0 build 16 |

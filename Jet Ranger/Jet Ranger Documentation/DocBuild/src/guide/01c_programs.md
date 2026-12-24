@@ -152,7 +152,7 @@ Every emulator window has a status bar with its address, the number of packets r
 
 ![Servo controller emulator](screenshots/emulator_servo.png)
 
-**Servo controller:** the attitude indicator and the 15 warning lamps.
+**Servo controller:** the attitude indicator, the turn and slip indicator (needle for the turn rate, ball for the slip) and the 15 warning lamps.
 
 ![Radio controller emulator](screenshots/emulator_radio.png)
 

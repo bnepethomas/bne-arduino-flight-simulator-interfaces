@@ -83,6 +83,11 @@ def main():
         check("servo: packets for the other boards did not reach it (its packet count only counts its own)", int(s.get("_packets", 0)) >= int(before or 0))
         s = wait("servo", lambda s: s.get("RLOW") == "0", 3, ("servo", "D,RLOW:0"))
         check("servo: RLOW:0 puts the lamp out", s.get("RLOW") == "0")
+        s = wait("servo", lambda s: near(s, "TURN.needle", 3, 0.1) and near(s, "SLIP.needle", -40, 0.5), 5, ("servo", "D,TURN:3.0,SLIP:-40"))
+        check("servo: turn 3 degrees a second (standard rate) and slip -40 percent reach the turn and slip indicator", near(s, "TURN.needle", 3, 0.1) and near(s, "SLIP.needle", -40, 0.5))
+        send("servo", "C,SWINGTURN:1")
+        s = wait("servo", lambda s: float(s.get("TURN.needle", 0)) > 4.5, 3)
+        check("servo: C,SWINGTURN:1 sweeps the turn needle towards the end of the scale", float(s.get("TURN.needle", 0)) > 4.5)
 
         # ---- Dual Stepper
         pkt = "D,PWR:1,BPWR:1,ALT:3250,RPMR:100.0,RPME:100.0,ZULU:1430,OILT:70,OILP:62,XMSNT:60,XMSNP:55,FUELLOAD:14,ELECTRICALLOAD:45,TEMP:21C"

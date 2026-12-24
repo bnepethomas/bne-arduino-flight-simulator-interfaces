@@ -42,7 +42,7 @@ Common to every window: the board's address in the title and status bar, the pac
 
 ![Servo controller emulator](screenshots/emulator_servo.png)
 
-**Servo .102.** The attitude indicator (pitch -30 to +30 degrees, bank -90 to +90; the servos move at a limited speed) and the 15 caution and warning lamps, lit by their tokens (`RLOW:1` and so on). The direction in which the horizon turns for a positive bank is drawn as in a real indicator; it has not been checked against the servo's mounting. The turn and slip indicator (`TURN`, `SLIP`) is not drawn yet.
+**Servo .102.** The attitude indicator (pitch -30 to +30 degrees, bank -90 to +90; the servos move at a limited speed), the turn and slip indicator and the 15 caution and warning lamps, lit by their tokens (`RLOW:1` and so on). The direction in which the horizon turns for a positive bank is drawn as in a real indicator; it has not been checked against the servo's mounting. The turn and slip indicator shows `TURN` (degrees per second, limited to -6 to +6; 3, standard rate, is the L or R mark, where a right turn drops the right side of the needle) as the needle and `SLIP` (percent of full deflection, -100 to +100) as the ball in the tube below it; `C,SWINGPITCH:1`, `C,SWINGBANK:1`, `C,SWINGTURN:1` and `C,SWINGSLIP:1` sweep a needle. The needles return to zero after 30 seconds without data, like the real servos. The window is 1120 pixels wide.
 
 ![Radio controller emulator](screenshots/emulator_radio.png)
 
