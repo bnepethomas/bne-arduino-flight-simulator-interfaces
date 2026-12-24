@@ -77,4 +77,4 @@ already held at start-up sends nothing.
 
 ## Status
 
-Compiled for `arduino:avr:uno` (6,478 bytes flash, 746 bytes RAM) with the status LED patterns and the activity LED on D4 (12 December 2026). The status LED patterns were flashed to an Uno (COM3) on 12 December 2026; the activity LED (D4) build is not flashed yet. Not yet tried against the projector and screen, or on the new board.
+Compiled for `arduino:avr:uno` (6,478 bytes flash, 746 bytes RAM) with the status LED patterns and the activity LED on D4 (12 December 2026). The build with the activity LED (D4) was flashed to an Uno (COM7) on 25 December 2026. The revision 1.1 board has been built and its IR receiver (U1 on D8) works with `IR_CODE_LEARNER`; the remote sketch was flashed again on 25 December 2026 after learning codes. Not yet tried against the projector and screen, or on the new board.

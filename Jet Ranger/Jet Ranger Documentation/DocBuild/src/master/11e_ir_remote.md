@@ -1,8 +1,8 @@
 # IR projector remote (IR_PROJECTOR_REMOTE)
 
-A small Arduino Uno that stands in for the infrared remote controls of the **projector** and the **main screen**, so that the cockpit can switch them on and off with one switch instead of two handsets. It is separate from the Mega controller boards: it has no Ethernet, takes no UDP packets and is not on the 172.16.1.x network. It is on its own USB cable (COM3 on the bench PC) and is also controlled by typed commands over that cable. The sketches are in `Jet Ranger Arduino Sketches/IR_PROJECTOR_REMOTE` and `IR_CODE_LEARNER`; the board is the KiCad project `Jet Ranger/PCBs/IR Projector Remote`.
+A small Arduino Uno that stands in for the infrared remote controls of the **projector** and the **main screen**, so that the cockpit can switch them on and off with one switch instead of two handsets. It is separate from the Mega controller boards: it has no Ethernet, takes no UDP packets and is not on the 172.16.1.x network. It is on its own USB cable (COM7 on the bench PC, December 2026) and is also controlled by typed commands over that cable. The sketches are in `Jet Ranger Arduino Sketches/IR_PROJECTOR_REMOTE` and `IR_CODE_LEARNER`; the board is the KiCad project `Jet Ranger/PCBs/IR Projector Remote`.
 
-> **Status (12 December 2026):** the sketch compiles (6,478 bytes of flash, 746 bytes of RAM) and the 6 December build (status LED and screen power, no activity LED yet) is on an Uno. **Board revision 1.0** has been made (Gerbers in the project's `Manufacturing` folder, order file `Ordered - IR Projector Remote-v1.0.zip`, saved 28 November 2026): it has one 3-way connector for two IR LEDs and no receiver. **Revision 1.1** (this chapter's drawings, 12 December 2026) has three two-pin LED connectors, an on-board IR receiver and an activity LED; it has not been ordered or made, and the Gerbers in `Manufacturing` are still revision 1.0. Nothing has been tried against the projector and the screen, or on a new board. The screen's delay (see below) is a first guess.
+> **Status (25 December 2026):** the sketch compiles (6,478 bytes of flash, 746 bytes of RAM) and that build (status LED, screen power and the D4 activity LED) is on the bench Uno (COM7). **Board revision 1.0** has been made (Gerbers in the project's `Manufacturing` folder, order file `Ordered - IR Projector Remote-v1.0.zip`, saved 28 November 2026): it has one 3-way connector for two IR LEDs and no receiver. **Revision 1.1** (this chapter's drawings, 12 December 2026) has three two-pin LED connectors, an on-board IR receiver and an activity LED. It has been built and its IR receiver works with `IR_CODE_LEARNER` (25 December 2026); the Gerbers in `Manufacturing` are still revision 1.0. The three LED connectors and the activity LED have not been recorded as tested, and nothing has been tried against the projector and the screen. The screen's delay (see below) is a first guess.
 
 ## What it does
 
@@ -97,7 +97,7 @@ For a flat ribbon in the order yellow, red, blue, black, white, green, neighbour
 
 ## Where this has not been checked
 
-- The projector, the screen and the new board have not yet been tried with the sketch.
+- The projector and the screen have not yet been tried with the sketch, and neither have the three LED connectors or the activity LED on the rev 1.1 board.
 - The screen code is assumed to toggle; the 1 s delay after it is untested.
 - The Uno and its cable are not in the cockpit wiring drawings yet.
 - The LED lead colours above are a recommendation; check them against the leads as actually made.

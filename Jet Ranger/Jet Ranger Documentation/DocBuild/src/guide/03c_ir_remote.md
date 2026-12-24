@@ -65,7 +65,7 @@ The three LEDs are wired the same way on the board, so swapping two pairs does n
 
 ## Flashing and learning a code
 
-- **Remote firmware:** open `IR_PROJECTOR_REMOTE.ino`, choose **Arduino Uno**, close every serial monitor and upload (the bench Uno was on COM3). The IRremote library (version 4.7.1) must be installed.
+- **Remote firmware:** open `IR_PROJECTOR_REMOTE.ino`, choose **Arduino Uno**, close every serial monitor and upload (the bench Uno was on COM7 in December 2026; check the port in the Arduino IDE). The IRremote library (version 4.7.1) must be installed.
 - **Learn a new code:** upload `IR_CODE_LEARNER.ino` to the same Uno. Board revision 1.1 has an IR receiver (U1) on D8; on revision 1.0 connect a receiver module (OUT to D8, GND, 5 V). Open the serial monitor at 115200, type a name for the button, then press the button on the original remote. Add the address and command it prints to the `buttons` table in `IR_PROJECTOR_REMOTE.ino` and upload that sketch again.
 
 ## If it does not work
