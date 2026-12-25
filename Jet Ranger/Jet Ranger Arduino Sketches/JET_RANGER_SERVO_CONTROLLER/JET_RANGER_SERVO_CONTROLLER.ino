@@ -157,7 +157,7 @@ char outpacketBuffer[1000];  //buffer to store the outgoing data
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 #define FIRMWARE_NAME "Servo Controller"
 #define FIRMWARE_VERSION "1.0"
-#define FIRMWARE_BUILD 8
+#define FIRMWARE_BUILD 11
 
 String firmwareText() {
   return String(F(FIRMWARE_NAME " firmware ")) + F(FIRMWARE_VERSION) + F(" build ") + String(FIRMWARE_BUILD) + F(" compiled ") + F(__DATE__ " " __TIME__);
@@ -326,12 +326,12 @@ enum Servos {
   Number_of_Servos
 };
 
-// TURN and SLIP: FIRST-GUESS positions (90 = centre, +-60 either side), not yet measured on the bench. Calibrate them as described at TURN_DEG_TABLE
+// TURN was measured on the bench on 25 December 2026: centre 88, standard rate left 69, standard rate right 107, full scale left 51, full scale right 127. SLIP was measured on the bench on 25 December 2026: centre 90, full left 167, full right 16 (descending, like pitch). Calibrate them as described at TURN_DEG_TABLE
 // below, then put the measured end and centre positions here too, so the self-test sweeps and the no-data reset use the same numbers.
 //                       BANK PITCH TURN SLIP
-int aServMinPosition[] = { 5, 166, 30, 30 };
-int aServMaxPosition[] = { 179, 70, 150, 150 };
-int aServZeroPosition[] = { 93, 113, 90, 90 };
+int aServMinPosition[] = { 5, 166, 51, 167 };
+int aServMaxPosition[] = { 179, 70, 127, 16 };
+int aServZeroPosition[] = { 93, 113, 88, 90 };
 int aServoPosition[] = { 000, 000, 000, 000 };
 int aTargetServoPosition[] = { 444, 555, 90, 90 };
 long aServoLastupdate[] = { 000, 000, 000, 000 };
@@ -463,18 +463,20 @@ void SetROLL(int TargetValue) {
 // Turn needle: degrees per second (right turn positive, 3 = standard rate, the "2 MIN" mark) to servo position. Ball: percent of full deflection
 // (right positive) to servo position. Both tables are FIRST GUESSES, a straight line through the centre at 90: measure them on the bench with the raw
 // codes TURNRAW and SLIPRAW (e.g. D,TURNRAW:120), which bypass the tables, and enter the positions where the needle sits on the standard-rate marks and
-// the ball sits centred and against each end. If a needle moves the wrong way, swap the two end positions. Sorted ascending by the first number.
+// the ball sits centred and against each end (both tables below are measured). If a needle moves the wrong way, swap the two end positions. Sorted ascending by the first number.
 const DegToServoPosEntry TURN_DEG_TABLE[] = {
-  { -6, 30 },
-  { 0, 90 },
-  { 6, 150 },
+  { -6, 51 },    // full scale left, measured 25 December 2026
+  { -3, 69 },    // standard rate left (the L mark), measured
+  { 0, 88 },     // centred, measured
+  { 3, 107 },    // standard rate right (the R mark), measured
+  { 6, 127 },    // full scale right, measured
 };
 const int TURN_DEG_TABLE_SIZE = sizeof(TURN_DEG_TABLE) / sizeof(TURN_DEG_TABLE[0]);
 
 const DegToServoPosEntry SLIP_PCT_TABLE[] = {
-  { -100, 30 },
-  { 0, 90 },
-  { 100, 150 },
+  { -100, 167 },   // full left, measured 25 December 2026
+  { 0, 90 },       // centred
+  { 100, 16 },     // full right
 };
 const int SLIP_PCT_TABLE_SIZE = sizeof(SLIP_PCT_TABLE) / sizeof(SLIP_PCT_TABLE[0]);
 

@@ -52,6 +52,8 @@ namespace BenchTester
             new("Gas Producer",           BoardId.Stepper,     "SWINGN1",            11),
             new("Pitch",                  BoardId.Servo,       "SWINGPITCH",          3),
             new("Roll",                   BoardId.Servo,       "SWINGBANK",           3),
+            new("Turn needle",            BoardId.Servo,       "SWINGTURN",           3),
+            new("Slip ball",              BoardId.Servo,       "SWINGSLIP",           3),
             new("Turbine RPM",            BoardId.DualStepper, "SWINGRPME",           7),
             new("Rotor RPM",              BoardId.DualStepper, "SWINGRPMR",           7),
             new("VSI",                    BoardId.Stepper,     "SWINGVSI",           11),
@@ -201,6 +203,16 @@ namespace BenchTester
         // Backlight brightness (C,B:0-15) to every board except the USB HID board, and backlight power (D,BPWR) for testing the main bus rule.
         private static readonly BoardId[] BrightnessBoards = { BoardId.Radio, BoardId.Servo, BoardId.Stepper, BoardId.DualStepper, BoardId.Adf };
         private static readonly BoardId[] BacklightPowerBoards = { BoardId.Radio, BoardId.Servo, BoardId.Stepper, BoardId.DualStepper, BoardId.Adf };
+        // Turn and slip indicator (Servo .102): raw servo positions for finding the marks, real units for checking the tables.
+        private readonly TrackBar trkTurnRaw = new() { Minimum = 0, Maximum = 180, Value = 90, TickFrequency = 10, Width = 300, AutoSize = false, Height = 32 };
+        private readonly TrackBar trkTurnRate = new() { Minimum = -60, Maximum = 60, Value = 0, TickFrequency = 10, Width = 300, AutoSize = false, Height = 32 };   // tenths of a degree per second
+        private readonly TrackBar trkSlipRaw = new() { Minimum = 0, Maximum = 180, Value = 90, TickFrequency = 10, Width = 300, AutoSize = false, Height = 32 };
+        private readonly TrackBar trkSlipPct = new() { Minimum = -100, Maximum = 100, Value = 0, TickFrequency = 20, Width = 300, AutoSize = false, Height = 32 };
+        private readonly Label lblTurnRaw = new() { Text = "90", AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
+        private readonly Label lblTurnRate = new() { Text = "0.0", AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
+        private readonly Label lblSlipRaw = new() { Text = "90", AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
+        private readonly Label lblSlipPct = new() { Text = "0", AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
+        private readonly Button btnTurnSlipCentre = new() { Text = "Centre both (raw 90)", AutoSize = true };
         private readonly TrackBar trkBrightness = new() { Minimum = 0, Maximum = 15, Value = 8, TickFrequency = 1, Width = 260, AutoSize = false, Height = 32 };
         private readonly Label lblBrightness = new() { Text = "8", AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
         private readonly Button btnBrightnessSend = new() { Text = "Send to all boards", AutoSize = true };
@@ -560,6 +572,7 @@ namespace BenchTester
             rightColumn.Controls.Add(dmeGroup);
             var middleColumn = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, FlowDirection = FlowDirection.TopDown };
             middleColumn.Controls.Add(lampGroup);
+            middleColumn.Controls.Add(BuildTurnSlipGroup());
             middleColumn.Controls.Add(ldgGroup);
             middleColumn.Controls.Add(new SwitchViewGroup());   // live overhead switch states from the ADF and Upper board (UDP 27004)
             content.Controls.Add(middleColumn, 1, 0);
@@ -652,6 +665,61 @@ namespace BenchTester
         {
             byte[] data = Encoding.ASCII.GetBytes(text);
             await udp.SendAsync(data, data.Length, IpFor(board), PortFor(board));
+        }
+
+        /// <summary>The Turn and slip group: four sliders that send as they move. The raw sliders send "D,TURNRAW:&lt;0-180&gt;" and "D,SLIPRAW:&lt;0-180&gt;" (a servo position, bypassing
+        /// the sketch's tables, for finding where the needle sits on the standard-rate marks and where the ball is centred and at each end); the real-unit sliders send "D,TURN:&lt;deg/s&gt;"
+        /// and "D,SLIP:&lt;percent&gt;" (through the tables, to check them).</summary>
+        private GroupBox BuildTurnSlipGroup()
+        {
+            var group = new GroupBox { Text = "Turn and slip indicator (Servo .102)", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(8, 4, 8, 8) };
+            var flow = new FlowLayoutPanel { Location = new Point(10, 22), AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, FlowDirection = FlowDirection.TopDown };
+            void Row(string text, TrackBar trk, Label value)
+            {
+                var row = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, FlowDirection = FlowDirection.LeftToRight, Margin = new Padding(0) };
+                row.Controls.Add(new Label { Text = text, AutoSize = false, Width = 170, Margin = new Padding(3, 6, 3, 0) });
+                row.Controls.Add(trk);
+                row.Controls.Add(value);
+                flow.Controls.Add(row);
+            }
+            Row("Turn raw position (0-180)", trkTurnRaw, lblTurnRaw);
+            Row("Turn rate, deg/s (-6 to +6)", trkTurnRate, lblTurnRate);
+            Row("Slip raw position (0-180)", trkSlipRaw, lblSlipRaw);
+            Row("Slip, % of full (-100 to +100)", trkSlipPct, lblSlipPct);
+            flow.Controls.Add(btnTurnSlipCentre);
+            flow.Controls.Add(new Label { Text = "Raw sliders bypass the tables: note the position where the needle sits on each standard-rate mark and the ball centred and at each end.", AutoSize = false, Width = 520, Height = 34, ForeColor = SystemColors.GrayText });
+            group.Controls.Add(flow);
+            trkTurnRaw.Scroll += async (_, _) => { lblTurnRaw.Text = trkTurnRaw.Value.ToString(); await SendTurnSlipAsync($"D,TURNRAW:{trkTurnRaw.Value}"); };
+            trkSlipRaw.Scroll += async (_, _) => { lblSlipRaw.Text = trkSlipRaw.Value.ToString(); await SendTurnSlipAsync($"D,SLIPRAW:{trkSlipRaw.Value}"); };
+            trkTurnRate.Scroll += async (_, _) =>
+            {
+                string v = (trkTurnRate.Value / 10.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+                lblTurnRate.Text = v;
+                await SendTurnSlipAsync($"D,TURN:{v}");
+            };
+            trkSlipPct.Scroll += async (_, _) => { lblSlipPct.Text = trkSlipPct.Value.ToString(); await SendTurnSlipAsync($"D,SLIP:{trkSlipPct.Value}"); };
+            btnTurnSlipCentre.Click += async (_, _) =>
+            {
+                trkTurnRaw.Value = trkSlipRaw.Value = 90; lblTurnRaw.Text = lblSlipRaw.Text = "90";
+                trkTurnRate.Value = 0; lblTurnRate.Text = "0.0";
+                trkSlipPct.Value = 0; lblSlipPct.Text = "0";
+                await SendTurnSlipAsync("D,TURNRAW:90");
+                await SendTurnSlipAsync("D,SLIPRAW:90");
+            };
+            return group;
+        }
+
+        private async Task SendTurnSlipAsync(string packet)
+        {
+            try
+            {
+                await SendPacketAsync(BoardId.Servo, packet);
+                lblStatus.Text = $"Sent to the Servo controller: {packet}";
+            }
+            catch (Exception ex)
+            {
+                lblStatus.Text = "Turn and slip send failed: " + ex.Message;
+            }
         }
 
         /// <summary>Sends "C,OLEDB:&lt;0-15&gt;" to the Dual Stepper controller: the brightness (contrast) of its four SSD1306 OLEDs, separate from the backlight.</summary>

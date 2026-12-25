@@ -52,12 +52,14 @@ board's UDP buffer and the order across *different* boards drifts.
 | 10 | Gas Producer | Stepper .105 | `SWINGN1` | 11s |
 | 11 | Pitch | Servo .102 | `SWINGPITCH` | 3s |
 | 12 | Roll | Servo .102 | `SWINGBANK` | 3s |
-| 13 | Turbine RPM | Dual .106 | `SWINGRPME` | 7s |
-| 14 | Rotor RPM | Dual .106 | `SWINGRPMR` | 7s |
-| 15 | VSI | Stepper .105 | `SWINGVSI` | 11s |
-| 16 | Airspeed | Stepper .105 | `SWINGIAS` | 11s |
-| 17 | Radar Alt | Stepper .105 | `SWINGAGL` | 11s |
-| 18 | Altimeter | Dual .106 | `SWINGALT` | 6s |
+| 13 | Turn needle | Servo .102 | `SWINGTURN` | 3s |
+| 14 | Slip ball | Servo .102 | `SWINGSLIP` | 3s |
+| 15 | Turbine RPM | Dual .106 | `SWINGRPME` | 7s |
+| 16 | Rotor RPM | Dual .106 | `SWINGRPMR` | 7s |
+| 17 | VSI | Stepper .105 | `SWINGVSI` | 11s |
+| 18 | Airspeed | Stepper .105 | `SWINGIAS` | 11s |
+| 19 | Radar Alt | Stepper .105 | `SWINGAGL` | 11s |
+| 20 | Altimeter | Dual .106 | `SWINGALT` | 6s |
 
 "Pitch Roll" is two rows (Pitch then Roll) so each also has its own button.
 The default waits are the swing times measured on the real boards on
@@ -231,3 +233,16 @@ A new group, **Overhead switches, live (ADF and Upper .107, UDP 27004)**, sits i
 ## Bench icon (15 November 2026, build 4)
 
 The program, its main window, the About window and the COM ports window now use a bench icon (`bench.ico`: a wooden workbench with a small circuit board and a lit LED on it, 16 to 256 pixels), set as `<ApplicationIcon>` in the project file and read back with `Icon.ExtractAssociatedIcon` like the bridges do.
+
+## Turn and slip sliders (25 December 2026, build 5)
+
+The **Turn and slip indicator (Servo .102)** group sits in the middle column under the warning lamps, for calibrating the Servo board's turn needle (D28) and slip ball (D29). The sliders send as they move:
+
+| Slider | Packet | Use |
+|---|---|---|
+| Turn raw position (0-180) | `D,TURNRAW:<n>` | Raw servo position, bypassing the sketch's tables: find where the needle sits on each standard-rate mark and at centre |
+| Turn rate, deg/s (-6 to +6, steps of 0.1) | `D,TURN:<x.x>` | Through `TURN_DEG_TABLE`, to check the table (3 = standard rate) |
+| Slip raw position (0-180) | `D,SLIPRAW:<n>` | Raw servo position: find where the ball is centred and at each end |
+| Slip, % of full (-100 to +100) | `D,SLIP:<n>` | Through `SLIP_PCT_TABLE`, to check it |
+
+**Centre both (raw 90)** sends `TURNRAW:90` and `SLIPRAW:90` and puts the sliders back. The Turn needle and Slip ball rows in the gauge list (`SWINGTURN`, `SWINGSLIP`, 3 s each) are part of **Swing ALL**, which now has 20 rows. Built with `dotnet build -c Release` (0 errors; the two warnings in `SwitchViewGroup.cs` were already there); the window layout was checked on screen, but no slider was moved against the real Servo board.
