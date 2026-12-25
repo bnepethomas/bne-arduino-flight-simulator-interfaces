@@ -80,7 +80,7 @@ Use it to check that a board has the code you think it has: after flashing, the 
 | Controller | Sketch | Version and build now (all but the USB HID board flashed 7 and 8 November 2026) |
 |---|---|---|
 | Radio controller | `JET_RANGER_RADIO_CONTROLLER` | 1.0 build 15 |
-| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 8 (turn and slip; flashed 25 December 2026, not calibrated) |
+| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 11 (turn and slip calibrated; flashed 25 December 2026) |
 | Stepper controller | `JET_RANGER_STEPPER_CONTROLLER` | 1.0 build 5 |
 | Dual Stepper controller | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` | 1.0 build 7 |
 | ADF and Upper controller | `JET_RANGER_ADF_CONTROLLER` | 1.0 build 16 |
@@ -168,14 +168,16 @@ The servo board turns attitude degrees, turn rate and slip into a servo position
 | Bank (`BANK_DEG_TABLE`) | -90 degrees | 5 |
 | Bank | 0 (level) | 93 |
 | Bank | +90 degrees | 179 |
-| Turn (`TURN_DEG_TABLE`, first guess) | -6 degrees per second | 30 |
-| Turn | 0 (no turn) | 90 |
-| Turn | +6 degrees per second | 150 |
-| Slip (`SLIP_PCT_TABLE`, first guess) | -100 percent (full left) | 30 |
+| Turn (`TURN_DEG_TABLE`, measured 25 December 2026) | -6 degrees per second (full scale left) | 51 |
+| Turn | -3 (standard rate left, the L mark) | 69 |
+| Turn | 0 (no turn) | 88 |
+| Turn | +3 (standard rate right, the R mark) | 107 |
+| Turn | +6 degrees per second (full scale right) | 127 |
+| Slip (`SLIP_PCT_TABLE`, measured 25 December 2026) | -100 percent (full left) | 167 |
 | Slip | 0 (centred) | 90 |
-| Slip | +100 percent (full right) | 150 |
+| Slip | +100 percent (full right) | 16 |
 
-The self-test sweep uses `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70) and parks at `aServZeroPosition[]` (bank 93, pitch 113). The turn and slip tables, and their minimum, maximum and zero positions (30, 150 and 90), are a straight-line first guess: calibrate them before use.
+The self-test sweep uses `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70, turn 51 to 127, slip 167 to 16) and parks at `aServZeroPosition[]` (bank 93, pitch 113, turn 88, slip 90). The turn and slip positions were measured on the bench on 25 December 2026 (see the table above); use the BenchTester's turn and slip raw sliders to measure them again.
 
 ![The calibration loop](diagrams/calibration_flow.svg)
 

@@ -39,14 +39,16 @@ The Servo controller drives the attitude indicator and turn and slip indicator s
 | Bank (`BANK_DEG_TABLE`) | -90 degrees | 5 |
 | Bank | 0 (level) | 93 |
 | Bank | +90 degrees | 179 |
-| Turn (`TURN_DEG_TABLE`, first guess) | -6 degrees per second | 30 |
-| Turn | 0 (no turn) | 90 |
-| Turn | +6 degrees per second | 150 |
-| Slip (`SLIP_PCT_TABLE`, first guess) | -100 percent (full left) | 30 |
+| Turn (`TURN_DEG_TABLE`, measured 25 December 2026) | -6 degrees per second (full scale left) | 51 |
+| Turn | -3 (standard rate left, the L mark) | 69 |
+| Turn | 0 (no turn) | 88 |
+| Turn | +3 (standard rate right, the R mark) | 107 |
+| Turn | +6 degrees per second (full scale right) | 127 |
+| Slip (`SLIP_PCT_TABLE`, measured 25 December 2026) | -100 percent (full left) | 167 |
 | Slip | 0 (centred) | 90 |
-| Slip | +100 percent (full right) | 150 |
+| Slip | +100 percent (full right) | 16 |
 
-`PITCHRAW`, `BANKRAW`, `TURNRAW` and `SLIPRAW` take a raw servo position and skip the tables. The sweeps use `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70, turn and slip 30 to 150) and park at `aServZeroPosition[]` (bank 93, pitch 113, turn and slip 90). The turn and slip numbers are a straight-line first guess, not measured: calibrate them before use. The PCB still has 18 servo headers from the earlier design; four are used, on pins 26 to 29. The turn and slip servos were added in firmware build 7 (29 November 2026).
+`PITCHRAW`, `BANKRAW`, `TURNRAW` and `SLIPRAW` take a raw servo position and skip the tables. The sweeps use `aServMinPosition[]` and `aServMaxPosition[]` (bank 5 to 179, pitch 166 to 70, turn 51 to 127, slip 167 to 16) and park at `aServZeroPosition[]` (bank 93, pitch 113, turn 88, slip 90). The turn and slip numbers were measured on the bench on 25 December 2026 with `TURNRAW` and `SLIPRAW` (build 11); the slip and pitch positions fall as the needle or ball moves up or right. The PCB still has 18 servo headers from the earlier design; four are used, on pins 26 to 29. The turn and slip servos were added in firmware build 7 (29 November 2026).
 
 **Calibrating a servo:**
 
@@ -122,5 +124,5 @@ Pin 5 (the PCB's `BACKLIGHT_PWM`) drives the panel backlights through the board'
 
 - `powerAvailable` is set from `NAVCOM1` but nothing uses it, so the attitude indicator and lamps stay live when the simulator's power is off (the bridge itself sends all lamps off and `BPWR:0` below 20 V).
 - Several lamps log "Transmission Temperature changed" to the debug stream whichever lamp changed.
-- The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) is a first guess; build 8 (the first build of the turn and slip code that compiles; build 7 did not) was flashed on 25 December 2026 but has not been bench-tested yet.
+- The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) was measured on the bench on 25 December 2026 and is in build 11, which is flashed. Build 7, the first build of the turn and slip code, did not compile; build 8 was the first that did.
 - The PCB labels 10 of the 15 lamp outputs on different Mega pins from the sketch (A1/A2, A5/A6, A7 to A10, A11/A12). Test each lamp on its own and correct whichever side is wrong.

@@ -115,7 +115,7 @@ The Servo controller drives the attitude indicator and turn and slip indicator s
 | Turn needle | 28 (J44 TURN) | `TURN` | degrees per second, right turn positive (3 = standard rate) |
 | Slip ball | 29 (J45 SLIP) | `SLIP` | percent of full deflection, -100 (left) to +100 (right) |
 
-Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4.5,BANK:-12`). The board turns degrees into a servo position with the tables in Calibration. `TURN` and `SLIP` take the turn needle in degrees per second and the slip ball in percent of its full movement (`D,TURN:3.0,SLIP:-20`). `BANKRAW`, `PITCHRAW`, `TURNRAW` and `SLIPRAW` take a raw servo position (0 to 180) and skip the tables. The PCB still has 18 servo headers from the earlier design; four are used, on pins 26 to 29. The turn and slip servos were added in firmware build 7 (29 November 2026) on the two headers that were spare, and their calibration is still a first guess (see Calibration).
+Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4.5,BANK:-12`). The board turns degrees into a servo position with the tables in Calibration. `TURN` and `SLIP` take the turn needle in degrees per second and the slip ball in percent of its full movement (`D,TURN:3.0,SLIP:-20`). `BANKRAW`, `PITCHRAW`, `TURNRAW` and `SLIPRAW` take a raw servo position (0 to 180) and skip the tables. The PCB still has 18 servo headers from the earlier design; four are used, on pins 26 to 29. The turn and slip servos were added in firmware build 7 (29 November 2026) on the two headers that were spare, and their calibration was measured on 25 December 2026 (see Calibration).
 
 ## Other pins
 

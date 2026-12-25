@@ -60,8 +60,8 @@ This appendix draws every gauge, lamp and display of the cockpit as the real thi
 | Altimeter (and its zero sensor) | `ALT` | Dual Stepper .106: J33 ALT, J9 ALTIMETER_ZERO | one turn per 1000 ft |
 | Attitude indicator pitch | `PITCH` | Servo .102: J42 PITCH | -30 to +30 degrees |
 | Attitude indicator bank | `BANK` | Servo .102: J43 ROLL | -90 to +90 degrees |
-| Turn needle (turn and slip indicator) | `TURN` | Servo .102: J44 TURN | degrees per second, 3 = standard rate (calibration a first guess) |
-| Slip ball (turn and slip indicator) | `SLIP` | Servo .102: J45 SLIP | -100 to +100 percent of full deflection (calibration a first guess) |
+| Turn needle (turn and slip indicator) | `TURN` | Servo .102: J44 TURN | degrees per second, 3 = standard rate (calibrated 25 December 2026) |
+| Slip ball (turn and slip indicator) | `SLIP` | Servo .102: J45 SLIP | -100 to +100 percent of full deflection (calibrated 25 December 2026) |
 
 ## Lamps and displays and the connectors they use
 
