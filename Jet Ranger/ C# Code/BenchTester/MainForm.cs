@@ -202,6 +202,9 @@ namespace BenchTester
         private readonly NumericUpDown numLampOnGapMs = new() { Minimum = 0, Maximum = 10000, Increment = 100, Value = 1000, Width = 70 };
         // Backlight brightness (C,B:0-15) to every board except the USB HID board, and backlight power (D,BPWR) for testing the main bus rule.
         private static readonly BoardId[] BrightnessBoards = { BoardId.Radio, BoardId.Servo, BoardId.Stepper, BoardId.DualStepper, BoardId.Adf };
+        // The boards that wait for the Stepper controller's "STARTUPDONE" (UDP port 13138) before they obey backlight commands. The Stepper itself sends it.
+        private static readonly BoardId[] StartupSyncBoards = { BoardId.Radio, BoardId.Servo, BoardId.DualStepper, BoardId.Adf };
+        private const int StartupSyncPort = 13138;
         private static readonly BoardId[] BacklightPowerBoards = { BoardId.Radio, BoardId.Servo, BoardId.Stepper, BoardId.DualStepper, BoardId.Adf };
         // Turn and slip indicator (Servo .102): raw servo positions for finding the marks, real units for checking the tables.
         private readonly TrackBar trkTurnRaw = new() { Minimum = 0, Maximum = 180, Value = 90, TickFrequency = 10, Width = 300, AutoSize = false, Height = 32 };
@@ -218,6 +221,7 @@ namespace BenchTester
         private readonly Button btnBrightnessSend = new() { Text = "Send to all boards", AutoSize = true };
         private readonly Button btnBacklightOn = new() { Text = "Backlight power ON", AutoSize = true };
         private readonly Button btnBacklightOff = new() { Text = "Backlight power OFF", AutoSize = true };
+        private readonly Button btnStartupDone = new() { Text = "Start-up done (end the 100% hold)", AutoSize = true };
         private readonly Label lblStatus = new() { Text = "Ready.", AutoSize = true };
         private readonly CheckBox[] lampChecks = new CheckBox[Lamps.Length];
         private bool suppressLampEvents;
@@ -320,6 +324,7 @@ namespace BenchTester
             brightPanel.Controls.Add(new Label { Text = "(backlights only, not the HID board; the MAX7219 LEDs and landing gear lamps have their own sliders)", AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 6, 12, 0) });
             brightPanel.Controls.Add(btnBacklightOn);
             brightPanel.Controls.Add(btnBacklightOff);
+            brightPanel.Controls.Add(btnStartupDone);
 
             var statusPanel = new Panel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8, 6, 8, 6) };
             statusPanel.Controls.Add(lblStatus);
@@ -599,6 +604,7 @@ namespace BenchTester
             trkGearBrightness.Scroll += async (_, _) => { lblGearBrightness.Text = trkGearBrightness.Value.ToString(); await SendGearBrightnessAsync(); };
             btnBacklightOn.Click += async (_, _) => await SendBacklightPowerAsync(true);
             btnBacklightOff.Click += async (_, _) => await SendBacklightPowerAsync(false);
+            btnStartupDone.Click += async (_, _) => await SendStartupDoneAsync();
             keepAliveTimer.Tick += async (_, _) => await SendKeepAliveAsync();
             btnReset.Click += async (_, _) => await ResetBoardsAsync();
             btnPorts.Click += (_, _) => { using var ports = new PortsForm(); ports.ShowDialog(this); };
@@ -786,6 +792,25 @@ namespace BenchTester
             }
             lblStatus.Text = $"Backlight brightness {level} sent to: " + string.Join(", ", sent) +
                 (failed.Count > 0 ? ". FAILED: " + string.Join(", ", failed) : ".");
+        }
+
+        /// <summary>
+        /// Sends "STARTUPDONE" to UDP port 13138 of the Radio, Servo, Dual Stepper and ADF and Upper controllers: what the Stepper controller sends when its start-up is complete.
+        /// After a reset each of those boards holds its backlight at 100 percent and ignores brightness and power commands until it gets this (or 3 minutes pass), so on the
+        /// bench, with no Stepper controller connected, this ends the hold. The backlight then goes off until D,BPWR:1 arrives, and comes back at 70 percent or the commanded level.
+        /// </summary>
+        private async Task SendStartupDoneAsync()
+        {
+            var sent = new List<string>();
+            var failed = new List<string>();
+            byte[] data = Encoding.ASCII.GetBytes("STARTUPDONE");
+            foreach (var board in StartupSyncBoards)
+            {
+                try { await udp.SendAsync(data, data.Length, IpFor(board), StartupSyncPort); sent.Add(BoardText(board)); }
+                catch (Exception ex) { failed.Add(BoardText(board) + " (" + ex.Message + ")"); }
+            }
+            lblStatus.Text = "STARTUPDONE sent to: " + string.Join(", ", sent) + (failed.Count > 0 ? ". FAILED: " + string.Join(", ", failed) : ".") +
+                " Now send Backlight power ON (or a brightness) to light the panels.";
         }
 
         /// <summary>
