@@ -156,7 +156,7 @@ its own calibration tables.
 
 | Board | Packet |
 |---|---|
-| Servo `.102` | `PITCH` (degrees, one decimal, negated as `PITCH_Process()` did: FSUIPC pitch is nose-down positive, the servo table nose-up), `BANK` (degrees, one decimal), `TURN` (turn needle, degrees per second, from offset `0x037C`: 512 = standard rate) and `SLIP` (slip ball, percent of full deflection, from offset `0x0380`: -1.0 to +1.0; both added 29 November 2026), plus the annunciator lamp codes (`EOUT`, `TOPW`, `BHOT`, `EC`, `BD`, `GENF`, `TOTW`, `RLOW`, `FFLTR`, `BTMP`, `TC`, `TRC`, `FPMP`, `LOWF`, `SCF`) as `:1`/`:0` |
+| Servo `.102` | `PITCH` (degrees, one decimal, negated as `PITCH_Process()` did: FSUIPC pitch is nose-down positive, the servo table nose-up), `BANK` (degrees, one decimal), `TURN` (turn needle, degrees per second, from the 32-bit float at offset `0x0384`: 3 = standard rate) and `SLIP` (slip ball, percent of full deflection, from the side-slip angle at offset `0x2ED8`, see build 20 below; both added 29 November 2026), plus the annunciator lamp codes (`EOUT`, `TOPW`, `BHOT`, `EC`, `BD`, `GENF`, `TOTW`, `RLOW`, `FFLTR`, `BTMP`, `TC`, `TRC`, `FPMP`, `LOWF`, `SCF`) as `:1`/`:0` |
 | Single-board Stepper `.105` | `IAS` (knots, one decimal - FSUIPC offset 0x02BC is knots x 128, so the resolution is finer than 0.1; the Stepper sketch interpolates the fraction), `VSI` (fpm), `AGL` (feet, the existing power-gated string), `FUEL` (US gal), `TQ` (%), `ITT` (deg C), `N1` (%) - no longer `ALT`/`RPMR`/`RPME`, which that board does not have |
 | Dual Stepper `.106` | `PWR` (first in the packet: `1`, or `0` while the main bus is below 24 V, which blanks the Baro, Altimeter, Clock and Temperature OLEDs), `ALT` (feet), `RPMR`/`RPME` (%, one decimal), `ZULU` (HHMM), `OILT` (deg C), `OILP` (psi), `XMSNT` (deg C), `XMSNP` (psi), `FUELLOAD` (psi, from fuel pressure), `ELECTRICALLOAD` (%, from `ELECTRICAL_TOTAL_LOAD_AMPS`, the same input `ELOAD_Process()` took), `TEMP` (outside air temperature as text, e.g. `21C`, from new offset `0x0E8C` = deg C x 256 - a standard FSUIPC offset, not verified against DodoSim) |
 
@@ -330,3 +330,11 @@ When `timerMain_Tick` fails (for example the simulator closes), the bridge no lo
 ## Release build with the turn and slip tokens (30 November 2026, build 17)
 
 The turn and slip indicator change of 29 November (the `TURN` and `SLIP` tokens in the Servo board packet) was built in Release; the build number was raised for it. Builds with no errors; not run against a simulator.
+
+## Turn and slip on the data out box, and the turn offset (25 December 2026, builds 18 and 19)
+
+The data out box now shows `Turn Rate: x.x Degrees/Second` and `Slip Ball: n %` after the attitude lines (they were sent to the Servo board but not displayed). The turn rate is read from the 32-bit float at offset **`0x0384`** (degrees per second, -3 to +3 is the 2-minute left and right range, so 3 = standard rate). Build 17 read the 16-bit value at `0x037C` and never showed it; build 18 read `0x03A0`, which is FSUIPC's first monitored value, not the turn rate, and stayed at zero; build 19 reads `0x0384`. The slip ball is still the float at `0x0380` (-1.0 to +1.0, shown and sent as percent). The sign (right turn positive) and the values have not been checked against a running simulator.
+
+## Slip from the side-slip angle (25 December 2026, build 20)
+
+The simulator's own turn coordinator ball (offset `0x0380`, which builds 17 to 19 used) does not move for the Jet Ranger, so `SLIP` is now made from the **side-slip angle**, `INCIDENCE BETA` at offset `0x2ED8` (radians, a double): **10 degrees of side slip is full deflection** (`SLIP_FULL_SCALE_DEG`), clamped to -100 to +100 percent. The value is smoothed (a quarter of the way to the new value on each update, `SLIP_SMOOTHING`) and is held at zero below **15 knots** of airspeed (`SLIP_MIN_AIRSPEED_KNOTS`), because the angle is meaningless in a hover. The data out box shows `Slip Ball: n %   (side slip x.x Degrees)`. The sign (positive = ball to the right) has not been checked in a simulator; if the ball moves the wrong way, negate `sideSlipDegrees` in `Form1.cs`.

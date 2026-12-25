@@ -71,9 +71,16 @@ namespace FSUIPCTest
 
         private Offset<double> attitudePitch = new Offset<double>(0x2F70);
         private Offset<double> attitudeBank = new Offset<double>(0x2F78);
-        // Turn and slip indicator (Servo board turn needle and slip ball, on the ELEC LOAD and FUEL LOAD servo ports D28 and D29).
-        private Offset<short> turnRate = new Offset<short>(0x037C);     // turn needle: 0 = no turn, -512 / +512 = 2-minute (standard-rate, 3 degrees per second) turn left / right
-        private Offset<float> slipBall = new Offset<float>(0x0380);     // slip ball: -1.0 full left to +1.0 full right
+        // Turn and slip indicator (Servo board turn needle and slip ball, on the J44 TURN and J45 SLIP servo ports, D28 and D29).
+        private Offset<float> turnRate = new Offset<float>(0x0384);     // turn needle: degrees per second (32-bit float), 3 = standard rate, -3 to +3 is the 2-minute left/right range; 0x03A0 is the FSUIPC monitored value, not the turn rate
+        // Slip ball. The aircraft's own turn coordinator ball (offset 0x0380) does not move for the Jet Ranger, so the ball is driven from the side-slip angle
+        // (INCIDENCE BETA, offset 0x2ED8, radians): SLIP_FULL_SCALE_DEG degrees of side slip is full deflection. The value is smoothed, and held at zero below
+        // SLIP_MIN_AIRSPEED_KNOTS because the angle is meaningless in a hover. The sign (positive = ball to the right) has not been checked against the simulator.
+        private Offset<double> sideSlip = new Offset<double>(0x2ED8);
+        private const double SLIP_FULL_SCALE_DEG = 10.0;
+        private const double SLIP_MIN_AIRSPEED_KNOTS = 15.0;
+        private const double SLIP_SMOOTHING = 0.25;            // fraction of the way to the new value taken on each update
+        private double slipSmoothedPercent = 0.0;
 
         private readonly Offset<long> _annunciators = new Offset<long>(0x2F28);
 
@@ -656,6 +663,13 @@ namespace FSUIPCTest
                 // Attitude Bank
                 double attitudeBankValue = (double)this.attitudeBank.Value;
                 sFrontPanel.ATTITUDE_INDICATOR_BANK_DEGREES = attitudeBankValue;
+                // Turn and slip indicator: the turn needle in degrees per second (offset 0x0384, a float, 3 = standard rate) and the
+                // slip ball in percent of full deflection (from the side-slip angle, offset 0x2ED8). The same numbers go to the Servo board in its packet.
+                double turnRateValue = turnRate.Value;
+                double sideSlipDegrees = sideSlip.Value * 180.0 / Math.PI;
+                double slipTargetPercent = airspeedKnots < SLIP_MIN_AIRSPEED_KNOTS ? 0.0 : Math.Max(-100.0, Math.Min(100.0, sideSlipDegrees / SLIP_FULL_SCALE_DEG * 100.0));
+                slipSmoothedPercent += (slipTargetPercent - slipSmoothedPercent) * SLIP_SMOOTHING;
+                double slipPercentValue = slipSmoothedPercent;
 
                 // Main Bus Voltage - Drives all Instruments
                 double mainBusVoltageValue = (double)this.mainBusVoltage.Value;
@@ -809,6 +823,8 @@ namespace FSUIPCTest
                                    "Radio Altimeter: " + radioAltimeterValue.ToString("F2") + " Feet" + Environment.NewLine +
                                    "Attitude Pitch: " + attitudePitchValue.ToString("F2") + " Degrees" + Environment.NewLine +
                                    "Attitude Bank: " + attitudeBankValue.ToString("F2") + " Degrees" + Environment.NewLine +
+                                   "Turn Rate: " + turnRateValue.ToString("F1") + " Degrees/Second" + Environment.NewLine +
+                                   "Slip Ball: " + slipPercentValue.ToString("F0") + " %   (side slip " + sideSlipDegrees.ToString("F1") + " Degrees)" + Environment.NewLine +
                                    "Main Bus Voltage: " + mainBusVoltageValue.ToString("F1") + " V" + Environment.NewLine +
                                    "Avionics Bus Voltage: " + avionicsBusVoltageValue.ToString("F1") + " V" + Environment.NewLine +
                                    "Comm 1: " + com1Helper.ToString() + Environment.NewLine +
@@ -1124,13 +1140,13 @@ namespace FSUIPCTest
                         // BANK_DEG_TABLE convert to servo positions) plus the lamp codes.
                         // Pitch is negated exactly as PITCH_Process() did (FSUIPC pitch is
                         // positive nose-down; the servo table is positive nose-up).
-                        // TURN is the turn needle in degrees per second (offset 0x037C: 512 = standard rate, 3 degrees per second) and SLIP the
-                        // slip ball in percent of full deflection (offset 0x0380: -1.0 to +1.0), for the turn needle and slip ball servos.
+                        // TURN is the turn needle in degrees per second (offset 0x0384, a float: 3 = standard rate) and SLIP the
+                        // slip ball in percent of full deflection (from the side-slip angle, offset 0x2ED8), for the turn needle and slip ball servos.
                         string servoPayload = "D,BPWR:" + (mainBusVoltageValue >= 20 ? "1" : "0")   // backlight power
                             + ",PITCH:" + f1(-sFrontPanel.ATTITUDE_INDICATOR_PITCH_DEGREES)
                             + ",BANK:" + f1(sFrontPanel.ATTITUDE_INDICATOR_BANK_DEGREES)
-                            + ",TURN:" + f1(turnRate.Value * 3.0 / 512.0)
-                            + ",SLIP:" + f0(Math.Max(-100.0, Math.Min(100.0, slipBall.Value * 100.0)))
+                            + ",TURN:" + f1(turnRateValue)
+                            + ",SLIP:" + f0(slipPercentValue)
                             + lampPayload;
                         Byte[] servoSendData = Encoding.ASCII.GetBytes(servoPayload);
                         targets.Send(frontPanelClient, servoSendData);
