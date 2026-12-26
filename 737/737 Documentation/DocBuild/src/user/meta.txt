@@ -1,0 +1,3 @@
+title = Pete's 737 User Guide
+subtitle = Starting, flying and shutting down the Boeing 737-800 cockpit, and what to do when something goes wrong
+version = Written 26 December 2026

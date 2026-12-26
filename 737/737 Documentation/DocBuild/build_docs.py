@@ -653,8 +653,9 @@ def main():
                 meta[k.strip()] = v.strip()
     ctx = connect()
     b = Builder(ctx, meta["title"], meta["subtitle"], meta["version"])
-    b.cover()
-    b.toc()
+    if meta.get("frontmatter") != "none":   # one or two page sheets have no cover or contents
+        b.cover()
+        b.toc()
     files = sorted(glob.glob(os.path.join(src_dir, "*.md")))
     for f in files:
         blocks = parse_markdown(open(f, encoding="utf-8").read())
