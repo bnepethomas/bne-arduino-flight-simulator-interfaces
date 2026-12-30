@@ -42,16 +42,16 @@ Follow these steps to bring the whole simulator up and to shut it down again. Th
 
 1. Plug in both power leads.
 2. Check that all the fans on the platform motors are running.
-3. Check that the front and chin screens have powered up, with the front screen showing a blue background.
+3. Check that the chin screen has powered up.
 4. Turn on the power supply with the upper switch at the back of the pilot's side.
-5. Turn on the side projectors with the lower switch on the pilot's side.
+5. Wait about 30 seconds after step 4, then turn on the side projectors with the lower switch on the pilot's side. This step also powers on the front screen, using the infrared remote code.
 6. Power on the PC by pressing the button at the lower rear.
 7. Check that the PC boot screen appears on the pilot's side wall.
 8. Enter the PIN to log on to the PC.
 9. Wait until the centre pedestal has finished its start-up sequence.
 10. Launch the batch file and select the simulator platform that is being flown.
 11. Check that the platform's toggle switch and safety switch are in the locked position.
-12. Start the CKAS program.
+12. Launch CKAS SimCor and then CKAS SimCorDX.
 13. Start the simulator.
 
 ## Shut-down

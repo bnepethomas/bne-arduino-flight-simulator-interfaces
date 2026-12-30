@@ -38,6 +38,20 @@
 | Upload goes to the wrong board | COM port moved | Re-check Device Manager; see COM ports and flashing |
 | Data reaches the boards only in bursts, with gaps of several seconds | The PC's Ethernet link to the board switch is dropping in and out | In Windows, check the network adapter stays connected; check the 5 V supply of the network switch stays above 4.75 V (it once dipped below and the switch dropped its ports), then the cable and switch port |
 
+## CKAS motion platform
+
+| Symptom | Likely cause | What to check |
+|---|---|---|
+| Platform will not rise, or drops to the low park position | Safety interlocks not armed | Platform powered; external 12 V PSU powered and on; both doors closed; in-cabin safety push button released (twist to release) |
+| Platform returns to the rest position while running | A safety event: safety button pressed or a door sensor open | Release the button and close both doors; the door sensor status is shown at the top rear of the cabin |
+| SimCor exits when MSFS 2024 starts | `simConnectShim.dll` is still in place | Rename it to `not_used_simConnectShim.dll` |
+| SimCor DX warns that the platform is not responding | SimCor input left on **Jog** after testing | Set the SimCor input back to **Model** and check the lower status panels |
+| SimCor cannot reach the platform | Wrong COM port | The platform should be on COM19 |
+| One motor moves to the wrong position | Position-sensing belt has slipped (the indexing marks no longer line up) | Cycle the platform power. If that does not fix it, hold the belt against the pot and adjust the belt and potentiometer until the marks line up |
+| A motor controller LED turns from green to red, or flashes red, when the motors try to move | Some form of over-current protection (suspected) | Check that motor's position sensing belt and alignment |
+
+Start SimCor first, then SimCor DX. In the jog function the vertical axis appears inverted: dragging Z down raises the platform.
+
 ## Known issues in the code
 
 **Servo firmware (`JET_RANGER_SERVO_CONTROLLER.ino`)**
