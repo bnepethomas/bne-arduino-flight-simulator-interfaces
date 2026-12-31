@@ -30,7 +30,7 @@ If no new data has arrived for 3 seconds (paused or loading) the bridge stops se
 
 | Board | Packet |
 |---|---|
-| Servo .102 | `BPWR` (1 while the main bus is 20 V or more), `PITCH` (degrees, one decimal, negated: the simulator reports nose-down positive), `BANK`, `TURN` (`TURN INDICATOR RATE`, degrees per second), `SLIP` (`TURN COORDINATOR BALL`, as a percent of full deflection), and the 15 lamp codes (all `0` while the main bus is below 20 V) |
+| Servo .102 | `BPWR` (1 while the main bus is 20 V or more), `PITCH` (degrees, one decimal, negated: the simulator reports nose-down positive), `BANK`, `TURN` (`TURN INDICATOR RATE`, degrees per second), `SLIP` (`TURN COORDINATOR BALL`, as a percent of full deflection), the 15 lamp codes and `TOT` (all `0` while the main bus is below 20 V) |
 | Stepper .105 | `BPWR`, `IAS` (knots, one decimal), `VSI`, `AGL` (feet, 0 below 20 V), `FUEL` (US gal), `TQ`, `ITT` (degrees C), `N1` |
 | Dual Stepper .106 | `PWR` (1, or 0 while the main bus is below 24 V), `BPWR`, `ALT`, `RPMR`, `RPME`, `ZULU`, `OILT`, `OILP`, `XMSNT`, `XMSNP`, `FUELLOAD` (fuel pressure, psi), `ELECTRICALLOAD` (percent, below), `TEMP` |
 | ADF and Upper .107 | `BPWR` only (`Payloads.Adf()`, `D,BPWR:1/0`, sent to `adfClient` with the other boards' packets); it also feeds the 30 second no-data timeout. The old Upper client (`upperClient`, .103) was removed on 15 November 2026 |
@@ -94,7 +94,7 @@ The CowaSim Jet Ranger (aircraft title `206B3 ...`, for example `206B3 C-GTOK`) 
 
 ## Warning lamps
 
-Five lamps are driven; the other ten are aircraft specific (DodoSim supplies them through an FSUIPC offset, which MSFS aircraft do not have) and stay off. Add rules to `Payloads.LampState()` once an aircraft's variables are known.
+Five lamps are driven, plus the TOT LED on one aircraft; the other ten are aircraft specific (DodoSim supplies them through an FSUIPC offset, which MSFS aircraft do not have) and stay off. Add rules to `Payloads.LampState()` once an aircraft's variables are known.
 
 | Lamp | Rule |
 |---|---|
@@ -103,6 +103,9 @@ Five lamps are driven; the other ten are aircraft specific (DodoSim supplies the
 | `LOWF` low fuel | 17 US gal or less |
 | `TOPW` transmission oil pressure | Below 40 psi (30 psi for the FlyInside), only when a pressure is available (the FlyInside and CowaSim estimates, or an aircraft whose SimVar reads above 0) |
 | `GENF` generator fail | Engine speed below 10 percent |
+| `TOT` TOT warning LED | CowaSim only: the TOT indicator circuit (`CIRCUIT ON:36`) is powered and either the exhaust gas temperature is above 1200 C (1000 C on the dial) or the cockpit's TOT test button (`L:buttonTOTTest`) is pressed |
+
+MSFS has no standard simulation variable for a TOT warning light. The CowaSim rule is copied from that aircraft's cockpit model (build 15) and has not yet been run against the simulator. The FlyInside B206 has no TOT light, so the LED stays off with it.
 
 ## Known gaps
 

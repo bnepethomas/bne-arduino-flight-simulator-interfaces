@@ -1,18 +1,18 @@
 # Servo controller (172.16.1.102)
 
-`JET_RANGER_SERVO_CONTROLLER` runs on an Arduino Mega 2560 with a W5500 Ethernet module, on the Jet Ranger Front Panel Servo PCB. It drives four servos (the attitude indicator's pitch and bank, and the turn and slip indicator's turn needle and slip ball), switches the 15 caution and warning lamps and reads three front-panel switches. The other gauges that were once servo-driven (airspeed, vertical speed, torque, temperatures, pressures, fuel and RPM) now run on the two stepper boards.
+`JET_RANGER_SERVO_CONTROLLER` runs on an Arduino Mega 2560 with a W5500 Ethernet module, on the Jet Ranger Front Panel Servo PCB. It drives four servos (the attitude indicator's pitch and bank, and the turn and slip indicator's turn needle and slip ball), switches the 15 caution and warning lamps and the TOT warning LED, and reads three front-panel switches. The other gauges that were once servo-driven (airspeed, vertical speed, torque, temperatures, pressures, fuel and RPM) now run on the two stepper boards.
 
 ![Servo controller blocks](diagrams/servo_blocks.svg)
 
 ## Physical connections
 
-The Servo controller drives the attitude indicator and turn and slip indicator servos, the annunciator lamps and the panel backlights, and reads three front panel switches. Four of the board's servo headers are used: J42 PITCH (D26), J43 ROLL (D27), J44 TURN (D28) and J45 SLIP (D29). J44 and J45 were ELEC LOAD and FUEL LOAD until PCB revision 1.5.
+The Servo controller drives the attitude indicator and turn and slip indicator servos, the annunciator lamps, the TOT LED and the panel backlights, and reads three front panel switches. Four of the board's servo headers are used: J42 PITCH (D26), J43 ROLL (D27), J44 TURN (D28) and J45 SLIP (D29). J44 and J45 were ELEC LOAD and FUEL LOAD until PCB revision 1.5.
 
 ![Servo controller connections](diagrams/servo_connectivity.svg)
 
 ## Program flow
 
-1. **Setup:** set the status LED pins; light all 15 lamps as a lamp test; reset the W5500, start Ethernet and open the sockets (red LED flashes for 3 seconds); sweep pitch and then bank from minimum to maximum and back (about 2 seconds each) and park both at their calibrated zero; centre the turn needle and slip ball (they are not swept); switch all lamps off; send the starting state of the three switches to the HID board; log "Setup Complete" and arm the 30 second watchdog.
+1. **Setup:** set the status LED pins; light all 15 lamps and the TOT LED as a lamp test; reset the W5500, start Ethernet and open the sockets (red LED flashes for 3 seconds); sweep pitch and then bank from minimum to maximum and back (about 2 seconds each) and park both at their calibrated zero; centre the turn needle and slip ball (they are not swept); switch all lamps off; send the starting state of the three switches to the HID board; log "Setup Complete" and arm the 30 second watchdog.
 2. **Main loop:**
    - toggle the status LEDs every 200 ms and send the `SERVO` heartbeat every 10 seconds;
    - every 5 ms check UDP 13136 and store each value as a new **target** (servo targets, lamp states);
@@ -81,6 +81,16 @@ Do not drive a servo hard against its mechanical stop: a stalled servo draws hig
 | `LOWF` | Low fuel | A14 |
 | `SCF` | SC fail (standby compass) | A15 |
 
+## TOT warning LED
+
+PCB revision 1.6 replaced the unused FUEL LEVEL servo header J28 with a warning LED for the turbine outlet temperature (TOT) gauge. Mega pin D46 drives it through R21 (220 ohm) to J28 `TOT_LED` (a 2-pin Molex KK-254): pin 1 is positive, pin 2 is ground. With a bare red or amber LED the current is about 13 mA.
+
+| Token | Lamp | Pin |
+|---|---|---|
+| `TOT` | TOT warning LED | D46 |
+
+It behaves like the warning lamps at start-up and on the no-data timeout (firmware build 12): lit for the lamp test and the start-up hold, then as the bridge last sent it. Only the bridge's `TOT` value changes it; the TOT CLEAR switch does not. The FSUIPC bridge sends it from the DodoSim annunciator bit 20. The MSFS bridge can light it only for the CowaSim Jet Ranger. The DCS and X-Plane bridges do not send it, so it stays off with them. The LED is switched on and off only: the Servo library uses the timer that would dim pin D46.
+
 A lamp pin is HIGH when lit (through a driver for lamps above 20 mA). The power-up lamp test lights every lamp, so it cannot show a mis-wired pin: send one lamp at a time (for example `D,RLOW:1`) to check each one.
 
 ## Debounced switch inputs
@@ -104,7 +114,7 @@ Every accepted change is logged to the debug stream (for example `Jet Ranger Ser
 
 Pin 5 (the PCB's `BACKLIGHT_PWM`) drives the panel backlights through the board's IRF540N MOSFET. The level follows `BPWR`, the last `C,B:0-15` brightness command and the 30 second no-data watchdog (see the network chapter): with no command the default PWM 65 is used, and once one has been received the last commanded level returns whenever power returns. After 30 seconds with no packet, including after power-up with no PC feed, the backlight goes off with the lamps and returns with the next packet. `setup()` sets pin 5 as an output and applies the default level; each change is logged (`Brightness 15 -> PWM 255`, `Backlight power off`, `Backlight restored - UDP data resumed`). Compiled at 24,468 bytes of flash (9%) and 30% RAM; flashed to the Servo board on COM16.
 
-**Start-up hold.** From reset the backlight (at 100 percent) and all 15 warning lamps stay **on** (`lampWrite()` writes HIGH to every lamp pin) until the 13 Stepper controller announces on UDP port 13138 that start-up is complete, or 180 seconds after reset (see the network chapter). Then the commanded level becomes 70 percent, the backlight goes off until `BPWR:1`, and `refreshAfterStartupHold()` puts every lamp back to the state the bridge last sent for it.
+**Start-up hold.** From reset the backlight (at 100 percent) and all 15 warning lamps and the TOT LED stay **on** (`lampWrite()` writes HIGH to every lamp pin) until the 13 Stepper controller announces on UDP port 13138 that start-up is complete, or 180 seconds after reset (see the network chapter). Then the commanded level becomes 70 percent, the backlight goes off until `BPWR:1`, and `refreshAfterStartupHold()` puts every lamp back to the state the bridge last sent for it.
 
 ## Pin usage
 
@@ -117,11 +127,13 @@ Pin 5 (the PCB's `BACKLIGHT_PWM`) drives the panel backlights through the board'
 | 5 | Backlight PWM (`BACK_LIGHTS`, to the MOSFET gate through 330 ohm) |
 | 43, 47, 48 | TOT clear, warning mute and fuel valve switches |
 | 53 | W5500 reset |
+| 46 | TOT warning LED (J28 `TOT_LED`, through R21) |
 | A1 to A15 | Warning lamps |
 | 50 to 52 | SPI to the Ethernet module |
 
 ## Known issues
 
+- The TOT LED (PCB 1.6 and firmware build 12) has not been tried on the hardware yet. Build 12 compiles and is not yet flashed. The board's silkscreen still reads V 1.5, although the schematic is revision 1.6.
 - `powerAvailable` is set from `NAVCOM1` but nothing uses it, so the attitude indicator and lamps stay live when the simulator's power is off (the bridge itself sends all lamps off and `BPWR:0` below 20 V).
 - Several lamps log "Transmission Temperature changed" to the debug stream whichever lamp changed.
 - The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) was measured on the bench on 25 December 2026 and is in build 11, which is flashed. Build 7, the first build of the turn and slip code, did not compile; build 8 was the first that did.

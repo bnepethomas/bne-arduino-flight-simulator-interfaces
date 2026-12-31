@@ -80,12 +80,13 @@ def servo_connectivity():
         dict(title="Turn and slip indicator", lines=["turn needle servo (D28),", "slip ball servo (D29)"], conns=[("J44 TURN  3-pin", SIG), ("J45 SLIP  3-pin", SIG)]),
         dict(title="Annunciator lamp panels", lines=["15 warning lamps on A1 to A15", "(the split between the two panels is not recorded)"],
              conns=[("J4 LHS ANNUC  IDC 16", SIG), ("J5 RHS ANNUC  IDC 16", SIG)]),
+        dict(title="TOT warning LED", lines=["D46 through R21 (220 ohm), pin 1 positive"], conns=[("J28 TOT_LED  2-pin", SIG)]),
         dict(title="Front panel switches", lines=["TOT clear (D43), fuel valve (D48),", "warning mute (D47): to ground when on"],
              conns=[("SW1 TOT CLEAR", SIG), ("SW2 FUEL VALVE", SIG), ("SW3 WARNING MUTE", SIG)]),
         dict(title="Panel backlights", lines=["D5 PWM through the IRF540N"], conns=[("J6-J10, J15-J19  BK LIGHT x10", BACK)], theme="amber"),
-        dict(title="Spare servo headers", lines=["J20 to J33: fitted, not used"], conns=[("not connected", "#C9C9C4")], theme="gray"),
+        dict(title="Spare servo headers", lines=["J20 to J27, J30 to J33: not used"], conns=[("not connected", "#C9C9C4")], theme="gray"),
     ]
-    return _connectivity("Servo", "172.16.1.102", ("Front Panel Servo", "PCB 1.5"), infra, panels, LEG)
+    return _connectivity("Servo", "172.16.1.102", ("Front Panel Servo", "PCB 1.6"), infra, panels, LEG)
 
 
 @diagram

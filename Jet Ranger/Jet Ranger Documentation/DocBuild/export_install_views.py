@@ -14,7 +14,7 @@ is done here with System.Drawing through PowerShell).
 """
 import math, os, re, subprocess, sys, shutil, tempfile, time, uuid
 
-K = r"C:\Program Files\KiCad\9.0\bin\kicad-cli.exe"
+K = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PCBS = r"C:\Users\admin\bne-arduino-flight-simulator-interfaces\Jet Ranger\PCBs"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -380,7 +380,7 @@ def to_jpg(png, jpg):
 
 BOARD_INFO = {
     "radio_auto_pilot": ("Jet Ranger Radio Auto Pilot", "revision 1.4 (31 October 2026, with the Huey Warning Panel connectors J20 to J23)", "Radio controller (172.16.1.101)"),
-    "front_panel_servo": ("Jet Ranger Front Panel Servo", "revision 1.4", "Servo controller (172.16.1.102)"),
+    "front_panel_servo": ("Jet Ranger Front Panel Servo", "revision 1.6", "Servo controller (172.16.1.102)"),
     "stepper_13": ("Jet Ranger 13 Stepper", "revision 1.6", "Stepper controller (172.16.1.105)"),
     "oled_dual_stepper": ("Jet Ranger OLED Dual Stepper", "revision 1.5", "Dual Stepper controller (172.16.1.106)"),
     "upper_adf_controller": ("Jet Ranger Upper ADF Controller", "revision 1.0", "ADF and Upper controller (172.16.1.107)"),
@@ -397,7 +397,8 @@ NOTES = {
     "front_panel_servo": {"J2": "5 V supply input (DC jack)", "J3": "12 to 20 V supply input (DC jack)", "J4": "Left hand annunciator panel",
                           "J5": "Right hand annunciator panel", "SW1": "TOT clear switch (D43), to ground when pressed",
                           "SW2": "Fuel valve switch (D48), to ground when on", "SW3": "Warning mute switch (D47), to ground when pressed",
-                          "J42": "Attitude indicator pitch servo", "J43": "Attitude indicator bank (roll) servo"},
+                          "J42": "Attitude indicator pitch servo", "J43": "Attitude indicator bank (roll) servo",
+                          "J28": "TOT warning LED (D46 through R21); pin 1 positive, pin 2 ground"},
     "stepper_13": {"J2": "5 V supply input (DC jack)", "J3": "12 to 20 V supply input (DC jack)"},
     "oled_dual_stepper": {"J2": "5 V supply input (DC jack)", "J3": "12 to 20 V supply input (DC jack)", "J9": "Altimeter zero sensor",
                           "J55": "Barometer OLED", "J17": "Altimeter OLED", "J18": "Clock OLED", "J20": "Temperature OLED"},

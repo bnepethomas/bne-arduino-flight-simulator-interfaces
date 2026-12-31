@@ -338,3 +338,7 @@ The data out box now shows `Turn Rate: x.x Degrees/Second` and `Slip Ball: n %` 
 ## Slip from the side-slip angle (25 December 2026, build 20)
 
 The simulator's own turn coordinator ball (offset `0x0380`, which builds 17 to 19 used) does not move for the Jet Ranger, so `SLIP` is now made from the **side-slip angle**, `INCIDENCE BETA` at offset `0x2ED8` (radians, a double): **10 degrees of side slip is full deflection** (`SLIP_FULL_SCALE_DEG`), clamped to -100 to +100 percent. The value is smoothed (a quarter of the way to the new value on each update, `SLIP_SMOOTHING`) and is held at zero below **15 knots** of airspeed (`SLIP_MIN_AIRSPEED_KNOTS`), because the angle is meaningless in a hover. The data out box shows `Slip Ball: n %   (side slip x.x Degrees)`. The sign (positive = ball to the right) has not been checked in a simulator; if the ball moves the wrong way, negate `sideSlipDegrees` in `Form1.cs`.
+
+## TOT warning LED (31 December 2026)
+
+The Servo board now has a TOT warning LED (PCB 1.6, firmware build 12). No change to this bridge was needed: annunciator bit 20 of offset `0x2F28` (`TURBINE_OVER_TEMP_LIGHT`) already goes to the board as `TOT:1` / `TOT:0` in every Servo packet. Not yet tried with the LED fitted.

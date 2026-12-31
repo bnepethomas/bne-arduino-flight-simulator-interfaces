@@ -83,6 +83,7 @@ Every 500 ms `SendGpsPacket()` sends `D,LAT:..,LON:..,ALT:..,IAS:..,HDG:..,UTC:y
 
 ## Notes and quirks
 
+- **TOT warning LED:** annunciator bit 20 of offset `0x2F28` (`TURBINE_OVER_TEMP_LIGHT`) is sent to the Servo board as `TOT:1` or `TOT:0` with the lamp codes. The bridge needed no change for the LED added in Servo PCB 1.6.
 - Several unused annunciator bits (`SPARE_*`, `SIMCONNECT_FAIL`, `LOW_INLET_PRESSURE`) all share the short code `SCF`, so the last one in the packet wins for that lamp.
 - `TURB_ENG_ITT_1` is assigned twice per tick (percent, then temperature), so the temperature wins.
 - Run only one bridge at a time; the MSFS bridge also listens on UDP 27001.

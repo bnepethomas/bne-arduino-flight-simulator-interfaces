@@ -24,7 +24,7 @@ Revision 1.4 (31 October 2026, with the Huey Warning Panel connectors J20 to J23
 
 ## Jet Ranger Front Panel Servo
 
-Revision 1.5, for the Servo controller (172.16.1.102). Connectors with the name left off in the picture (a row of gauge sockets, for example) are listed in the table.
+Revision 1.6, for the Servo controller (172.16.1.102). Connectors with the name left off in the picture (a row of gauge sockets, for example) are listed in the table.
 
 ![Jet Ranger Front Panel Servo, top side with the external connectors labelled](pcb/front_panel_servo_install.jpg)
 
@@ -52,7 +52,7 @@ Revision 1.5, for the Servo controller (172.16.1.102). Connectors with the name 
 | J25 | ROTOR SPEED | Pin header | 3 |  |
 | J26 | VVI | Pin header | 3 |  |
 | J27 | ENG OIL TEMP | Pin header | 3 |  |
-| J28 | FUEL LEVEL | Pin header | 3 |  |
+| J28 | TOT LED | Molex KK-254 | 2 | TOT warning LED (D46 through R21); pin 1 positive, pin 2 ground |
 | J30 | GAS PRODUCER | Pin header | 3 |  |
 | J31 | ENG OIL PRES | Pin header | 3 |  |
 | J32 | XMSN OIL TEMP | Pin header | 3 |  |

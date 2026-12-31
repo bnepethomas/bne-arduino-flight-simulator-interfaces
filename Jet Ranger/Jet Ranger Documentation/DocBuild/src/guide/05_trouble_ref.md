@@ -121,6 +121,9 @@ Every gauge token also has a `RAW` twin (for example `PITCHRAW`, `TURNRAW`, `IAS
 | `GENF` | Generator fail | A13 |
 | `LOWF` | Low fuel | A14 |
 | `SCF` | SC fail (standby compass) | A15 |
+| `TOT` | TOT warning LED (J28) | D46 |
+
+The TOT LED is lit by the FSUIPC bridge (DodoSim) and by the MSFS bridge with the CowaSim Jet Ranger. It stays off with the FlyInside B206, DCS and X-Plane.
 
 ## Aircraft information to the GPS interface (UDP 27002)
 

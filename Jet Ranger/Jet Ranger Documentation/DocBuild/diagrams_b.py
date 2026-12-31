@@ -38,7 +38,7 @@ def servo_blocks():
     s.arrow([(266, 100), (300, 230)], None, color=BLUE)
     s.card(16, 170, 250, 120, "Servo power (separate)", ["5 - 6 V supply for the servos,", "ground tied to the Mega.", "Never power servos from the", "Mega 5 V pin."], "amber", title_size=14.5, line_size=12.5)
     s.arrow([(266, 230), (300, 250)], None, dash="4 3", color=AMBER)
-    s.card(614, 40, 250, 130, "15 warning lamps", ["pins A1 - A15, two ULN2803A", "drivers; all on at power-up", "(lamp test), then off or", "following the packet"], "white", title_size=14.5, line_size=12.5)
+    s.card(614, 40, 250, 130, "15 warning lamps + TOT LED", ["pins A1 - A15 (ULN2803A),", "TOT LED on D46 (J28); all on", "at power-up (lamp test), then", "off or following the packet"], "white", title_size=14.5, line_size=12.5)
     s.arrow([(580, 250), (614, 120)], "lamps", color=BLUE, label_dx=18, label_dy=0)
     s.card(614, 200, 250, 126, "3 front-panel switches", ["D43 TOT CLEAR", "D47 WARNING MUTE", "D48 FUEL VALVE", "to GND, 30 ms debounce"], "white", title_size=14.5, line_size=12)
     s.arrow([(614, 255), (580, 290)], None, color=BLUE)
@@ -49,14 +49,14 @@ def servo_blocks():
     s.card(16, 380, 250, 134, "Safety nets", ["no packet for 30 s: servos to", "calibrated zero, lamps off", "C,RESET:1: reboot via the", "AVR watchdog (2 s)"], "white", title_size=14.5, line_size=12.5)
     s.text(16, 560, "Joystick 1 buttons 8, 9 and 10 in Windows (the firmware counts from 0). FSUIPC needs them bound to DS206 events.", size=12.5, fill=INK2)
     s.text(16, 582, "Calibration: PITCH_DEG_TABLE  -30 deg 179, 0 deg 113, +30 deg 70;  BANK_DEG_TABLE  -90 deg 5, 0 deg 93, +90 deg 179 (servo positions).", size=12.5, fill=INK2)
-    s.text(16, 604, "TURN_DEG_TABLE  -6 deg/s 30, 0 90, +6 deg/s 150;  SLIP_PCT_TABLE  -100 % 30, 0 90, +100 % 150 (first guess, not yet calibrated).", size=12.5, fill=INK2)
+    s.text(16, 604, "TURN_DEG_TABLE  -6 deg/s 51, 0 88, +6 deg/s 127;  SLIP_PCT_TABLE  -100 % 167, 0 90, +100 % 16 (measured 25 December 2026).", size=12.5, fill=INK2)
     return s
 
 
 @diagram
 def lamp_map():
-    s = Svg(880, 566)
-    s.text(16, 26, "The 15 warning lamps on the Servo board", size=15, weight=700)
+    s = Svg(880, 654)
+    s.text(16, 26, "The 15 warning lamps and the TOT LED on the Servo board", size=15, weight=700)
     s.text(16, 46, "Green: the bridge drives it from the simulator. Grey: needs aircraft-specific variables, so it stays off.", size=12.5, fill=INK2)
     lamps = [
         ("A1", "ENGINE OUT", "EOUT", "engine speed < 60 %", True),
@@ -69,11 +69,12 @@ def lamp_map():
         ("A8", "TAIL ROTOR CHIP", "TRC", "", False),
         ("A9", "XMSN CHIP", "TC", "", False),
         ("A10", "BAGGAGE DOOR", "BD", "", False),
-        ("A11", "AFT FUEL FILTER", "FFLTR", "", False),
-        ("A12", "FUEL PUMP", "FPMP", "", False),
+        ("A11", "FUEL PUMP", "FPMP", "", False),
+        ("A12", "AFT FUEL FILTER", "FFLTR", "", False),
         ("A13", "GENERATOR FAIL", "GENF", "engine speed < 10 %", True),
         ("A14", "LOW FUEL", "LOWF", "fuel <= 17 gal", True),
         ("A15", "SC FAIL", "SCF", "", False),
+        ("D46", "TOT WARNING LED", "TOT", "DodoSim; CowaSim in MSFS", True),
     ]
     cw, ch, gx, gy = 276, 78, 10, 10
     for i, (pin, name, code, rule, on) in enumerate(lamps):
@@ -82,8 +83,8 @@ def lamp_map():
         y = 70 + row * (ch + gy)
         theme = "green" if on else "gray"
         s.card(x, y, cw, ch, name, [f"pin {pin}   token {code}", rule if on else "always off"], theme, title_size=13.5, line_size=12.5)
-    s.text(16, 534, "All lamps go out when the main bus is below 20 V. Sent as <token>:1 / <token>:0 in every Servo packet.", size=12.5, fill=INK2)
-    s.text(16, 554, "The lamp test at power-up lights all 15; a no-data timeout turns them all off.", size=12.5, fill=INK2)
+    s.text(16, 622, "All lamps go out when the main bus is below 20 V. Sent as <token>:1 / <token>:0 in every Servo packet.", size=12.5, fill=INK2)
+    s.text(16, 642, "The lamp test at power-up lights all of them; a no-data timeout turns them all off.", size=12.5, fill=INK2)
     return s
 
 

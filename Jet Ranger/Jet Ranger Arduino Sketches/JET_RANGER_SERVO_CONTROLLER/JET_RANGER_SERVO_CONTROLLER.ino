@@ -157,7 +157,7 @@ char outpacketBuffer[1000];  //buffer to store the outgoing data
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 #define FIRMWARE_NAME "Servo Controller"
 #define FIRMWARE_VERSION "1.0"
-#define FIRMWARE_BUILD 11
+#define FIRMWARE_BUILD 12
 
 String firmwareText() {
   return String(F(FIRMWARE_NAME " firmware ")) + F(FIRMWARE_VERSION) + F(" build ") + String(FIRMWARE_BUILD) + F(" compiled ") + F(__DATE__ " " __TIME__);
@@ -208,6 +208,7 @@ String AFT_Fuel_Filter = "0";  //FFLTR
 String Gen_Fail = "0";         //GENF
 String Low_Fuel = "0";         //LOWF
 String SC_Fail = "0";          //SCF
+String TOT_Warning = "0";      //TOT
 
 #define D_Rotor_RPM_Low A2
 #define D_Engine_Out A1
@@ -224,6 +225,7 @@ String SC_Fail = "0";          //SCF
 #define D_Gen_Fail A13
 #define D_Low_Fuel A14
 #define D_SC_Fail A15
+#define D_TOT_LED 46  // PCB: D46 = PWM_TOT_LED, through R21 (220R) to J28 TOT_LED (switched on/off only: Servo.h uses the D46 timer)
 #define SPARE1 XX
 #define SPARE2 XX
 #define SPARE3 XX
@@ -244,6 +246,7 @@ void InitialiseWarningLights() {
   pinMode(D_Gen_Fail, OUTPUT);
   pinMode(D_Low_Fuel, OUTPUT);
   pinMode(D_SC_Fail, OUTPUT);
+  pinMode(D_TOT_LED, OUTPUT);
 
   allOn();
 }
@@ -269,6 +272,7 @@ void setWarningLightAll(bool State) {
   lampWrite(D_Gen_Fail, State);
   lampWrite(D_Low_Fuel, State);
   lampWrite(D_SC_Fail, State);
+  lampWrite(D_TOT_LED, State);
 }
 
 
@@ -593,6 +597,7 @@ void ResetGaugesToZero() {
   Gen_Fail = "0";
   Low_Fuel = "0";
   SC_Fail = "0";
+  TOT_Warning = "0";
 }
 
 // After the hold: each warning lamp goes back to the state the bridge last sent for it (all off if nothing has been sent, or the no-data timeout has cleared them).
@@ -612,6 +617,7 @@ void refreshAfterStartupHold() {
   lampWrite(D_Gen_Fail, Gen_Fail == "1");
   lampWrite(D_Low_Fuel, Low_Fuel == "1");
   lampWrite(D_SC_Fail, SC_Fail == "1");
+  lampWrite(D_TOT_LED, TOT_Warning == "1");
 }
 
 int ServoIdleTime = 1000;
@@ -980,6 +986,12 @@ void HandleOutputValuePair(String str) {
           lampWrite(D_SC_Fail, false);
         }
       };
+    } else if (ParameterName == "TOT") {
+      // The TOT warning light. Only the bridge sets it; the TOT CLEAR switch does not.
+      if (TOT_Warning != ParameterValue) {
+        TOT_Warning = ParameterValue;
+        lampWrite(D_TOT_LED, TOT_Warning == "1");
+      };
     } else if (ParameterName == "NAVCOM1") {
       SendDebug("Received NAVCOM1: " + ParameterValue);
       if (navCom1Status != ParameterValue) {
@@ -1310,6 +1322,7 @@ void setup() {
     digitalWrite(D_Battery_Hot, true);
     digitalWrite(D_Trans_Oil_Temp, true);
     digitalWrite(D_Trans_Oil_Pressure, true);
+    digitalWrite(D_TOT_LED, true);
 
 
     // Zero Servos
@@ -1349,7 +1362,7 @@ void setup() {
     // Let the servos finish travelling back before setup ends.
     delay(500);
 
-    // Every warning lamp off - setWarningLightAll(false) covers all 15 pins
+    // Every warning lamp off - setWarningLightAll(false) covers all 16 pins
     // (the old hand-written list left D_Rotor_RPM_Low switched ON here).
     setWarningLightAll(false);
   }

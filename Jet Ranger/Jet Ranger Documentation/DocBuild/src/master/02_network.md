@@ -101,7 +101,7 @@ What stays on during the hold:
 | Controller | Stays on until the hold ends |
 |---|---|
 | Radio | Backlight (100 percent), the four OLED displays (COM, NAV, Auto Pilot, DME) and all panel LEDs (lit) |
-| Servo | Backlight (100 percent) and all 15 caution and warning lamps (lit) |
+| Servo | Backlight (100 percent) and all 15 caution and warning lamps and the TOT LED (lit) |
 | Stepper | Backlight (100 percent) only (it ends its own hold at the end of its start-up and sends the announcement) |
 | Dual Stepper | Backlight (100 percent) and the four OLEDs |
 | ADF and Upper | Backlight (100 percent), the OLED and the three landing gear lamps (lit) |

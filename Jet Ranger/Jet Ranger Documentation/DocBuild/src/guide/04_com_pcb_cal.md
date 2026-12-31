@@ -80,7 +80,7 @@ Use it to check that a board has the code you think it has: after flashing, the 
 | Controller | Sketch | Version and build now (all but the USB HID board flashed 7 and 8 November 2026) |
 |---|---|---|
 | Radio controller | `JET_RANGER_RADIO_CONTROLLER` | 1.0 build 15 |
-| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 11 (turn and slip calibrated; flashed 25 December 2026) |
+| Servo controller | `JET_RANGER_SERVO_CONTROLLER` | 1.0 build 12 (adds the TOT LED; compiled, not yet flashed. The board has build 11, flashed 25 December 2026) |
 | Stepper controller | `JET_RANGER_STEPPER_CONTROLLER` | 1.0 build 5 |
 | Dual Stepper controller | `JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER` | 1.0 build 7 |
 | ADF and Upper controller | `JET_RANGER_ADF_CONTROLLER` | 1.0 build 16 |

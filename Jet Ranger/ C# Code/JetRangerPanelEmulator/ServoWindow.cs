@@ -1,6 +1,6 @@
 namespace JetRangerPanelEmulator
 {
-    // The Servo controller (172.16.1.102): the attitude indicator's pitch and bank servos, the turn and slip indicator's needle and ball servos and the 15 caution and warning lamps.
+    // The Servo controller (172.16.1.102): the attitude indicator's pitch and bank servos, the turn and slip indicator's needle and ball servos the 15 caution and warning lamps and the TOT LED.
     public sealed class ServoWindow : BoardWindow
     {
         public override string BoardName => "servo";
@@ -12,6 +12,7 @@ namespace JetRangerPanelEmulator
         readonly Gauge turn = new(new DialSpec { Token = "TURN", Min = -6, Max = 6, Rest = 0 }) { FractionPerSecond = 0.6 };      // degrees per second, 3 = standard rate
         readonly Gauge slip = new(new DialSpec { Token = "SLIP", Min = -100, Max = 100, Rest = 0 }) { FractionPerSecond = 0.6 };  // percent of full deflection
         readonly Dictionary<string, bool> lamps = Specs.ServoLamps.ToDictionary(l => l.Token, _ => false);
+        bool totLed;   // J28 TOT_LED: not part of the annunciator, so it is drawn on its own
 
         public ServoWindow(string net) : base(net) { ClientSize = new Size(1120, 470); }
 
@@ -21,6 +22,7 @@ namespace JetRangerPanelEmulator
             else if (token == "BANK" && Packet.TryNumber(value, out double b)) { bank.Target = b; bank.HasValue = true; }
             else if (token == "TURN" && Packet.TryNumber(value, out double t)) { turn.Target = t; turn.HasValue = true; }
             else if (token == "SLIP" && Packet.TryNumber(value, out double sl)) { slip.Target = sl; slip.HasValue = true; }
+            else if (token == "TOT") totLed = value != "0";
             else if (lamps.ContainsKey(token)) lamps[token] = value != "0";
         }
 
@@ -36,6 +38,7 @@ namespace JetRangerPanelEmulator
         {
             pitch.HasValue = bank.HasValue = turn.HasValue = slip.HasValue = false;
             foreach (var k in lamps.Keys.ToList()) lamps[k] = false;
+            totLed = false;
         }
 
         protected override void Animate(double dt)
@@ -56,6 +59,7 @@ namespace JetRangerPanelEmulator
                 ["SLIP"] = slip.HasValue ? Num(slip.Target) : "", ["SLIP.needle"] = Num(slip.Needle),
             };
             foreach (var l in Specs.ServoLamps) d[l.Token] = lamps[l.Token] && !NoData ? "1" : "0";
+            d["TOT"] = totLed && !NoData ? "1" : "0";
             return d;
         }
 
@@ -70,13 +74,14 @@ namespace JetRangerPanelEmulator
             Gfx.TurnSlip(g, tx, 40 + (size.Height - 40) / 2f, r, turn.Needle, slip.Needle, Light);
             Gfx.Caption(g, "TURN " + turn.Needle.ToString("0.0") + " deg/s   SLIP " + slip.Needle.ToString("0") + " %", tx, size.Height - 14, 12, Color.FromArgb(190, 190, 190));
 
-            float x0 = size.Width * 0.6f, w = (size.Width - x0 - 20) / 3f, h = (size.Height - 60) / 5f;
+            float x0 = size.Width * 0.6f, w = (size.Width - x0 - 20) / 3f, h = (size.Height - 120) / 5f;
             for (int i = 0; i < Specs.ServoLamps.Length; i++)
             {
                 var (token, l1, l2, colour) = Specs.ServoLamps[i];
                 int col = i / 5, row = i % 5;
                 Gfx.Lamp(g, new RectangleF(x0 + col * w + 4, 44 + row * h + 4, w - 8, h - 8), l1, l2, colour, lamps[token] && !NoData, Light);
             }
+            Gfx.Led(g, x0 + 1.5f * w, size.Height - 48, 13, Gfx.Red, totLed && !NoData, "TOT", Light);
         }
     }
 }

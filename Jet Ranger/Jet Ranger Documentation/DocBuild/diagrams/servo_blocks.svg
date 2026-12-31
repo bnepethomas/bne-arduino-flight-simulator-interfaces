@@ -27,11 +27,11 @@
 <text x="28.0" y="270.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">Mega 5 V pin.</text>
 <path d="M 266.0 230.0 L 300.0 250.0" fill="none" stroke="#C77700" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ahC77700)"/>
 <rect x="614.0" y="40.0" width="250.0" height="130.0" rx="10" ry="10" fill="#FFFFFF" stroke="#C9C9C4" stroke-width="1.2"/>
-<text x="626.0" y="64.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#1F1F1F" text-anchor="start">15 warning lamps</text>
-<text x="626.0" y="88.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">pins A1 - A15, two ULN2803A</text>
-<text x="626.0" y="105.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">drivers; all on at power-up</text>
-<text x="626.0" y="123.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">(lamp test), then off or</text>
-<text x="626.0" y="140.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">following the packet</text>
+<text x="626.0" y="64.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#1F1F1F" text-anchor="start">15 warning lamps + TOT LED</text>
+<text x="626.0" y="88.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">pins A1 - A15 (ULN2803A),</text>
+<text x="626.0" y="105.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">TOT LED on D46 (J28); all on</text>
+<text x="626.0" y="123.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">at power-up (lamp test), then</text>
+<text x="626.0" y="140.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">off or following the packet</text>
 <path d="M 580.0 250.0 L 614.0 120.0" fill="none" stroke="#2F6FEB" stroke-width="1.6" marker-end="url(#ah2F6FEB)"/>
 <rect x="593.4" y="174.0" width="43.2" height="16.0" rx="3" ry="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
 <text x="615.0" y="185.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="middle">lamps</text>
@@ -62,5 +62,5 @@
 <text x="28.0" y="480.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">AVR watchdog (2 s)</text>
 <text x="16.0" y="560.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">Joystick 1 buttons 8, 9 and 10 in Windows (the firmware counts from 0). FSUIPC needs them bound to DS206 events.</text>
 <text x="16.0" y="582.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">Calibration: PITCH_DEG_TABLE  -30 deg 179, 0 deg 113, +30 deg 70;  BANK_DEG_TABLE  -90 deg 5, 0 deg 93, +90 deg 179 (servo positions).</text>
-<text x="16.0" y="604.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">TURN_DEG_TABLE  -6 deg/s 30, 0 90, +6 deg/s 150;  SLIP_PCT_TABLE  -100 % 30, 0 90, +100 % 150 (first guess, not yet calibrated).</text>
+<text x="16.0" y="604.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#555555" text-anchor="start">TURN_DEG_TABLE  -6 deg/s 51, 0 88, +6 deg/s 127;  SLIP_PCT_TABLE  -100 % 167, 0 90, +100 % 16 (measured 25 December 2026).</text>
 </svg>

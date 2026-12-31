@@ -1,6 +1,6 @@
 # JET_RANGER_SERVO_CONTROLLER — Program Summary
 
-Arduino Mega 2560 + W5500 Ethernet shield. Drives 15 warning lamps and 2
+Arduino Mega 2560 + W5500 Ethernet shield. Drives 15 warning lamps, the TOT warning LED and 2
 analogue-gauge servos (Attitude Indicator pitch/bank) from flight-sim data
 received over Ethernet.
 
@@ -195,6 +195,7 @@ at the top of this file.)
 | A13 | Generator Fail warning lamp |
 | A14 | Low Fuel warning lamp |
 | A15 | Standby Compass (SC) Fail warning lamp |
+| 46 | TOT warning LED (PCB net PWM_TOT_LED, through R21 220 ohm to J28 `TOT_LED`; PCB 1.6, build 12) |
 
 ## Ethernet retransmission timeout
 
@@ -311,3 +312,7 @@ The turn needle and slip ball are driven by two servos on the PCB's two unused s
 All four bridges send `TURN` and `SLIP` in the servo packet: FSUIPC from offsets `0x0384` (turn rate, degrees per second, a float) and the side-slip angle at `0x2ED8` for the ball (10 degrees = full deflection; the aircraft's own ball at `0x0380` does not move for the Jet Ranger), MSFS from `TURN INDICATOR RATE` and `TURN COORDINATOR BALL`, DCS from the UH-1H's `TURN_PTR` and `SIDESLIP` (scale and sign provisional), and X-Plane from the yaw rate `sim/flightmodel/position/R` and `sim/cockpit2/gauges/indicators/slip_deg` (10 degrees taken as full deflection; scale and sign unchecked).
 
 Build 7 did not compile with the Arduino builder (its generated function prototype came before `struct DegToServoPosEntry`); **build 8 (25 December 2026)** moves the struct to the top of the sketch. Compiled for `arduino:avr:mega:cpu=atmega2560` at 29,720 bytes flash and 2,791 bytes RAM and **flashed to the Servo Mega (COM9) on 25 December 2026**; the heartbeat to 172.16.1.10:13137 reads `SERVO V5:4.91 FW:1.0.8`. Build 11 (25 December 2026) has the measured slip and turn calibration and was flashed the same day (heartbeat `FW:1.0.11`).
+
+## TOT warning LED (build 12, 31 December 2026)
+
+PCB 1.6 replaced the J28 FUEL LEVEL servo header with a warning LED on D46 (R21 220 ohm, J28 pin 1 positive, pin 2 ground). The sketch drives it as one more warning lamp (`D_TOT_LED`, `TOT_Warning`): lit by the start-up lamp test and held on for the start-up hold, put back to the last value sent when the hold ends, and cleared by the 30 second no-data watchdog. It changes only on the bridge's `TOT:1` / `TOT:0`; the TOT CLEAR switch does not light it. It is switched on and off only, because `Servo.h` uses the timer that would give D46 PWM. Compiled (29,864 bytes flash, 11%; 2,813 bytes RAM, 34%); not flashed or tried on the hardware.

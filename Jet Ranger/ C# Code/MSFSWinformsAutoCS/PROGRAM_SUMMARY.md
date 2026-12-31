@@ -272,3 +272,7 @@ The `TOPW` lamp stayed on all the time with the FlyInside B206, whose estimated 
 ## Release build with the turn and slip tokens (30 November 2026, build 14)
 
 The turn and slip indicator change of 29 November (the `TURN` and `SLIP` tokens in the Servo board packet) was built in Release; the build number was raised for it. Builds with no errors; not run against a simulator.
+
+## TOT warning LED (31 December 2026, build 15)
+
+The Servo packet now ends with `TOT:1` / `TOT:0` for the TOT warning LED (J28 on the Servo board), and the lamp list shows **TOT WARNING**. MSFS has no standard SimVar for a TOT warning light (the SDK has only temperature values), so only the CowaSim Jet Ranger lights it, by the rule in its cockpit model (`206B3_INT.xml`, component `TOT_Light`): `CIRCUIT ON:36` (the TOT_Indicator circuit) and (`ENG EXHAUST GAS TEMPERATURE:1` above 1200 C, or `L:buttonTOTTest`). Like the other lamps it is off while the main bus is below 20 V. The FlyInside B206 has no TOT light. Built with no errors; not run against the simulator.

@@ -81,6 +81,10 @@ def main():
         check("servo: rotor low, low fuel and fuel pump lamps on, engine chip and engine out off",
               s.get("RLOW") == "1" and s.get("LOWF") == "1" and s.get("FPMP") == "1" and s.get("EC") == "0" and s.get("EOUT") == "0")
         check("servo: packets for the other boards did not reach it (its packet count only counts its own)", int(s.get("_packets", 0)) >= int(before or 0))
+        s = wait("servo", lambda s: s.get("TOT") == "1", 3, ("servo", "D,TOT:1"))
+        check("servo: TOT:1 lights the TOT LED and TOTW stays off", s.get("TOT") == "1" and s.get("TOTW") == "0")
+        s = wait("servo", lambda s: s.get("TOT") == "0", 3, ("servo", "D,TOT:0"))
+        check("servo: TOT:0 puts the TOT LED out", s.get("TOT") == "0")
         s = wait("servo", lambda s: s.get("RLOW") == "0", 3, ("servo", "D,RLOW:0"))
         check("servo: RLOW:0 puts the lamp out", s.get("RLOW") == "0")
         s = wait("servo", lambda s: near(s, "TURN.needle", 3, 0.1) and near(s, "SLIP.needle", -40, 0.5), 5, ("servo", "D,TURN:3.0,SLIP:-40"))

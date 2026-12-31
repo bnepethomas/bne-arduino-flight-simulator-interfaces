@@ -35,6 +35,7 @@ namespace MSFSWinformsAutoCS
         public bool AvionicsMaster;
         public bool FlyInside;               // the FlyInside B206 (aircraft-specific estimates in use)
         public bool CowaSim;                 // the CowaSim Jet Ranger (aircraft-specific estimates in use)
+        public bool TotWarning;              // the TOT warning light is lit (only the CowaSim Jet Ranger provides it)
         public double ElectricalLoadFullScaleAmps = Payloads.DefaultElectricalLoadFullScaleAmps;   // amps that read 100 % on the LOAD gauge
         public double Com1Active, Com1Standby, Com2Active, Com2Standby;   // MHz
         public double Nav1Active, Nav1Standby, Nav2Active, Nav2Standby;   // MHz
@@ -103,9 +104,9 @@ namespace MSFSWinformsAutoCS
         public static bool RadioPowered(SimSnapshot s) => RadioBusVolts(s) >= RadioPowerVolts;
         public static bool OledsPowered(SimSnapshot s) => s.MainBusVolts >= OledPowerVolts;
 
-        // The 15 warning lamps on the Servo board (code, display name). Order is the order they
-        // are sent in. Only RLOW, EOUT and LOWF can be derived from standard SimVars; the others
-        // are aircraft specific and stay off (see PROGRAM_SUMMARY.md).
+        // The 15 warning lamps and the TOT LED on the Servo board (code, display name). Order is the order they
+        // are sent in. MSFS has no SimVar for most of them: see LampState for the ones that are derived,
+        // the others stay off (see PROGRAM_SUMMARY.md).
         public static readonly (string Code, string Name)[] Lamps =
         {
             ("EOUT", "ENGINE OUT"),
@@ -123,6 +124,7 @@ namespace MSFSWinformsAutoCS
             ("FPMP", "FUEL PUMP"),
             ("LOWF", "LOW FUEL"),
             ("SCF",  "SC FAIL"),
+            ("TOT",  "TOT WARNING"),
         };
 
         public static bool LampState(string code, SimSnapshot s)
@@ -138,6 +140,7 @@ namespace MSFSWinformsAutoCS
                 // report 0 for it, which would keep the lamp on all the time).
                 case "TOPW": return (s.FlyInside || s.CowaSim || s.TransPressurePsi > 0)
                     && s.TransPressurePsi < (s.FlyInside ? FlyInsideTransmissionPressureWarningPsi : TransmissionPressureWarningPsi);
+                case "TOT": return s.TotWarning;              // MSFS has no standard TOT warning light: CowaSim only (see Form1.ToSnapshot)
                 default: return false;
             }
         }

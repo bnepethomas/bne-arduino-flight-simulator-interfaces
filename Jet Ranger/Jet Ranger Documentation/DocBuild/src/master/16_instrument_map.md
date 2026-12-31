@@ -68,6 +68,7 @@ This appendix draws every gauge, lamp and display of the cockpit as the real thi
 | Lamps and displays | Tokens | Connector on the board |
 |---|---|---|
 | 15 annunciator lamps (engine out, rotor low, transmission oil pressure and temperature, battery hot and temperature, engine chip, tail rotor chip, transmission chip, baggage door, fuel pump, aft fuel filter, generator fail, low fuel, SC fail) | `EOUT`, `RLOW`, `TOPW`, `TOTW`, `BHOT`, `BTMP`, `EC`, `TRC`, `TC`, `BD`, `FPMP`, `FFLTR`, `GENF`, `LOWF`, `SCF` on Mega pins A1 to A15 | Servo .102: J4 LHS_ANNUC and J5 RHS_ANNUC (how the lamps divide between the two is not recorded) |
+| TOT warning LED | `TOT` on Mega pin D46 | Servo .102: J28 TOT_LED |
 | COM and NAV frequency OLEDs | `C1A`, `C1S`, `C2A`, `C2S` | Radio .101: J8 COMM_NAV |
 | Auto Pilot display (OLED) and 8 LEDs | `APHDG`, `APCRS`, `APIAS`, `APVS`, `APALT`; `LED_CRS`, `LED_HDG`, `LED_IAS`, `LED_ALT`, `LED_APPR`, `LED_FD`, `LED_BC`, `LED_APENG` | Radio .101: J12 AUTOPILOT |
 | DME display (OLED) and 11 audio panel LEDs | `LED_COM1`, `LED_BOTH`, `LED_NAV2`, `LED_DME`, `LED_OUTER`, `LED_INNER`, `LED_COM2`, `LED_NAV1`, `LED_MKR`, `LED_ADF`, `LED_MID` | Radio .101: J3 AUDIO |

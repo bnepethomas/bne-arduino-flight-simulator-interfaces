@@ -112,6 +112,10 @@ namespace MSFSWinformsAutoCS
             // Turn and slip indicator for the Servo board (turn needle and slip ball servos on the ELEC LOAD and FUEL LOAD ports, D28 and D29).
             ("TURN INDICATOR RATE", "degrees per second"),
             ("TURN COORDINATOR BALL", "position 128"),
+            // The CowanSim 206B3's TOT warning light, from the parts its cockpit model uses (206B3_INT.xml, component TOT_Light): the TOT_Indicator circuit and the
+            // TOT light test button. The third part, the exhaust gas temperature, is requested above.
+            ("CIRCUIT ON:36", "bool"),
+            ("L:buttonTOTTest", "number"),
         };
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
@@ -164,6 +168,8 @@ namespace MSFSWinformsAutoCS
             public double ZULU_DAY_OF_MONTH;
             public double TURN_INDICATOR_RATE;
             public double TURN_COORDINATOR_BALL;
+            public double CIRCUIT_ON_36;
+            public double L_BUTTONTOTTEST;
         }
 
         // The autopilot and audio panel LEDs (Radio controller's MAX7219) are read through two separate, slower requests, so a
@@ -305,6 +311,8 @@ namespace MSFSWinformsAutoCS
         // Turbine out temperature: the dial follows exhaust gas temperature, not ITT (which reads 2,000+): dial = EGT - 200 C
         // within about 30 C over nine readings (EGT 903 reads 700, EGT 727 reads about 525).
         private const double CowaSimTurbineOutTempOffset = 200.0;
+        // TOT warning light: the cockpit model lights it above this exhaust gas temperature (the raw SimVar, 200 C above the dial).
+        private const double CowaSimTotWarningEgtCelsius = 1200.0;
         // Electrical load: the LOAD dial sat at about 50 % while the total load was 69.5 A (one reading), so about 139 A is 100 %.
         private const double CowaSimElectricalLoadFullScaleAmps = 139.0;
         // Transmission oil pressure: no variable; the dial read about 45-50 psi at normal rotor speed.
@@ -739,6 +747,8 @@ namespace MSFSWinformsAutoCS
         {
             FlyInside = flyInside,
             CowaSim = cowaSim,
+            TotWarning = cowaSim && d.CIRCUIT_ON_36 > 0.5
+                && (d.ENG_EXHAUST_GAS_TEMPERATURE_1 > CowaSimTotWarningEgtCelsius || d.L_BUTTONTOTTEST > 0.5),
             ElectricalLoadFullScaleAmps = cowaSim ? CowaSimElectricalLoadFullScaleAmps : Payloads.DefaultElectricalLoadFullScaleAmps,
             AltitudeFeet = d.PLANE_ALTITUDE,
             AirspeedKnots = d.AIRSPEED_INDICATED,

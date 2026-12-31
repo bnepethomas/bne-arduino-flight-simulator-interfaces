@@ -90,13 +90,13 @@ From power-up every controller keeps its backlight **on at full brightness (100 
 
 # Arduino servo controller
 
-The servo board is an Arduino Mega 2560 with an Ethernet module, on the Jet Ranger Front Panel Servo PCB at 172.16.1.102. It drives four servos (the attitude indicator's pitch and bank, and the turn and slip indicator's turn needle and slip ball), switches the 15 caution and warning lamps and reads three front-panel switches. It runs `JET_RANGER_SERVO_CONTROLLER.ino`. The other gauges that were once servo-driven now run on the two stepper boards.
+The servo board is an Arduino Mega 2560 with an Ethernet module, on the Jet Ranger Front Panel Servo PCB at 172.16.1.102. It drives four servos (the attitude indicator's pitch and bank, and the turn and slip indicator's turn needle and slip ball), switches the 15 caution and warning lamps and the TOT warning LED, and reads three front-panel switches. It runs `JET_RANGER_SERVO_CONTROLLER.ino`. The other gauges that were once servo-driven now run on the two stepper boards.
 
 ![Servo board](diagrams/servo_blocks.svg)
 
 ## Physical connections
 
-The Servo controller drives the attitude indicator and turn and slip indicator servos, the annunciator lamps and the panel backlights, and reads three front panel switches. Four of the board's servo headers are used: J42 PITCH, J43 ROLL, J44 TURN and J45 SLIP (J44 and J45 were ELEC LOAD and FUEL LOAD until PCB revision 1.5).
+The Servo controller drives the attitude indicator and turn and slip indicator servos, the annunciator lamps, the TOT LED and the panel backlights, and reads three front panel switches. Four of the board's servo headers are used: J42 PITCH, J43 ROLL, J44 TURN and J45 SLIP (J44 and J45 were ELEC LOAD and FUEL LOAD until PCB revision 1.5).
 
 ![Servo controller connections](diagrams/servo_connectivity.svg)
 
@@ -104,7 +104,7 @@ The Servo controller drives the attitude indicator and turn and slip indicator s
 
 1. Open the sketch in the Arduino IDE and select *Board: Arduino Mega or Mega 2560* (or use `arduino-cli`, see Flashing a board).
 2. Install the libraries it uses: Ethernet (with SPI), Servo, Ewma (jonnieZG) and DCS-BIOS.
-3. Upload, then watch the start-up self-test: the pitch and bank servos sweep, the turn needle and slip ball centre, and all 15 lamps light.
+3. Upload, then watch the start-up self-test: the pitch and bank servos sweep, the turn needle and slip ball centre, and all 15 lamps and the TOT LED light.
 
 ## Servos
 
@@ -126,6 +126,7 @@ Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4
 | Ethernet module reset | 53 | Pulsed low for 2 ms at power-up |
 | Backlight | 5 | PWM to the backlight MOSFET (`BACKLIGHT_PWM`); see Backlight |
 | Lamps | A1 to A15 | Digital outputs, HIGH = lit (see Reference) |
+| TOT warning LED | 46 | J28 `TOT_LED` through R21 (pin 1 positive); set only by the simulator (`TOT:1` / `TOT:0`), firmware build 12 |
 | TOT clear switch | 43 | Switch to GND, debounced 30 ms; each change goes to the USB HID board as Joystick 1 button 9 (index 8) |
 | Warning mute switch | 47 | The same, Joystick 1 button 8 (index 7) |
 | Fuel valve switch | 48 | The same, Joystick 1 button 10 (index 9) |
@@ -134,11 +135,11 @@ Both tokens take attitude in degrees, with one decimal place allowed (`D,PITCH:4
 
 ## What happens at power-up
 
-1. All 15 lamps switch on as a lamp test.
+1. All 15 lamps and the TOT LED switch on as a lamp test.
 2. The Ethernet module is reset and starts at 172.16.1.102; the red LED flashes for 3 seconds.
 3. *Ethernet Started* goes to the debug listener.
 4. Pitch, then bank, sweeps from minimum to maximum and back (about 2 seconds each) and parks at its calibrated level position. The turn needle and slip ball are not swept; they are moved to their centre.
-5. All lamps switch off.
+5. All lamps and the TOT LED switch off.
 6. The starting state of the three switches is sent to the USB HID board, *Setup Complete* is logged and the 30 second watchdog starts.
 
 ## Normal running

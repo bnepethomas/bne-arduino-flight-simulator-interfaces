@@ -30,7 +30,7 @@ Both bridges have one window with the same layout.
 - **Send to the boards** and **Send to the emulators** check boxes (under the Avionics Master box): the bridge sends to the real boards, to the panel emulators (see Panel emulators), or to both. The boards box is on and the emulators box off unless you start the bridge with `--emulators` or `--emulators-only`.
 - **Avionics Master** check box: follows the simulator's avionics master switch and can also be used to switch it.
 - **Readout box** (left): the values being sent to the boards, one per line (airspeed, altitude, bus voltages, engine and transmission values, radio frequencies and, in the MSFS bridge, the GPS position and heading). It is empty until the simulator is connected.
-- **Annunciator list** (right): every warning lamp with its state, ON or OFF. The FSUIPC bridge lists the 21 lamp bits of the DodoSim aircraft; the MSFS bridge lists the 15 lamps of the panel.
+- **Annunciator list** (right): every warning lamp with its state, ON or OFF. The FSUIPC bridge lists the 21 lamp bits of the DodoSim aircraft; the MSFS bridge lists the 15 lamps of the panel and the TOT warning LED.
 - **Status bar** (bottom): *Disconnected. Looking for Flight Simulator...* in red until the simulator is found, then the connection and (MSFS) the aircraft name in green, or orange when the simulator is paused or loading and no data arrives.
 - **Pause data out** check box and **About...** button (under the Show packets button, in the MSFS and FSUIPC bridges): *Pause data out* freezes the readout box while the data keeps going to the boards; *About...* shows the version, build number and build date and time. The readout box grows with the window and has a scroll bar. Besides the values it shows the DME (`DME (NAV 1): IBN  12.3 NM  120 KT`), the Auto Pilot and Audio LEDs the simulator reports and the last keypad and ADF knob events, which is the place to look when a panel LED or display does not follow the simulator.
 
@@ -154,7 +154,7 @@ Every emulator window has a status bar with its address, the number of packets r
 
 ![Servo controller emulator](screenshots/emulator_servo.png)
 
-**Servo controller:** the attitude indicator, the turn and slip indicator (needle for the turn rate, ball for the slip) and the 15 warning lamps.
+**Servo controller:** the attitude indicator, the turn and slip indicator (needle for the turn rate, ball for the slip) the 15 warning lamps and the TOT warning LED.
 
 ![Radio controller emulator](screenshots/emulator_radio.png)
 

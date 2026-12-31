@@ -307,6 +307,13 @@ def G(legend, token, rng, angles, major, minor, label, value, arc=None):
 
 
 S270 = (-135, 135)
+def gear_lamp_red(cx, cy, r):
+    """A plain red indicator LED in a metal bezel."""
+    add('<g filter="url(#shadow)"><circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#bezelR)" stroke="#444" stroke-width="0.5"/></g>' % (cx, cy, r))
+    add('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#lens_red)" stroke="#5a0d0d" stroke-width="0.5"/>' % (cx, cy, r * 0.72))
+    add('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff" opacity="0.35"/>' % (cx - r * 0.12, cy - r * 0.3, r * 0.4, r * 0.22))
+
+
 GAUGES_STEPPER = [
     ("J26 AIRSPEED", G(["AIRSPEED", "KNOTS"], "IAS", (0, 140), S270, 20, 2, lab_every(20), 80)),
     ("J5 VVI", G(["VERT SPEED", "x100 FT/MIN"], "VSI", (-1750, 1750), (-150, 150), 250, 1, lambda v: {0: "0", 500: "5", -500: "5", 1000: "10", -1000: "10", 1500: "15", -1500: "15"}.get(v, ""), 500)),
@@ -365,7 +372,7 @@ def build():
     boards = {
         "stepper": Board(X["stepper"][0] + 10, BY, X["stepper"][1] - X["stepper"][0] - 20, BH, "STEPPER CONTROLLER", "172.16.1.105", "JET_RANGER_STEPPER_CONTROLLER", "Jet Ranger 13 Stepper v1.6", STEPPER_C),
         "dual": Board(X["dual"][0] + 10, BY, X["dual"][1] - X["dual"][0] - 20, BH, "DUAL STEPPER CONTROLLER", "172.16.1.106", "JET_RANGER_OLED_DUAL_STEPPER_CONTROLLER", "OLED Dual Stepper v1.5", DUAL_C),
-        "servo": Board(X["servo"][0] + 10, BY, X["servo"][1] - X["servo"][0] - 20, BH, "SERVO CONTROLLER", "172.16.1.102", "JET_RANGER_SERVO_CONTROLLER", "Front Panel Servo v1.5", SERVO_C),
+        "servo": Board(X["servo"][0] + 10, BY, X["servo"][1] - X["servo"][0] - 20, BH, "SERVO CONTROLLER", "172.16.1.102", "JET_RANGER_SERVO_CONTROLLER", "Front Panel Servo v1.6", SERVO_C),
         "radio": Board(X["radio"][0] + 10, BY, X["radio"][1] - X["radio"][0] - 20, BH, "RADIO CONTROLLER", "172.16.1.101", "JET_RANGER_RADIO_CONTROLLER", "Radio Auto Pilot v1.4", RADIO_C),
         "adf": Board(X["adf"][0] + 8, BY, X["adf"][1] - X["adf"][0] - 12, BH, "ADF + UPPER", "172.16.1.107", "JET_RANGER_ADF_CONTROLLER", "Upper ADF v1.0", ADF_C),
     }
@@ -468,8 +475,8 @@ def build():
     # ------------------------------------------------ servo annunciator lamps
     pw = vb.w - 4
     px0 = vb.x + 2
-    panel_frame(px0, LY, pw, 5 * 58 + 42, "ANNUNCIATOR LAMPS  (Mega pins A1 - A15)", None, SERVO_C)
-    lw, lh = 88, 42
+    panel_frame(px0, LY, pw, 5 * 58 + 72, "ANNUNCIATOR LAMPS  (A1 - A15)  AND TOT LED (D46)", None, SERVO_C)
+    lw, lh = 80, 42
     jx = [vb.port_x("bottom", 1, 4), vb.port_x("bottom", 2, 4)]
     cable((px0 + pw * 0.3, LY), (jx[0], vb.y + vb.h), SERVO_C)
     cable((px0 + pw * 0.7, LY), (jx[1], vb.y + vb.h), SERVO_C)
@@ -478,6 +485,12 @@ def build():
         cx_ = px0 + 12 + (i % 3) * (lw + 6)
         cy_ = LY + 28 + (i // 3) * 58
         inst_draw.append(lambda cx_=cx_, cy_=cy_, lines=lines, colour=colour, code=code: lamp(cx_, cy_, lw, lh, list(lines), colour, code, size=8.4))
+
+    tx, ty = px0 + pw - 40, LY + 28 + 5 * 58 + 12
+    jt = vb.port_x("bottom", 3, 4)
+    cable((tx, LY), (jt, vb.y + vb.h), SERVO_C)
+    inst_draw.append(lambda: (connector(vb, "bottom", jt, "J28 TOT", pins=2), gear_lamp_red(tx, ty, 11)))
+    inst_draw.append(lambda: text(tx - 24, ty + 3, "TOT warning LED  (TOT)", size=9.4, fill="#444", weight=700, anchor="end"))
 
     # ------------------------------------------------ radio panels below the board
     rw = (rb.w - 12) / 3
@@ -601,7 +614,7 @@ def build():
     draw_cables()
     for f in inst_draw:
         f()
-    text(W - 28, H - 18, "Jet Ranger cockpit instrument map - 29 November 2026 - from the sketches, PCB layouts and tables in the Program Summary", size=9, fill="#888", anchor="end")
+    text(W - 28, H - 18, "Jet Ranger cockpit instrument map - 31 December 2026 - from the sketches, PCB layouts and tables in the Program Summary", size=9, fill="#888", anchor="end")
     add('</svg>')
     return "\n".join(out)
 
@@ -699,11 +712,12 @@ def md_tables():
         rows.append("| %s | %s | Dual Stepper .106: %s | %s |" % (a, b, c, d))
     rows.append("| Attitude indicator pitch | `PITCH` | Servo .102: J42 PITCH | -30 to +30 degrees |")
     rows.append("| Attitude indicator bank | `BANK` | Servo .102: J43 ROLL | -90 to +90 degrees |")
-    rows.append("| Turn needle (turn and slip indicator) | `TURN` | Servo .102: J44 TURN | degrees per second, 3 = standard rate (calibration a first guess) |")
-    rows.append("| Slip ball (turn and slip indicator) | `SLIP` | Servo .102: J45 SLIP | -100 to +100 percent of full deflection (calibration a first guess) |")
+    rows.append("| Turn needle (turn and slip indicator) | `TURN` | Servo .102: J44 TURN | degrees per second, 3 = standard rate (calibrated 25 December 2026) |")
+    rows.append("| Slip ball (turn and slip indicator) | `SLIP` | Servo .102: J45 SLIP | -100 to +100 percent of full deflection (calibrated 25 December 2026) |")
     gauges = "\n".join(rows)
     lamps = ["| Lamps and displays | Tokens | Connector on the board |", "|---|---|---|",
              "| 15 annunciator lamps (engine out, rotor low, transmission oil pressure and temperature, battery hot and temperature, engine chip, tail rotor chip, transmission chip, baggage door, fuel pump, aft fuel filter, generator fail, low fuel, SC fail) | `EOUT`, `RLOW`, `TOPW`, `TOTW`, `BHOT`, `BTMP`, `EC`, `TRC`, `TC`, `BD`, `FPMP`, `FFLTR`, `GENF`, `LOWF`, `SCF` on Mega pins A1 to A15 | Servo .102: J4 LHS_ANNUC and J5 RHS_ANNUC (how the lamps divide between the two is not recorded) |",
+             "| TOT warning LED | `TOT` on Mega pin D46 | Servo .102: J28 TOT_LED |",
              "| COM and NAV frequency OLEDs | `C1A`, `C1S`, `C2A`, `C2S` | Radio .101: J8 COMM_NAV |",
              "| Auto Pilot display (OLED) and 8 LEDs | `APHDG`, `APCRS`, `APIAS`, `APVS`, `APALT`; `LED_CRS`, `LED_HDG`, `LED_IAS`, `LED_ALT`, `LED_APPR`, `LED_FD`, `LED_BC`, `LED_APENG` | Radio .101: J12 AUTOPILOT |",
              "| DME display (OLED) and 11 audio panel LEDs | `LED_COM1`, `LED_BOTH`, `LED_NAV2`, `LED_DME`, `LED_OUTER`, `LED_INNER`, `LED_COM2`, `LED_NAV1`, `LED_MKR`, `LED_ADF`, `LED_MID` | Radio .101: J3 AUDIO |",
