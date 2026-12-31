@@ -4,7 +4,7 @@ Open jobs for the cockpit. Tick an item (`[x]`) when it is done and note the dat
 
 ## Hardware
 
-- [ ] **TOT warning LED (added 31 December 2026):** before ordering the Front Panel Servo PCB, change the silkscreen and board title block from 1.5 to 1.6 (and consider a + mark at J28 pin 1), then re-export the manufacturing files. Fit the LED, flash Servo controller build 12 and check the start-up lamp test and `D,TOT:1`.
+- [ ] **TOT warning LED (added 31 December 2026):** before ordering the Front Panel Servo PCB (revision 1.6), consider a + mark at J28 pin 1. Fit the LED (Servo controller build 12 was flashed on 31 December 2026) and check the start-up lamp test and `D,TOT:1`.
 - [ ] **TOT warning LED in the simulators:** check it in Prepar3D with the DodoSim (TOT CLEAR light test) and in MSFS with the CowaSim 206 (bridge build 15, TOT test button). The DCS and X-Plane bridges do not send `TOT`, and the BenchTester has no button for it.
 ## Longer term
 

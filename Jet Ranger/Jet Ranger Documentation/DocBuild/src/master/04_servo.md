@@ -133,7 +133,7 @@ Pin 5 (the PCB's `BACKLIGHT_PWM`) drives the panel backlights through the board'
 
 ## Known issues
 
-- The TOT LED (PCB 1.6 and firmware build 12) has not been tried on the hardware yet. Build 12 compiles and is not yet flashed. The board's silkscreen still reads V 1.5, although the schematic is revision 1.6.
+- The TOT LED (PCB 1.6 and firmware build 12) has not been tried with the LED fitted. Build 12 was flashed on 31 December 2026. J28 has no + mark on the silkscreen; pin 1 is positive.
 - `powerAvailable` is set from `NAVCOM1` but nothing uses it, so the attitude indicator and lamps stay live when the simulator's power is off (the bridge itself sends all lamps off and `BPWR:0` below 20 V).
 - Several lamps log "Transmission Temperature changed" to the debug stream whichever lamp changed.
 - The turn and slip calibration (`TURN_DEG_TABLE`, `SLIP_PCT_TABLE`) was measured on the bench on 25 December 2026 and is in build 11, which is flashed. Build 7, the first build of the turn and slip code, did not compile; build 8 was the first that did.
