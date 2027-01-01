@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420">
+<rect width="880" height="420" fill="#FFFFFF"/>
+<defs>
+<marker id="ah8A8A85" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+<marker id="ahs8A8A85" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+</defs>
+<text x="16.0" y="26.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#1F1F1F" text-anchor="start">PC expansion slots (Gigabyte B850 EAGLE WIFI6E)</text>
+<text x="16.0" y="52.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="start">Rear of PC (brackets)</text>
+<rect x="16.0" y="62.0" width="848.0" height="340.0" rx="8" ry="8" fill="#F1F1EE" stroke="#8A8A85" stroke-width="1.5"/>
+<rect x="34.0" y="78.0" width="14.0" height="308.0" rx="3" ry="3" fill="#C9C9C4" stroke="#8A8A85" stroke-width="1.2"/>
+<text x="76.0" y="105.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="middle">1</text>
+<rect x="98.0" y="92.0" width="390.0" height="18.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="548.0" y="97.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">PCIEX16</text>
+<text x="548.0" y="114.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="start">PCIe 5.0 x16, from the CPU</text>
+<text x="76.0" y="263.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="middle">2</text>
+<rect x="98.0" y="250.0" width="390.0" height="18.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="548.0" y="255.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">PCIEX1_1: empty</text>
+<text x="548.0" y="272.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="start">PCIe 3.0 x1, x16-size socket</text>
+<text x="76.0" y="313.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="middle">3</text>
+<rect x="98.0" y="300.0" width="390.0" height="18.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="548.0" y="305.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">PCIEX1_2</text>
+<text x="548.0" y="322.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="start">PCIe 3.0 x1, x16-size socket</text>
+<text x="76.0" y="363.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="middle">4</text>
+<rect x="98.0" y="350.0" width="390.0" height="18.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="548.0" y="355.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F" text-anchor="start">PCIEX1_3: empty</text>
+<text x="548.0" y="372.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="start">PCIe 3.0 x1, x16-size socket</text>
+<rect x="98.0" y="88.0" width="424.0" height="112.0" rx="8" ry="8" fill="#E8F0FB" stroke="#2F6FEB" stroke-width="2"/>
+<text x="310.0" y="140.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#1F1F1F" text-anchor="middle">RTX 5080 graphics card</text>
+<text x="310.0" y="163.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555555" text-anchor="middle">in PCIEX16; its cooler covers the space below</text>
+<rect x="98.0" y="292.0" width="250.0" height="34.0" rx="6" ry="6" fill="#FFF4E0" stroke="#C77700" stroke-width="2"/>
+<text x="223.0" y="314.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1F1F1F" text-anchor="middle">Ethernet card</text>
+</svg>

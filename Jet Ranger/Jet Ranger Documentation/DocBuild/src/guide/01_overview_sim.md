@@ -53,6 +53,7 @@ Follow these steps to bring the whole simulator up and to shut it down again. Th
 11. Check that the platform's toggle switch and safety switch are in the locked position.
 12. Launch CKAS SimCor and then CKAS SimCorDX.
 13. Start the simulator.
+14. Once P3D is running, right-click on the forward view and reset the camera, then click on the chin view and set it to full screen.
 
 ## Shut-down
 

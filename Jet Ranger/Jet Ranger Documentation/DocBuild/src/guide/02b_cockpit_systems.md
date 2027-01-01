@@ -23,6 +23,57 @@ A **7 port USB hub** in the front assembly (powered directly from the ATX power 
 
 Four things connect to the PC by their own USB cables and not through the hub: the external **Sound Blaster** sound card, the **primary flight controls** and the **CKAS 6DOF platform**. The **IR remote** (an Arduino Uno that sends the projector's and the main screen's infrared codes, see the IR remote chapter) is the fourth: it has its own USB cable to the PC, and the port or hub socket it uses is not recorded.
 
+### PC rear USB ports
+
+![PC rear panel USB ports](diagrams/usb_rear_panel.svg)
+
+The PC motherboard is a **Gigabyte B850 EAGLE WIFI6E**. A blank cell in the table means that nothing is recorded for that socket. The devices that connect to the PC are the cockpit **USB hub**, the **Sound Blaster** sound card, the **primary flight controls**, the **CKAS 6DOF platform**, the **IR remote** and the keyboard and mouse receiver.
+
+| Socket | Type | Device |
+|---|---|---|
+| 1 | USB 2.0 | |
+| 2 | USB 2.0 | External Sound Blaster sound card |
+| 3 | USB 2.0 | Keyboard and mouse Bluetooth dongle |
+| 4 | USB 2.0 | Pedestal USB hub |
+| 5 | USB 3.2 Gen 2 (red) | |
+| 6 | USB 3.2 Gen 2 (red) | |
+| 7 | USB-C, 3.2 Gen 1 | |
+| 8 | USB 3.2 Gen 1 (blue) | |
+| 9 | USB 3.2 Gen 1 (blue) | |
+
+### PC expansion slots
+
+![PC expansion slots](diagrams/pcie_slots.svg)
+
+Slots are counted from the top of the motherboard.
+
+| Slot | Motherboard name | Fitted |
+|---|---|---|
+| 1 | PCIEX16 | RTX 5080 graphics card |
+| 2 | PCIEX1_1 | Empty |
+| 3 | PCIEX1_2 | Ethernet card |
+| 4 | PCIEX1_3 | Empty |
+
+The Ethernet card in slot 3 is the **internal Ethernet**.
+
+### PC audio sockets
+
+| Socket | Plug | Note |
+|---|---|---|
+| Line In | Black | Possibly used as a line out to the forward speakers (to be confirmed) |
+| Line Out | Green | |
+
+### Graphics card outputs
+
+![RTX 5080 display connections](diagrams/gpu_ports.svg)
+
+| Bracket | Connector | Display |
+|---|---|---|
+| Slot-A | Upper | Port side projector |
+| Slot-A | Middle | Front screen |
+| Slot-A | Lower | Starboard projector |
+| Slot-B | Lower | Chin screen |
+
 ## CKAS 6DOF platform
 
 ![CKAS 6DOF platform](diagrams/ckas_platform.svg)

@@ -542,3 +542,103 @@ def sound_system():
 
     s.text(16, 728, "The sound card feeds either the headset amplifier or the powered speakers, never both at once.", size=12, fill=INK2)
     return s
+
+
+@diagram
+def usb_rear_panel():
+    """Rear panel of the simulator PC (Gigabyte B850 EAGLE WIFI6E), USB sockets numbered for the port table."""
+    s = Svg(880, 370)
+    s.text(16, 26, "PC rear panel USB ports (Gigabyte B850 EAGLE WIFI6E)", size=17, weight=700)
+    s.rect(16, 48, 848, 262, "#F1F1EE", "#8A8A85", rx=8, sw=1.5)
+
+    def other(x, y, w, h, label, rx=4):
+        s.rect(x, y, w, h, "#FFFFFF", "#A8A8A3", rx=rx)
+        s.text(x + w / 2, y + h / 2 + 4, label, size=11, fill=INK2, anchor="middle")
+
+    def usb(n, x, y, fill, w=76, h=38, rx=4):
+        s.rect(x, y, w, h, fill, "#222222", rx=rx, sw=1.5)
+        s.text(x + w / 2, y + h / 2 + 6, str(n), size=17, weight=700, fill="#FFFFFF", anchor="middle")
+
+    usb2, red, blue = "#333333", "#B3261E", "#1F5FC4"
+    usb(1, 250, 106, usb2)
+    usb(2, 250, 154, usb2)
+    usb(3, 368, 188, usb2)
+    usb(4, 368, 236, usb2)
+    usb(5, 488, 106, red)
+    usb(6, 488, 154, red)
+    usb(7, 500, 254, usb2, w=52, h=22, rx=11)
+    usb(8, 608, 184, blue)
+    usb(9, 608, 232, blue)
+
+    other(48, 170, 92, 36, "DisplayPort")
+    other(48, 236, 92, 36, "HDMI")
+    other(158, 236, 60, 34, "Q-Flash", rx=17)
+    s.circle(288, 238, 30, "#FFFFFF", "#A8A8A3")
+    s.text(288, 242, "PS/2", size=11, fill=INK2, anchor="middle")
+    other(606, 106, 80, 56, "LAN")
+    other(722, 126, 56, 134, "Wi-Fi", rx=24)
+    for y, label in ((92, "Line in"), (156, "Line out"), (220, "Mic")):
+        s.circle(822, y + 20, 22, "#FFFFFF", "#A8A8A3")
+        s.text(822, y + 24, label, size=10, fill=INK2, anchor="middle")
+
+    x = 16
+    for fill, label in ((usb2, "1-4: USB 2.0"), (red, "5-6: USB 3.2 Gen 2 (10 Gb/s)"),
+                        (blue, "8-9: USB 3.2 Gen 1 (5 Gb/s)"), (usb2, "7: USB-C, 3.2 Gen 1 (5 Gb/s)")):
+        s.rect(x, 330, 20, 14, fill, "#222222", rx=3)
+        s.text(x + 28, 342, label, size=12.5)
+        x += 210
+    return s
+
+
+@diagram
+def pcie_slots():
+    """Expansion slots of the simulator PC motherboard, top to bottom, brackets (rear of PC) on the left."""
+    s = Svg(880, 420)
+    s.text(16, 26, "PC expansion slots (Gigabyte B850 EAGLE WIFI6E)", size=17, weight=700)
+    s.text(16, 52, "Rear of PC (brackets)", size=12, fill=INK2)
+    s.rect(16, 62, 848, 340, "#F1F1EE", "#8A8A85", rx=8, sw=1.5)
+    s.rect(34, 78, 14, 308, "#C9C9C4", "#8A8A85", rx=3)
+
+    def slot(n, y, name, spec, w):
+        s.text(76, y + 13, str(n), size=16, weight=700, anchor="middle")
+        s.rect(98, y, w, 18, "#333333", "#222222", rx=3)
+        s.text(548, y + 5, name, size=13.5, weight=700)
+        s.text(548, y + 22, spec, size=12, fill=INK2)
+
+    slot(1, 92, "PCIEX16", "PCIe 5.0 x16, from the CPU", 390)
+    slot(2, 250, "PCIEX1_1: empty", "PCIe 3.0 x1, x16-size socket", 390)
+    slot(3, 300, "PCIEX1_2", "PCIe 3.0 x1, x16-size socket", 390)
+    slot(4, 350, "PCIEX1_3: empty", "PCIe 3.0 x1, x16-size socket", 390)
+
+    s.rect(98, 88, 424, 112, "#E8F0FB", BLUE, rx=8, sw=2)
+    s.text(310, 140, "RTX 5080 graphics card", size=17, weight=700, anchor="middle")
+    s.text(310, 163, "in PCIEX16; its cooler covers the space below", size=12, fill=INK2, anchor="middle")
+    s.rect(98, 292, 250, 34, "#FFF4E0", AMBER, rx=6, sw=2)
+    s.text(223, 314, "Ethernet card", size=14, weight=700, anchor="middle")
+    return s
+
+
+@diagram
+def gpu_ports():
+    """Which display is on which connector of the RTX 5080's two brackets."""
+    s = Svg(880, 300)
+    s.text(16, 26, "RTX 5080 display connections", size=17, weight=700)
+
+    def bracket(x, name):
+        s.text(x + 60, 58, name, size=14, weight=700, anchor="middle")
+        s.rect(x, 68, 120, 210, "#F1F1EE", "#8A8A85", rx=8, sw=1.5)
+
+    def port(x, y, position, device=None):
+        s.rect(x + 14, y, 92, 38, "#333333" if device else "#FFFFFF", "#222222" if device else "#A8A8A3", rx=4)
+        s.text(x + 60, y + 24, position, size=13, weight=700, fill="#FFFFFF" if device else INK2, anchor="middle")
+        if device:
+            s.arrow([(x + 106, y + 19), (x + 180, y + 19)], None, color=BLUE, sw=2.4)
+            s.card(x + 180, y - 2, 210, 42, device, [], "blue", title_size=14, center=True)
+
+    bracket(16, "Slot-A")
+    port(16, 90, "Upper", "Port side projector")
+    port(16, 154, "Middle", "Front screen")
+    port(16, 218, "Lower", "Starboard projector")
+    bracket(466, "Slot-B")
+    port(466, 218, "Lower", "Chin screen")
+    return s
