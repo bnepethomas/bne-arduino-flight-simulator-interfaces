@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="370" viewBox="0 0 880 370">
+<rect width="880" height="370" fill="#FFFFFF"/>
+<defs>
+<marker id="ah8A8A85" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+<marker id="ahs8A8A85" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A8A85"/></marker>
+</defs>
+<text x="16.0" y="26.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#1F1F1F" text-anchor="start">PC rear panel USB ports (Gigabyte B850 EAGLE WIFI6E)</text>
+<rect x="16.0" y="48.0" width="848.0" height="262.0" rx="8" ry="8" fill="#F1F1EE" stroke="#8A8A85" stroke-width="1.5"/>
+<rect x="250.0" y="106.0" width="76.0" height="38.0" rx="4" ry="4" fill="#333333" stroke="#222222" stroke-width="1.5"/>
+<text x="288.0" y="131.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="250.0" y="154.0" width="76.0" height="38.0" rx="4" ry="4" fill="#333333" stroke="#222222" stroke-width="1.5"/>
+<text x="288.0" y="179.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="368.0" y="188.0" width="76.0" height="38.0" rx="4" ry="4" fill="#333333" stroke="#222222" stroke-width="1.5"/>
+<text x="406.0" y="213.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="368.0" y="236.0" width="76.0" height="38.0" rx="4" ry="4" fill="#333333" stroke="#222222" stroke-width="1.5"/>
+<text x="406.0" y="261.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="488.0" y="106.0" width="76.0" height="38.0" rx="4" ry="4" fill="#B3261E" stroke="#222222" stroke-width="1.5"/>
+<text x="526.0" y="131.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="488.0" y="154.0" width="76.0" height="38.0" rx="4" ry="4" fill="#B3261E" stroke="#222222" stroke-width="1.5"/>
+<text x="526.0" y="179.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="500.0" y="254.0" width="52.0" height="22.0" rx="11" ry="11" fill="#333333" stroke="#222222" stroke-width="1.5"/>
+<text x="526.0" y="271.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="608.0" y="184.0" width="76.0" height="38.0" rx="4" ry="4" fill="#1F5FC4" stroke="#222222" stroke-width="1.5"/>
+<text x="646.0" y="209.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<rect x="608.0" y="232.0" width="76.0" height="38.0" rx="4" ry="4" fill="#1F5FC4" stroke="#222222" stroke-width="1.5"/>
+<text x="646.0" y="257.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<rect x="48.0" y="170.0" width="92.0" height="36.0" rx="4" ry="4" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="94.0" y="192.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">DisplayPort</text>
+<rect x="48.0" y="236.0" width="92.0" height="36.0" rx="4" ry="4" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="94.0" y="258.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">HDMI</text>
+<rect x="158.0" y="236.0" width="60.0" height="34.0" rx="17" ry="17" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="188.0" y="257.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">Q-Flash</text>
+<circle cx="288.0" cy="238.0" r="30" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="288.0" y="242.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">PS/2</text>
+<rect x="606.0" y="106.0" width="80.0" height="56.0" rx="4" ry="4" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="646.0" y="138.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">LAN</text>
+<rect x="722.0" y="126.0" width="56.0" height="134.0" rx="24" ry="24" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="750.0" y="197.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555555" text-anchor="middle">Wi-Fi</text>
+<circle cx="822.0" cy="112.0" r="22" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="822.0" y="116.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#555555" text-anchor="middle">Line in</text>
+<circle cx="822.0" cy="176.0" r="22" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="822.0" y="180.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#555555" text-anchor="middle">Line out</text>
+<circle cx="822.0" cy="240.0" r="22" fill="#FFFFFF" stroke="#A8A8A3" stroke-width="1.2"/>
+<text x="822.0" y="244.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#555555" text-anchor="middle">Mic</text>
+<rect x="16.0" y="330.0" width="20.0" height="14.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="44.0" y="342.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#1F1F1F" text-anchor="start">1-4: USB 2.0</text>
+<rect x="226.0" y="330.0" width="20.0" height="14.0" rx="3" ry="3" fill="#B3261E" stroke="#222222" stroke-width="1.2"/>
+<text x="254.0" y="342.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#1F1F1F" text-anchor="start">5-6: USB 3.2 Gen 2 (10 Gb/s)</text>
+<rect x="436.0" y="330.0" width="20.0" height="14.0" rx="3" ry="3" fill="#1F5FC4" stroke="#222222" stroke-width="1.2"/>
+<text x="464.0" y="342.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#1F1F1F" text-anchor="start">8-9: USB 3.2 Gen 1 (5 Gb/s)</text>
+<rect x="646.0" y="330.0" width="20.0" height="14.0" rx="3" ry="3" fill="#333333" stroke="#222222" stroke-width="1.2"/>
+<text x="674.0" y="342.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#1F1F1F" text-anchor="start">7: USB-C, 3.2 Gen 1 (5 Gb/s)</text>
+</svg>
